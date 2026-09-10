@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Recherche IA - KIMRAH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .test-examples {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+        
+        .test-examples strong {
+            color: #374151;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+        
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+        
+        .results {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .results h3 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .results pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            overflow-x: auto;
+            border: 1px solid #dee2e6;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            border: 3px solid #e9ecef;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-label {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #e9ecef;
+            color: #495057;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .file-label:hover {
+            background: #dee2e6;
+        }
+        
+        .file-name {
+            margin-left: 10px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🤖 Test Système IA - KIMRAH</h1>
+        <p class="subtitle">Testez la recherche intelligente par description et image</p>
+        
+        <!-- Test 1: Description seule -->
+        <div class="test-section">
+            <h2>💬 Test 1 : Recherche par Description</h2>
+            <div class="test-examples">
+                <strong>Exemples à tester :</strong><br>
+                • "Je cherche un téléphone Samsung noir avec grand écran"<br>
+                • "robe rouge longue élégante pour soirée"<br>
+                • "baskets Nike blanches pour running"
+            </div>
+            <textarea id="description1" placeholder="Décrivez le produit que vous cherchez..."></textarea>
+            <button class="btn btn-primary" onclick="testDescription()">
+                🔍 Tester la recherche
+            </button>
+            <div id="loading1" class="loading">
+                <div class="spinner"></div>
+                <p>Analyse en cours...</p>
+            </div>
+            <div id="results1" class="results"></div>
+        </div>
+        
+        <!-- Test 2: Image seule -->
+        <div class="test-section">
+            <h2>📷 Test 2 : Recherche par Image</h2>
+            <div class="test-examples">
+                <strong>Testez avec :</strong> Photo de téléphone, chaussures, vêtements, etc.
+            </div>
+            <div class="file-input-wrapper">
+                <input type="file" id="imageFile" accept="image/*" onchange="updateFileName()">
+                <label for="imageFile" class="file-label">📁 Choisir une image</label>
+                <span class="file-name" id="fileName"></span>
+            </div>
+            <button class="btn btn-primary" onclick="testImage()">
+                🔍 Tester la recherche
+            </button>
+            <div id="loading2" class="loading">
+                <div class="spinner"></div>
+                <p>Analyse de l'image...</p>
+            </div>
+            <div id="results2" class="results"></div>
+        </div>
+        
+        <!-- Test 3: Hybride -->
+        <div class="test-section">
+            <h2>🔄 Test 3 : Recherche Hybride (Image + Description)</h2>
+            <div class="test-examples">
+                <strong>Précision maximale :</strong> Combinez photo et description
+            </div>
+            <div class="file-input-wrapper">
+                <input type="file" id="imageFile2" accept="image/*" onchange="updateFileName2()">
+                <label for="imageFile2" class="file-label">📁 Choisir une image</label>
+                <span class="file-name" id="fileName2"></span>
+            </div>
+            <textarea id="description3" placeholder="Ajoutez une description pour affiner..."></textarea>
+            <button class="btn btn-primary" onclick="testHybrid()">
+                🔍 Tester la recherche
+            </button>
+            <div id="loading3" class="loading">
+                <div class="spinner"></div>
+                <p>Analyse combinée en cours...</p>
+            </div>
+            <div id="results3" class="results"></div>
+        </div>
+    </div>
+    
+    <script>
+        function updateFileName() {
+            const input = document.getElementById('imageFile');
+            const fileName = document.getElementById('fileName');
+            fileName.textContent = input.files[0] ? input.files[0].name : '';
+        }
+        
+        function updateFileName2() {
+            const input = document.getElementById('imageFile2');
+            const fileName = document.getElementById('fileName2');
+            fileName.textContent = input.files[0] ? input.files[0].name : '';
+        }
+        
+        async function testDescription() {
+            const description = document.getElementById('description1').value.trim();
+            const loading = document.getElementById('loading1');
+            const results = document.getElementById('results1');
+            
+            if (!description) {
+                alert('Veuillez entrer une description');
+                return;
+            }
+            
+            loading.classList.add('show');
+            results.classList.remove('show');
+            
+            const formData = new FormData();
+            formData.append('description', description);
+            
+            try {
+                const response = await fetch('search_by_image_ai.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                loading.classList.remove('show');
+                results.classList.add('show');
+                
+                if (data.success) {
+                    results.innerHTML = `
+                        <h3 class="success">✅ Succès !</h3>
+                        <p><strong>Mots-clés extraits :</strong> ${data.keyword}</p>
+                        <p><strong>Produits trouvés :</strong> ${data.products.length}</p>
+                        <pre>${JSON.stringify(data.products.slice(0, 3), null, 2)}</pre>
+                    `;
+                } else {
+                    results.innerHTML = `
+                        <h3 class="error">❌ Erreur</h3>
+                        <p>${data.error}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                loading.classList.remove('show');
+                results.classList.add('show');
+                results.innerHTML = `
+                    <h3 class="error">❌ Erreur de connexion</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testImage() {
+            const imageFile = document.getElementById('imageFile').files[0];
+            const loading = document.getElementById('loading2');
+            const results = document.getElementById('results2');
+            
+            if (!imageFile) {
+                alert('Veuillez choisir une image');
+                return;
+            }
+            
+            loading.classList.add('show');
+            results.classList.remove('show');
+            
+            const formData = new FormData();
+            formData.append('image', imageFile);
+            
+            try {
+                const response = await fetch('search_by_image_ai.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                loading.classList.remove('show');
+                results.classList.add('show');
+                
+                if (data.success) {
+                    results.innerHTML = `
+                        <h3 class="success">✅ Succès !</h3>
+                        <p><strong>Mots-clés extraits :</strong> ${data.keyword}</p>
+                        <p><strong>Produits trouvés :</strong> ${data.products.length}</p>
+                        <pre>${JSON.stringify(data.products.slice(0, 3), null, 2)}</pre>
+                    `;
+                } else {
+                    results.innerHTML = `
+                        <h3 class="error">❌ Erreur</h3>
+                        <p>${data.error}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                loading.classList.remove('show');
+                results.classList.add('show');
+                results.innerHTML = `
+                    <h3 class="error">❌ Erreur de connexion</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testHybrid() {
+            const imageFile = document.getElementById('imageFile2').files[0];
+            const description = document.getElementById('description3').value.trim();
+            const loading = document.getElementById('loading3');
+            const results = document.getElementById('results3');
+            
+            if (!imageFile && !description) {
+                alert('Veuillez fournir une image et/ou une description');
+                return;
+            }
+            
+            loading.classList.add('show');
+            results.classList.remove('show');
+            
+            const formData = new FormData();
+            if (imageFile) formData.append('image', imageFile);
+            if (description) formData.append('description', description);
+            
+            try {
+                const response = await fetch('search_by_image_ai.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                loading.classList.remove('show');
+                results.classList.add('show');
+                
+                if (data.success) {
+                    results.innerHTML = `
+                        <h3 class="success">✅ Succès !</h3>
+                        <p><strong>Mots-clés extraits :</strong> ${data.keyword}</p>
+                        <p><strong>Produits trouvés :</strong> ${data.products.length}</p>
+                        <p><strong>Précision :</strong> Maximale (combinaison image + texte)</p>
+                        <pre>${JSON.stringify(data.products.slice(0, 3), null, 2)}</pre>
+                    `;
+                } else {
+                    results.innerHTML = `
+                        <h3 class="error">❌ Erreur</h3>
+                        <p>${data.error}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                loading.classList.remove('show');
+                results.classList.add('show');
+                results.innerHTML = `
+                    <h3 class="error">❌ Erreur de connexion</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

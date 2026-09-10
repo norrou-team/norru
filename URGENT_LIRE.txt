@@ -1,0 +1,76 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║   ⚠️  VOUS LANCEZ LE MAUVAIS FICHIER !  ⚠️                   ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+DIAGNOSTIC:
+-----------
+✅ api_search_v2.py est CORRECT (utilise p_id)
+❌ Python exécute TOUJOURS search_api.py (ancien fichier avec product_id)
+
+Vous avez 2 terminaux Python ouverts qui exécutent l'ANCIEN code!
+
+
+═══════════════════════════════════════════════════════════════
+   🔥 SOLUTION IMMÉDIATE (2 MINUTES)
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 1 : FERMER TOUS LES TERMINAUX PYTHON
+───────────────────────────────────────────────────────────────
+Dans VS Code:
+1. Regardez en bas → Section "TERMINAL"
+2. Vous voyez "Terminal: python" (2 fois) ← CE SONT LES ANCIENS
+3. Cliquez sur la POUBELLE 🗑️ à droite pour CHAQUE terminal Python
+4. Fermez-les TOUS
+
+OU
+
+Appuyez sur Ctrl+Shift+P
+Tapez: "Terminal: Kill All Terminals"
+Appuyez sur Entrée
+
+
+ÉTAPE 2 : LANCER LE BON FICHIER
+───────────────────────────────────────────────────────────────
+Double-cliquez sur : LANCER_API_V2.bat
+
+Vous devez voir dans le terminal:
+  🚀 Démarrage de l'API Search V2...
+  📍 URL: http://127.0.0.1:8000
+  📖 Documentation: http://127.0.0.1:8000/docs
+  INFO:     Application startup complete.
+
+
+ÉTAPE 3 : TESTER
+───────────────────────────────────────────────────────────────
+1. Ouvrez diagnostic_complet.html
+2. Cliquez "🔄 Retester l'API"
+3. L'erreur "product_id" DOIT disparaître
+
+
+═══════════════════════════════════════════════════════════════
+   🤔 POURQUOI ÇA NE MARCHE PAS ?
+═══════════════════════════════════════════════════════════════
+
+Le fichier api_search_v2.py EST correct ✅
+MAIS vous n'avez PAS lancé ce fichier ❌
+
+Vos anciens terminaux exécutent TOUJOURS "python search_api.py"
+C'est pour ça que l'erreur "product_id" persiste.
+
+
+═══════════════════════════════════════════════════════════════
+   ✅ COMMENT VÉRIFIER QUE C'EST LE BON FICHIER ?
+═══════════════════════════════════════════════════════════════
+
+Dans le terminal Python, vous devez voir:
+  🚀 Démarrage de l'API Search V2...    ← "V2" doit apparaître!
+  
+Si vous voyez juste:
+  INFO: Started server process
+  
+Sans le message "V2", c'est le MAUVAIS fichier!
+
+
+═══════════════════════════════════════════════════════════════

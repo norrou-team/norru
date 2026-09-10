@@ -1,0 +1,285 @@
+/* ========================================
+   OPTIMISATION FILTRAGE - FLUIDITÉ AMÉLIORÉE
+   ======================================== */
+
+/* Transitions fluides pour tous les filtres */
+.category-filter,
+.offer-filter,
+#filtre-tri,
+#filtre-offre,
+#filtre-recherche {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Style des filtres actifs */
+.category-filter.active,
+.offer-filter.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff !important;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* Hover effet sur les filtres */
+.category-filter:hover,
+.offer-filter:hover {
+    background: #f8f9fa;
+    padding-left: 15px;
+    transform: translateX(3px);
+}
+
+.category-filter.active:hover,
+.offer-filter.active:hover {
+    transform: translateX(5px) scale(1.02);
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+}
+
+/* Widget Offres Spéciales */
+.widget-offers .widget-title {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 8px 8px 0 0;
+    margin: -1px -1px 0 -1px;
+}
+
+.widget-offers .widget-body {
+    padding: 10px 0;
+}
+
+.widget-offers .filter-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.widget-offers .filter-items li {
+    margin-bottom: 8px;
+}
+
+.widget-offers .offer-filter {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+
+/* Animation de chargement fluide */
+#produits-resultats {
+    position: relative;
+    min-height: 300px;
+    transition: opacity 0.2s ease;
+}
+
+#produits-resultats.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.skeleton-loader {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation de pulsation pour le spinner */
+.spinner-border {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+}
+
+/* Produits qui apparaissent */
+.product-wrap {
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Select boxes avec style amélioré */
+.toolbox-item label {
+    font-weight: 600;
+    color: #333;
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+#filtre-categorie,
+#filtre-tri,
+#filtre-offre,
+#filtre-recommande {
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.2s ease;
+    min-width: 180px;
+}
+
+#filtre-categorie:hover,
+#filtre-tri:hover,
+#filtre-offre:hover,
+#filtre-recommande:hover {
+    border-color: #667eea;
+    box-shadow: 0 2px 5px rgba(102, 126, 234, 0.1);
+}
+
+#filtre-categorie:focus,
+#filtre-tri:focus,
+#filtre-offre:focus,
+#filtre-recommande:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Input recherche avec feedback visuel */
+#filtre-recherche {
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+#filtre-recherche:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.15);
+    transform: scale(1.02);
+}
+
+#filtre-recherche::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Loader amélioré avec animation fluide */
+.skeleton-card {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s ease-in-out infinite;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-img {
+    height: 200px;
+    background: #e0e0e0;
+    margin-bottom: 10px;
+}
+
+.skeleton-text {
+    height: 15px;
+    background: #e0e0e0;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+/* Message de feedback rapide */
+.filter-feedback {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: slideInRight 0.3s ease-out;
+    display: none;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.filter-feedback.show {
+    display: block;
+}
+
+/* Optimisation responsive */
+@media (max-width: 768px) {
+    .toolbox-item {
+        margin-bottom: 10px;
+    }
+    
+    #filtre-recherche {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .category-filter.active,
+    .offer-filter.active {
+        transform: none;
+    }
+    
+    .category-filter:hover,
+    .offer-filter:hover {
+        transform: none;
+    }
+}
+
+/* Scroll smooth */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Performance: GPU acceleration */
+.category-filter,
+.offer-filter,
+.product-wrap {
+    will-change: transform;
+    transform: translateZ(0);
+}

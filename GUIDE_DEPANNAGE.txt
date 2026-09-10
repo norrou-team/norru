@@ -1,0 +1,158 @@
+═══════════════════════════════════════════════════════════════
+   🔧 GUIDE DE DÉPANNAGE - AUTOCOMPLETE NE RÉPOND PAS
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 1 : DIAGNOSTIC RAPIDE
+────────────────────────────────────────────────────────────────
+1. Ouvrir ce fichier dans votre navigateur :
+   📋 diagnostic_complet.html
+
+2. Vérifier les 5 sections :
+   ✓ Environnement (jQuery, jQuery UI)
+   ✓ API Python (port 8000)
+   ✓ Autocomplete
+   ✓ Icônes
+   ✓ Réseau
+
+
+ÉTAPE 2 : VÉRIFIER L'API PYTHON
+────────────────────────────────────────────────────────────────
+L'autocomplete NE PEUT PAS fonctionner si l'API est éteinte !
+
+A. Vérifier si l'API est lancée :
+   - Ouvrir : http://localhost:8000/
+   - Vous devez voir un message JSON
+
+B. Si l'API n'est PAS lancée :
+   👉 Double-cliquez sur : relancer_api.bat
+   
+   OU en ligne de commande :
+   cd c:\xampp\htdocs\00\htdocs\EVANTO\KIMRAH
+   python search_api.py
+
+C. Vérifier qu'il n'y a PAS d'erreur SQL :
+   - L'API doit démarrer sans erreur
+   - Vérifier dans la console : pas de "Unknown column 'product_id'"
+
+
+ÉTAPE 3 : VIDER LE CACHE DU NAVIGATEUR
+────────────────────────────────────────────────────────────────
+Le cache peut contenir l'ancien code !
+
+1. Ouvrir index.php
+2. Appuyez sur : Ctrl + Shift + R (Windows)
+3. Ou F12 → Onglet Network → Cocher "Disable cache"
+
+
+ÉTAPE 4 : VÉRIFIER LA CONSOLE
+────────────────────────────────────────────────────────────────
+1. Sur index.php, appuyez sur F12
+2. Aller dans l'onglet "Console"
+3. Vous DEVEZ voir :
+   ✅ jQuery et jQuery UI sont chargés, démarrage...
+   ✅ jQuery UI est chargé
+   🔧 Initialisation complète...
+   ✅ jQuery UI: ✅
+   ✅ Toutes les fonctionnalités initialisées
+
+4. Si vous voyez :
+   ❌ jQuery UI: ❌
+   → Problème de chargement, voir ÉTAPE 5
+
+
+ÉTAPE 5 : VÉRIFIER QUE JQUERY UI EST CHARGÉ
+────────────────────────────────────────────────────────────────
+1. Ouvrir la Console (F12)
+2. Taper : typeof jQuery.fn.autocomplete
+3. Résultat attendu : "function"
+4. Si "undefined" :
+   → jQuery UI n'est pas chargé
+   → Vérifier partials/footer.php ligne 1328
+
+
+ÉTAPE 6 : TESTER L'AUTOCOMPLETE MANUELLEMENT
+────────────────────────────────────────────────────────────────
+Dans la console (F12) :
+
+// Vérifier que l'élément existe
+jQuery('#q').length  // Doit retourner 1
+
+// Vérifier si autocomplete est initialisé
+jQuery('#q').autocomplete('instance')  // Ne doit PAS être null
+
+// Initialiser manuellement si nécessaire
+jQuery('#q').autocomplete({
+    source: ['Test 1', 'Test 2', 'Test 3'],
+    minLength: 1
+});
+
+
+ÉTAPE 7 : PROBLÈMES COURANTS ET SOLUTIONS
+────────────────────────────────────────────────────────────────
+PROBLÈME                          SOLUTION
+────────────────────────────────────────────────────────────────
+❌ API HORS LIGNE                 → Lancer relancer_api.bat
+❌ Port 8000 occupé               → taskkill /F /IM python.exe
+❌ Erreur SQL product_id          → Fichier search_api.py déjà corrigé
+❌ jQuery UI: ❌                   → Vider cache Ctrl+Shift+R
+❌ Autocomplete non initialisé    → Attendre chargement complet
+❌ CORS error                     → API doit avoir CORS activé
+❌ Icônes ne répondent pas        → Vérifier console pour erreurs JS
+
+
+ÉTAPE 8 : FICHIERS DE TEST DISPONIBLES
+────────────────────────────────────────────────────────────────
+📋 diagnostic_complet.html     - Diagnostic interactif complet
+📋 test_ordre_chargement.html  - Test ordre jQuery/jQuery UI
+📋 verifier_jquery.html         - Tests jQuery et API
+📋 debug_widget.html            - Widget de débogage pour index.php
+
+
+ÉTAPE 9 : SI RIEN NE FONCTIONNE
+────────────────────────────────────────────────────────────────
+1. Redémarrer XAMPP
+2. Relancer l'API : relancer_api.bat
+3. Vider TOUT le cache navigateur
+4. Ouvrir diagnostic_complet.html
+5. Copier les messages d'erreur de la console
+
+
+COMMANDES UTILES
+────────────────────────────────────────────────────────────────
+# Voir les processus Python
+tasklist | findstr python
+
+# Tuer tous les processus Python
+taskkill /F /IM python.exe
+
+# Lancer l'API
+python search_api.py
+
+# Tester l'API
+curl http://localhost:8000/
+
+# Vérifier le port 8000
+netstat -ano | findstr :8000
+
+
+CHECKLIST RAPIDE
+────────────────────────────────────────────────────────────────
+☐ XAMPP lancé
+☐ Apache démarré
+☐ MySQL démarré
+☐ API Python lancée (python search_api.py)
+☐ http://localhost:8000/ accessible
+☐ Cache navigateur vidé (Ctrl+Shift+R)
+☐ Console sans erreurs
+☐ jQuery UI: ✅
+
+
+CONTACT/AIDE
+────────────────────────────────────────────────────────────────
+Si le problème persiste après toutes ces étapes :
+1. Ouvrir diagnostic_complet.html
+2. Copier TOUTE la console
+3. Copier les erreurs de la console F12 du navigateur
+4. Noter quelle étape échoue précisément
+
+═══════════════════════════════════════════════════════════════

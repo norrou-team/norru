@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🔍 Diagnostic Complet - Autocomplete</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+        }
+        h1 { 
+            color: #333; 
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .test-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .test-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .status.success { background: #d1fae5; color: #065f46; }
+        .status.error { background: #fee2e2; color: #991b1b; }
+        .status.warning { background: #fef3c7; color: #92400e; }
+        .status.info { background: #dbeafe; color: #1e40af; }
+        
+        .test-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+        .test-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .console-box {
+            background: #1e293b;
+            color: #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+        .console-box .error { color: #ef4444; }
+        .console-box .warning { color: #f59e0b; }
+        .console-box .success { color: #10b981; }
+        .console-box .info { color: #60a5fa; }
+        
+        .detail-list {
+            list-style: none;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .detail-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .detail-list li:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #374151;
+        }
+        .detail-value {
+            color: #6b7280;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .icon-test {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .icon-test:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .icon-test .icon {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Diagnostic Complet - Recherche Intelligente</h1>
+        <p class="subtitle">Ce diagnostic vérifie tous les composants de votre système de recherche</p>
+        
+        <!-- Test 1: Environnement -->
+        <div class="test-section">
+            <h2>📦 1. Environnement & Librairies</h2>
+            <div id="env-status"></div>
+            <ul class="detail-list" id="env-details"></ul>
+        </div>
+        
+        <!-- Test 2: API Python -->
+        <div class="test-section">
+            <h2>🐍 2. API Python V2 (api_search_v2.py)</h2>
+            <div id="api-status"></div>
+            <button class="btn btn-primary" onclick="testAPI()">🔄 Retester l'API</button>
+            <button class="btn btn-danger" onclick="window.open('LANCER_API_V2.bat')">🚀 Relancer l'API V2</button>
+            <div id="api-details"></div>
+        </div>
+        
+        <!-- Test 3: Autocomplete -->
+        <div class="test-section">
+            <h2>✍️ 3. Test Autocomplete</h2>
+            <input type="text" id="testAutocomplete" class="test-input" placeholder="Tapez ici pour tester l'autocomplete...">
+            <div id="autocomplete-status"></div>
+        </div>
+        
+        <!-- Test 4: Boutons/Icônes -->
+        <div class="test-section">
+            <h2>🎨 4. Test des Icônes</h2>
+            <div>
+                <div class="icon-test" onclick="testImageIcon()">
+                    <span class="icon">📸</span>
+                    <span>Recherche par Image</span>
+                </div>
+                <div class="icon-test" onclick="testVoiceIcon()">
+                    <span class="icon">🎤</span>
+                    <span>Recherche Vocale</span>
+                </div>
+            </div>
+            <div id="icon-status"></div>
+        </div>
+        
+        <!-- Test 5: Réseau -->
+        <div class="test-section">
+            <h2>🌐 5. Test Réseau</h2>
+            <button class="btn btn-primary" onclick="testNetwork()">🔄 Tester la Connexion</button>
+            <div id="network-status"></div>
+        </div>
+        
+        <!-- Console -->
+        <div class="test-section">
+            <h2>📋 Console de Diagnostic</h2>
+            <div class="console-box" id="console"></div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    
+    <script>
+        let logCount = 0;
+        
+        function log(msg, type = 'info') {
+            logCount++;
+            const console_elem = document.getElementById('console');
+            const time = new Date().toLocaleTimeString();
+            console_elem.innerHTML += `<div class="${type}">[${time}] ${msg}</div>`;
+            console_elem.scrollTop = console_elem.scrollHeight;
+            console.log(msg);
+        }
+        
+        function addStatus(elementId, msg, type) {
+            const elem = document.getElementById(elementId);
+            elem.innerHTML += `<div class="status ${type}">${msg}</div>`;
+        }
+        
+        function addDetail(key, value, type = 'info') {
+            const elem = document.getElementById('env-details');
+            const statusClass = type === 'success' ? 'success' : type === 'error' ? 'error' : 'info';
+            elem.innerHTML += `<li><span class="detail-label">${key}</span><span class="detail-value status ${statusClass}">${value}</span></li>`;
+        }
+        
+        // ==========================================
+        // TEST 1: ENVIRONNEMENT
+        // ==========================================
+        log('🚀 Début des diagnostics...', 'info');
+        
+        // jQuery
+        if (typeof jQuery !== 'undefined') {
+            addStatus('env-status', '✅ jQuery ' + jQuery.fn.jquery, 'success');
+            addDetail('jQuery', '✅ Version ' + jQuery.fn.jquery, 'success');
+            log('✅ jQuery ' + jQuery.fn.jquery, 'success');
+        } else {
+            addStatus('env-status', '❌ jQuery NON chargé', 'error');
+            addDetail('jQuery', '❌ NON chargé', 'error');
+            log('❌ jQuery NON chargé', 'error');
+        }
+        
+        // jQuery UI
+        if (typeof jQuery !== 'undefined' && typeof jQuery.fn.autocomplete === 'function') {
+            addStatus('env-status', '✅ jQuery UI Autocomplete', 'success');
+            addDetail('jQuery UI', '✅ Autocomplete disponible', 'success');
+            log('✅ jQuery UI Autocomplete disponible', 'success');
+        } else {
+            addStatus('env-status', '❌ jQuery UI Autocomplete MANQUANT', 'error');
+            addDetail('jQuery UI', '❌ MANQUANT', 'error');
+            log('❌ jQuery UI Autocomplete MANQUANT', 'error');
+        }
+        
+        // Navigateur
+        const userAgent = navigator.userAgent;
+        const browserName = userAgent.includes('Chrome') ? 'Chrome' : 
+                           userAgent.includes('Firefox') ? 'Firefox' : 
+                           userAgent.includes('Safari') ? 'Safari' : 'Autre';
+        addDetail('Navigateur', browserName, 'info');
+        log('🌐 Navigateur: ' + browserName, 'info');
+        
+        // Reconnaissance vocale
+        const hasVoice = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
+        addDetail('Reconnaissance Vocale', hasVoice ? '✅ Supportée' : '❌ Non supportée', hasVoice ? 'success' : 'warning');
+        log(hasVoice ? '✅ Reconnaissance vocale supportée' : '⚠️ Reconnaissance vocale non supportée', hasVoice ? 'success' : 'warning');
+        
+        // ==========================================
+        // TEST 2: API PYTHON
+        // ==========================================
+        function testAPI() {
+            log('🧪 Test de l\'API Python...', 'info');
+            document.getElementById('api-status').innerHTML = '<div class="status info">⏳ Test en cours...</div>';
+            
+            fetch('http://localhost:8000/')
+                .then(r => {
+                    log('📡 Connexion réussie au serveur', 'success');
+                    return r.json();
+                })
+                .then(data => {
+                    addStatus('api-status', '✅ API Python EN LIGNE', 'success');
+                    log('✅ API Python est EN LIGNE', 'success');
+                    log('📦 Réponse: ' + JSON.stringify(data), 'info');
+                    
+                    const details = `
+                        <ul class="detail-list">
+                            <li><span class="detail-label">Status</span><span class="detail-value status success">✅ En ligne</span></li>
+                            <li><span class="detail-label">Port</span><span class="detail-value">8000</span></li>
+                            <li><span class="detail-label">Message</span><span class="detail-value">${data.message || 'N/A'}</span></li>
+                        </ul>
+                    `;
+                    document.getElementById('api-details').innerHTML = details;
+                    
+                    // Test recherche
+                    testSearch();
+                })
+                .catch(e => {
+                    addStatus('api-status', '❌ API Python HORS LIGNE', 'error');
+                    log('❌ API Python HORS LIGNE: ' + e.message, 'error');
+                    log('⚠️ Solution: Double-cliquez sur relancer_api.bat', 'warning');
+                    
+                    const details = `
+                        <ul class="detail-list">
+                            <li><span class="detail-label">Status</span><span class="detail-value status error">❌ Hors ligne</span></li>
+                            <li><span class="detail-label">Erreur</span><span class="detail-value">${e.message}</span></li>
+                            <li><span class="detail-label">Action</span><span class="detail-value">Lancer: python api_search_v2.py OU double-clic LANCER_API_V2.bat</span></li>
+                        </ul>
+                    `;
+                    document.getElementById('api-details').innerHTML = details;
+                });
+        }
+        
+        function testSearch() {
+            log('🔍 Test de recherche avec mot-clé...', 'info');
+            fetch('http://localhost:8000/search', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({keyword: 'test', limit: 5})
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.error) {
+                    log('⚠️ Erreur SQL: ' + data.error, 'warning');
+                    addStatus('api-status', '⚠️ Erreur SQL: ' + data.error, 'warning');
+                } else if (Array.isArray(data)) {
+                    log('✅ Recherche OK: ' + data.length + ' résultats', 'success');
+                    addStatus('api-status', '✅ Recherche fonctionnelle (' + data.length + ' résultats)', 'success');
+                } else {
+                    log('⚠️ Format de réponse inattendu', 'warning');
+                }
+            })
+            .catch(e => {
+                log('❌ Erreur recherche: ' + e.message, 'error');
+            });
+        }
+        
+        // Test initial de l'API
+        setTimeout(testAPI, 500);
+        
+        // ==========================================
+        // TEST 3: AUTOCOMPLETE
+        // ==========================================
+        $(document).ready(function() {
+            log('🔧 Initialisation de l\'autocomplete de test...', 'info');
+            
+            if (typeof $.fn.autocomplete !== 'function') {
+                addStatus('autocomplete-status', '❌ jQuery UI manquant - Autocomplete impossible', 'error');
+                log('❌ Impossible d\'initialiser l\'autocomplete: jQuery UI manquant', 'error');
+                return;
+            }
+            
+            $('#testAutocomplete').autocomplete({
+                source: function(request, response) {
+                    log('🔍 Recherche pour: "' + request.term + '"', 'info');
+                    
+                    fetch('http://localhost:8000/search', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({keyword: request.term, limit: 10})
+                    })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.error) {
+                            log('❌ Erreur API: ' + data.error, 'error');
+                            addStatus('autocomplete-status', '❌ Erreur: ' + data.error, 'error');
+                            response([]);
+                        } else if (Array.isArray(data)) {
+                            log('✅ ' + data.length + ' résultats reçus', 'success');
+                            addStatus('autocomplete-status', '✅ Autocomplete fonctionne! (' + data.length + ' résultats)', 'success');
+                            
+                            // L'API retourne déjà le bon format: [{label, value, image, type, boutique}]
+                            response(data);
+                        } else {
+                            log('⚠️ Format de réponse inattendu', 'warning');
+                            response([]);
+                        }
+                    })
+                    .catch(e => {
+                        log('❌ Erreur réseau: ' + e.message, 'error');
+                        addStatus('autocomplete-status', '❌ Erreur réseau: ' + e.message, 'error');
+                        response([]);
+                    });
+                },
+                minLength: 1,
+                delay: 300
+            });
+            
+            addStatus('autocomplete-status', '✅ Autocomplete initialisé - Tapez pour tester', 'success');
+            log('✅ Autocomplete de test initialisé', 'success');
+        });
+        
+        // ==========================================
+        // TEST 4: ICÔNES
+        // ==========================================
+        function testImageIcon() {
+            log('📸 Test recherche par image avec CLIP...', 'info');
+            addStatus('icon-status', '✅ Icône Image cliquée', 'success');
+            
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    log('✅ Fichier sélectionné: ' + file.name, 'success');
+                    
+                    // Convertir l'image en base64
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const base64Image = event.target.result;
+                        log('🔄 Envoi de l\'image à l\'API...', 'info');
+                        
+                        // Envoyer la recherche par image
+                        fetch('http://127.0.0.1:8000/search', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                keyword: null,
+                                image_base64: base64Image,
+                                limit: 12
+                            })
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            log('✅ Résultats reçus: ' + data.length + ' produits', 'success');
+                            addStatus('icon-status', '✅ ' + data.length + ' produits trouvés par image 📸', 'success');
+                            
+                            // Afficher les résultats
+                            if (data.length > 0) {
+                                log('📦 Premier résultat: ' + data[0].label, 'info');
+                            }
+                        })
+                        .catch(err => {
+                            log('❌ Erreur recherche image: ' + err.message, 'error');
+                            addStatus('icon-status', '❌ Erreur: ' + err.message, 'error');
+                        });
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+        
+        function testVoiceIcon() {
+            log('🎤 Test recherche vocale complète...', 'info');
+            addStatus('icon-status', '✅ Icône Voix cliquée', 'success');
+            
+            if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+                log('❌ Reconnaissance vocale non supportée', 'error');
+                addStatus('icon-status', '❌ Reconnaissance vocale non supportée par votre navigateur', 'error');
+                return;
+            }
+            
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'fr-FR';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            
+            log('🎤 En écoute... Parlez maintenant', 'info');
+            addStatus('icon-status', '🎤 En écoute...', 'info');
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                log('✅ Reconnu: "' + transcript + '"', 'success');
+                addStatus('icon-status', '🔄 Recherche en cours: "' + transcript + '"', 'info');
+                
+                // Lancer la recherche avec le texte reconnu
+                fetch('http://127.0.0.1:8000/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        keyword: transcript,
+                        image_base64: null,
+                        limit: 12
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    log('✅ Résultats trouvés: ' + data.length + ' produits', 'success');
+                    addStatus('icon-status', '✅ ' + data.length + ' produits trouvés pour "' + transcript + '" 🎤', 'success');
+                    
+                    // Afficher les résultats
+                    if (data.length > 0) {
+                        log('📦 Premier résultat: ' + data[0].label, 'info');
+                        log('💰 Prix: ' + data[0].price, 'info');
+                    }
+                })
+                .catch(err => {
+                    log('❌ Erreur recherche vocale: ' + err.message, 'error');
+                    addStatus('icon-status', '❌ Erreur: ' + err.message, 'error');
+                });
+            };
+            
+            recognition.onerror = function(event) {
+                log('❌ Erreur: ' + event.error, 'error');
+                addStatus('icon-status', '❌ Erreur: ' + event.error, 'error');
+            };
+            
+            recognition.onend = function() {
+                log('🎤 Reconnaissance vocale terminée', 'info');
+            };
+            
+            recognition.start();
+        }
+        
+        // ==========================================
+        // TEST 5: RÉSEAU
+        // ==========================================
+        function testNetwork() {
+            log('🌐 Test des connexions réseau...', 'info');
+            document.getElementById('network-status').innerHTML = '<div class="status info">⏳ Tests en cours...</div>';
+            
+            const tests = [
+                { url: 'http://localhost:8000/', name: 'API Python V2' },
+                { url: 'https://code.jquery.com/jquery-3.6.0.min.js', name: 'jQuery CDN' },
+                { url: 'https://code.jquery.com/ui/1.12.1/jquery-ui.min.js', name: 'jQuery UI CDN' }
+            ];
+            
+            tests.forEach(test => {
+                fetch(test.url, { method: 'HEAD' })
+                    .then(r => {
+                        if (r.ok) {
+                            log('✅ ' + test.name + ' accessible', 'success');
+                            addStatus('network-status', '✅ ' + test.name + ' OK', 'success');
+                        } else {
+                            log('⚠️ ' + test.name + ' retourne ' + r.status, 'warning');
+                            addStatus('network-status', '⚠️ ' + test.name + ' (' + r.status + ')', 'warning');
+                        }
+                    })
+                    .catch(e => {
+                        log('❌ ' + test.name + ' inaccessible', 'error');
+                        addStatus('network-status', '❌ ' + test.name + ' inaccessible', 'error');
+                    });
+            });
+        }
+        
+        log('✅ Diagnostic chargé - ' + logCount + ' vérifications effectuées', 'success');
+    </script>
+</body>
+</html>

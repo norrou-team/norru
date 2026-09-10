@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council KIMRAH — Restructuration</title>
+<style>
+  :root{
+    --bg:#fbfaf8; --surface:#fff; --ink:#1c1a17; --ink-2:#4a453e; --ink-3:#7a736a;
+    --line:#e5e0d8; --line-2:#d3ccc1;
+    --accent:#8a5a2b; --accent-soft:#f5efe6;
+    --agree:#3f6b4a; --agree-soft:#eef4ef;
+    --clash:#9c4a2f; --clash-soft:#fbeee9;
+    --blind:#6a4a8a; --blind-soft:#f3eff7;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#171614; --surface:#201e1b; --ink:#f0ece5; --ink-2:#c4bcb0; --ink-3:#928a7e;
+      --line:#33302b; --line-2:#433f38;
+      --accent:#d8a36a; --accent-soft:#2a231a;
+      --agree:#8fc49c; --agree-soft:#1c2620;
+      --clash:#e0967a; --clash-soft:#2a1e18;
+      --blind:#bfa0da; --blind-soft:#221c2a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#171614; --surface:#201e1b; --ink:#f0ece5; --ink-2:#c4bcb0; --ink-3:#928a7e;
+    --line:#33302b; --line-2:#433f38;
+    --accent:#d8a36a; --accent-soft:#2a231a;
+    --agree:#8fc49c; --agree-soft:#1c2620;
+    --clash:#e0967a; --clash-soft:#2a1e18;
+    --blind:#bfa0da; --blind-soft:#221c2a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:48px 24px 96px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:40px}
+  .kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;font-weight:650}
+  .sub{color:var(--ink-2);font-size:17px;margin:0;max-width:60ch}
+  .meta{margin-top:20px;font:12px/1.6 var(--mono);color:var(--ink-3)}
+
+  .q{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:22px 24px;margin:0 0 44px}
+  .q h2{font-size:12px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+  .q p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+  .q p:last-child{margin-bottom:0}
+  .q ol{margin:10px 0 0;padding-left:22px;color:var(--ink-2);font-size:15px}
+  .q li{margin-bottom:4px}
+
+  h2.sec{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:56px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
+  h3{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em;font-weight:620}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:16px}
+  .card.agree{border-left:3px solid var(--agree)}
+  .card.clash{border-left:3px solid var(--clash)}
+  .card.blind{border-left:3px solid var(--blind)}
+  .card h4{margin:0 0 10px;font-size:16px;font-weight:620}
+  .card p{margin:0 0 12px;color:var(--ink-2);font-size:15px}
+  .card p:last-child{margin-bottom:0}
+  .tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:4px;margin-bottom:12px}
+  .tag.agree{background:var(--agree-soft);color:var(--agree)}
+  .tag.clash{background:var(--clash-soft);color:var(--clash)}
+  .tag.blind{background:var(--blind-soft);color:var(--blind)}
+
+  /* alignment grid */
+  .grid-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:8px}
+  table.align{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+  table.align th,table.align td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  table.align th{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line-2)}
+  table.align td:first-child{font-weight:600;white-space:nowrap}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:baseline}
+  .d-yes{background:var(--agree)} .d-no{background:var(--clash)} .d-na{background:var(--line-2)}
+  .legend{font:11px/1.7 var(--mono);color:var(--ink-3);margin:4px 0 0}
+
+  .verdict{background:var(--accent-soft);border:1px solid var(--line-2);border-radius:10px;padding:28px;margin:20px 0}
+  .verdict h3{margin-top:0}
+  .first{background:var(--surface);border:2px solid var(--accent);border-radius:10px;padding:26px;margin:24px 0}
+  .first .tag{background:var(--accent-soft);color:var(--accent)}
+  .first code{display:block;font-family:var(--mono);font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:14px 0;overflow-x:auto;white-space:pre}
+
+  details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+  details[open]{border-color:var(--line-2)}
+  summary{cursor:pointer;padding:15px 20px;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:baseline;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";color:var(--accent);font-size:12px;transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  summary .role{font:400 12px/1 var(--mono);color:var(--ink-3);margin-left:auto;text-align:right}
+  .body{padding:0 20px 20px;color:var(--ink-2);font-size:15px}
+  .body p{margin:0 0 12px}
+  .body p:last-child{margin-bottom:0}
+  .body strong{color:var(--ink)}
+
+  code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:2px 5px;border-radius:3px}
+  .verdict code,.first code{background:transparent;padding:0}
+  .first code{background:var(--bg);padding:14px 16px}
+
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font:12px/1.8 var(--mono);color:var(--ink-3)}
+  ul.tight{margin:10px 0 0;padding-left:22px;color:var(--ink-2);font-size:15px}
+  ul.tight li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">LLM Council · Verdict</div>
+  <h1>Restructurer KIMRAH</h1>
+  <p class="sub">Cinq conseillers indépendants, une relecture croisée en aveugle, une synthèse. Sur la question de savoir dans quel ordre réorganiser une marketplace de 2,2 millions de lignes qui tourne en production.</p>
+  <div class="meta">9 septembre 2026 · 5 conseillers · 5 relectures anonymisées · 1 synthèse</div>
+</header>
+
+<div class="q">
+  <h2>La question soumise</h2>
+  <p>Le propriétaire de KIMRAH veut réorganiser son dépôt selon l'arborescence <code>docs/ · clients/{web,mobile,desktop}/ · backend/ · assets/</code>, puis, dans cet ordre :</p>
+  <ol>
+    <li>Restructurer les dossiers pour qu'ils soient « simples à lire, simples à comprendre »</li>
+    <li>Dockeriser chaque dossier, puis l'application entière</li>
+    <li>Ajouter du temps réel : cache Redis et « beaucoup d'autres choses »</li>
+    <li>Ajouter l'outillage de développement</li>
+  </ol>
+  <p style="margin-top:14px"><strong>Ce plan et cet ordre sont-ils les bons ? Qu'est-ce qui manque ? Sur quoi commencer réellement ?</strong></p>
+  <p style="font-size:14px;color:var(--ink-3)">Contexte transmis aux conseillers : 9 499 fichiers, 3,92 Go, cinq applications empilées sans frontière, zéro commit git, triple duplication divergente de l'API mobile, aucun framework ni autoloader, RCE ouverte via un uploader de 2010, secrets en clair, <code>shell_exec</code> Python à 30 endroits, application en production, un seul développeur.</p>
+</div>
+
+<h2 class="sec">Où le council est d'accord</h2>
+
+<div class="card agree">
+  <span class="tag agree">Convergence 4/5</span>
+  <h4>Mettre la restructuration en première place est le défaut du plan</h4>
+  <p>Quatre conseillers sur cinq, sans se consulter, ont attaqué la <em>position</em> de la restructuration plutôt que son contenu. Trois raisons données séparément, qui se recoupent : il n'existe aucun retour arrière (zéro commit), la sécurité se retrouve repoussée de trois phases, et les duplications non tranchées seraient simplement déplacées.</p>
+  <p>L'Exécutant le formule le plus crûment : <em>« sur une app en prod où les URL publiques sont des chemins de fichiers, sans un seul commit git, c'est un suicide sans filet »</em>.</p>
+</div>
+
+<div class="card agree">
+  <span class="tag agree">Convergence 3/5</span>
+  <h4>Trancher avant de déplacer</h4>
+  <p>Le Contrarien, le Penseur Premiers Principes et l'Outsider arrivent au même point par trois chemins : personne ne sait laquelle des trois copies de l'API mobile tourne en production (2 298 / 2 627 / 59 125 octets pour le même endpoint), ni lequel des quatre <code>recherche*.php</code> est actif. Ranger sans trancher, dit le Contrarien, c'est <em>« déplacer un mensonge dans une jolie arborescence »</em>.</p>
+</div>
+
+<div class="card agree">
+  <span class="tag agree">Convergence 2/5</span>
+  <h4>« Dockeriser chaque dossier » n'a pas de sens technique</h4>
+  <p>Sans autoloader et avec des <code>include</code> en chemin dur, un conteneur par dossier duplique la connexion PDO et la configuration dans chaque image. Ce qu'il faut isoler, ce sont les processus — pas les répertoires.</p>
+</div>
+
+<h2 class="sec">Où le council se divise</h2>
+
+<div class="card clash">
+  <span class="tag clash">Désaccord de fond</span>
+  <h4>Le rangement est-il utile, ou est-ce un habillage ?</h4>
+  <p><strong>Le Penseur Premiers Principes</strong> soutient que déplacer des dossiers est « une opération syntaxique sur un problème sémantique ». La difficulté de lecture ne vient pas de l'emplacement des fichiers mais de ce que cinq systèmes partagent le même espace de noms, la même base et le même exécutable PHP. Pire : une belle façade <em>décourage</em> l'audit qu'il faudrait continuer à faire.</p>
+  <p><strong>L'Exécutant</strong> tient la position inverse : le rangement est le prérequis pratique de Docker, des tests et de tout travail à plusieurs. Sans structure stable, on dockerise deux fois.</p>
+  <p><strong>Pourquoi des gens raisonnables divergent :</strong> ils ne parlent pas du même horizon. Le premier juge le résultat final, le second le chemin. Les deux ont raison dans leur cadre.</p>
+</div>
+
+<div class="card clash">
+  <span class="tag clash">Désaccord de priorité</span>
+  <h4>Le client desktop : distraction ou signal ?</h4>
+  <p><strong>L'Exécutant</strong> : « le client desktop qui n'existe pas est une distraction, pas une priorité ». <strong>L'Outsider</strong> renchérit : « ce n'est pas un dossier, c'est un vœu » — mélanger l'état réel et l'état désiré fera chercher des gens dans du vide.</p>
+  <p><strong>L'Expansionniste</strong> y voit l'inverse : « le dossier <code>desktop/</code> vide n'est pas un oubli à combler plus tard, c'est le signal que le propriétaire pense déjà multi-surface ».</p>
+</div>
+
+<h2 class="sec">Angles morts détectés par la relecture croisée</h2>
+
+<div class="card blind">
+  <span class="tag blind">Unanimité 5/5</span>
+  <h4>Un conseiller a été désigné par tous les autres</h4>
+  <p>Les cinq relecteurs, en aveugle, ont pointé <strong>le même</strong> : l'Expansionniste. Il a construit un raisonnement complet de valorisation produit — extraire le moteur de recherche CLIP et le live commerce, les vendre en marque blanche en Afrique francophone — sans mentionner une seule fois la RCE ouverte, les identifiants en clair ou l'absence de filet git.</p>
+  <p>Trois formulations différentes du même reproche : <em>« vendre l'étage avant d'avoir vérifié les fondations »</em> · <em>« un cadrage business plaqué sur un cadavre encore chaud »</em> · <em>« préparer un investisseur pendant que la maison brûle »</em>.</p>
+  <p style="color:var(--ink-3);font-size:14px">Ce qui ne rend pas son analyse fausse : elle est juste mal placée dans le temps. Son contenu devient pertinent une fois la base saine.</p>
+</div>
+
+<h3>Cinq points que personne n'avait vus</h3>
+<p style="color:var(--ink-2);font-size:15px;margin-bottom:0">La relecture croisée a fait émerger cinq manques communs aux <strong>cinq</strong> réponses :</p>
+<ul class="tight">
+  <li><strong>Continuité de service.</strong> Aucun conseiller ne demande comment restructurer une marketplace à paiements mobile money actifs sans fenêtre de coupure, ni ne propose d'environnement de recette.</li>
+  <li><strong>Exposition des données, pas seulement dette technique.</strong> Dumps de production + clé Firebase + RCE sur une plateforme de paiement : c'est une question de responsabilité, pas d'hygiène de code.</li>
+  <li><strong>Facteur bus.</strong> Un seul développeur sur 2,2 M de lignes et cinq systèmes. Que se passe-t-il s'il est indisponible une semaine — un risque plus immédiat que Redis.</li>
+  <li><strong>Aucun critère de fin mesurable.</strong> Comment sait-on que « trancher » ou « sécuriser » est terminé, avant de passer à l'étape suivante ?</li>
+  <li><strong>Test de non-régression avant de toucher au code.</strong> Personne ne propose ne serait-ce qu'un jeu de tests manuels sur les parcours critiques : achat, paiement, upload.</li>
+</ul>
+
+<h2 class="sec">La recommandation</h2>
+
+<div class="verdict">
+  <h3>Garder les quatre phases. Changer leur ordre, et en insérer deux.</h3>
+  <p>Le plan du propriétaire n'est pas mauvais sur le fond : l'arborescence cible est saine et les quatre chantiers sont les bons. Le défaut est entièrement dans la séquence — et il est réparable en insérant deux phases devant.</p>
+  <p><strong>Phase 0, Filet &amp; vérité</strong> — premier commit git, correctifs de sécurité, tests de fumée, environnement de recette, inventaire de ce qui tourne réellement. Une semaine. Non négociable : c'est la condition de faisabilité de tout le reste.</p>
+  <p><strong>Phase 1, Trancher</strong> — une version canonique par famille dupliquée, purge du mort, chaque arbitrage écrit dans une décision documentée. Deux semaines. C'est la réponse à l'objection du Penseur Premiers Principes : le rangement ne masque rien s'il est précédé d'une décision écrite.</p>
+  <p>Puis le rangement (4 semaines), l'outillage <em>avant</em> Docker et non après (3 semaines), Docker (3 semaines), Redis (3 semaines). <strong>Environ 16 semaines pour un développeur seul</strong>, pas quelques sprints.</p>
+  <p>Le chairman s'écarte de la majorité sur un point : le rangement <em>doit</em> avoir lieu, contre l'avis du Penseur Premiers Principes. Mais sa mise en garde est intégrée sous forme de contrainte — un enregistrement de décision par arbitrage, pour qu'aucun choix ne soit rendu invisible par le déplacement.</p>
+</div>
+
+<div class="first">
+  <span class="tag">La première chose à faire</span>
+  <h3>Écrire le <code style="background:transparent;padding:0;font-size:.9em">.gitignore</code>, puis committer</h3>
+  <code>git add -A
+git commit -m "FEAT-000: état initial avant restructuration"</code>
+  <p>Cinq minutes de travail. Le <code>.gitignore</code> d'abord, sinon le commit avale 3,3 Go d'artefacts de build. Tant que ce commit n'existe pas, aucune autre étape n'est raisonnable : chacune serait un pari sur le fait de ne jamais se tromper, sur 9 499 fichiers, en production.</p>
+</div>
+
+<h2 class="sec">Position de chaque conseiller</h2>
+
+<div class="grid-scroll">
+<table class="align">
+  <thead>
+    <tr>
+      <th>Conseiller</th>
+      <th>Git d'abord</th>
+      <th>Sécurité avant rangement</th>
+      <th>Trancher avant déplacer</th>
+      <th>Rangement utile</th>
+      <th>Chiffre le calendrier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Le Contrarien</td><td><span class="dot d-yes"></span>oui</td><td><span class="dot d-yes"></span>oui</td><td><span class="dot d-yes"></span>oui</td><td><span class="dot d-na"></span>—</td><td><span class="dot d-no"></span>non</td></tr>
+    <tr><td>Premiers Principes</td><td><span class="dot d-na"></span>—</td><td><span class="dot d-yes"></span>oui</td><td><span class="dot d-yes"></span><strong>central</strong></td><td><span class="dot d-no"></span><strong>non</strong></td><td><span class="dot d-no"></span>non</td></tr>
+    <tr><td>L'Expansionniste</td><td><span class="dot d-no"></span>non</td><td><span class="dot d-no"></span><strong>ignore</strong></td><td><span class="dot d-no"></span>non</td><td><span class="dot d-yes"></span><strong>oui</strong></td><td><span class="dot d-no"></span>non</td></tr>
+    <tr><td>L'Outsider</td><td><span class="dot d-na"></span>—</td><td><span class="dot d-na"></span>—</td><td><span class="dot d-yes"></span>oui</td><td><span class="dot d-no"></span>doute</td><td><span class="dot d-no"></span>non</td></tr>
+    <tr><td>L'Exécutant</td><td><span class="dot d-yes"></span><strong>oui</strong></td><td><span class="dot d-yes"></span>oui</td><td><span class="dot d-yes"></span>oui</td><td><span class="dot d-yes"></span><strong>oui</strong></td><td><span class="dot d-yes"></span><strong>16 sem.</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="legend"><span class="dot d-yes"></span>position tenue &nbsp;·&nbsp; <span class="dot d-no"></span>position contraire ou absente &nbsp;·&nbsp; <span class="dot d-na"></span>non abordé</p>
+
+<p style="color:var(--ink-2);font-size:15px;margin-top:24px">Deux tensions produisent l'essentiel de la valeur du council. <strong>Premiers Principes contre l'Exécutant</strong> : tout repenser ou avancer maintenant — c'est ce désaccord qui a produit la Phase 1, qui donne raison aux deux. <strong>L'Expansionniste contre tous les autres</strong> : son isolement sur la ligne « sécurité » est précisément ce que la relecture croisée devait détecter, et l'a détecté à l'unanimité.</p>
+
+<h2 class="sec">Les cinq réponses complètes</h2>
+
+<details>
+  <summary>Le Contrarien <span class="role">cherche le défaut fatal</span></summary>
+  <div class="body">
+    <p>Ce plan est dangereux dans son ordre exact. <strong>Le vice caché : « restructurer » n'est pas une opération neutre ici.</strong> Sur un projet normal, déplacer des fichiers dans <code>backend/</code>, <code>clients/web/</code>, <code>assets/</code> est mécanique. Ici, 30 emplacements font du <code>shell_exec</code> PHP→Python avec des chemins codés en dur, 142 scripts à la racine s'incluent entre eux par chemin, et il existe une triple duplication divergente de l'API mobile. Avant de déplacer un seul fichier, il faut savoir <em>laquelle des trois versions</em> tourne réellement en production. Personne ne le dit. Déplacer sans avoir répondu, c'est déplacer un mensonge dans une jolie arborescence.</p>
+    <p><strong>Le vrai piège : zéro commit git.</strong> On restructure un projet en production, en RDC, sans filet de retour arrière. Si le déplacement casse un <code>include</code> relatif quelque part dans les 496 Ko de <code>live/index.php</code> ou les 273 Ko de <code>cart.views.php</code>, il n'y a ni <code>git diff</code> ni <code>git revert</code> — juste la sauvegarde manuelle <code>boutique - Copie/</code>, qui ne couvre qu'un sous-ensemble. Étape zéro non négociable, absente du plan : git init réel, premier commit de l'état actuel tel quel.</p>
+    <p><strong>L'ordre proposé enterre la sécurité derrière trois étapes.</strong> Upload RCE non authentifié, root MySQL en dur dans 47 fichiers, clé Firebase en clair, dumps SQL de 41 Mo accessibles : ce ne sont pas des dettes techniques, ce sont des portes ouvertes aujourd'hui. Un attaquant ne se soucie pas de votre roadmap.</p>
+    <p>Ordre réel à imposer : (0) git init + commit, (1) fermer les failles actives sans toucher à la structure, (2) identifier le code réellement exécuté en prod, (3) <em>alors</em> restructurer.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Le Penseur Premiers Principes <span class="role">reconstruit le problème</span></summary>
+  <div class="body">
+    <p><strong>La question posée n'est pas la bonne.</strong> Le propriétaire demande « comment déplacer les fichiers dans les bons dossiers », mais ce qu'il faut résoudre, c'est « pourquoi ce dépôt est-il illisible et dangereux ». Ce ne sont pas les mêmes problèmes, et l'arborescence cible ne touche à aucun des deux.</p>
+    <p>La difficulté de lecture ne vient pas de l'emplacement des fichiers sur le disque, elle vient de ce que <strong>cinq systèmes différents, avec cinq modèles mentaux différents, partagent le même espace de noms, la même base de données et le même exécutable PHP, sans frontière de processus.</strong> Renommer <code>boutique/</code> en <code>backend/marketplace/</code> ne change rien : <code>ajax_get_profile.php</code> existera toujours en trois versions divergentes, juste dans un dossier au plus joli nom. Un déplacement de dossier est une opération syntaxique sur un problème sémantique. Il produira, au mieux, un habillage — un dépôt qui a l'air propre et reste structurellement le même chaos, ce qui est <em>pire</em> qu'avant, parce que la belle façade décourage désormais l'audit qu'il faudrait continuer à faire.</p>
+    <p>Deuxième présupposé à casser : « restructurer » suppose qu'il existe une seule application. Il y en a cinq, avec des cycles de vie, des niveaux de qualité et des criticités différentes. Les traiter comme un seul dossier à réorganiser, c'est déjà avoir accepté leur fusion de fait — l'erreur même qui a produit ce dépôt.</p>
+    <p>Ce sur quoi il faut commencer : pas déplacer, mais <strong>trancher</strong>. Pour chaque triplet dupliqué, désigner une version canonique et supprimer les autres. Pour chacune des cinq applications, décider si elle reste, meurt, ou devient un service isolé avec sa propre frontière réseau. C'est un travail de décision humaine, fichier par fichier — pas un <code>mv</code> en masse.</p>
+  </div>
+</details>
+
+<details>
+  <summary>L'Expansionniste <span class="role">cherche le potentiel manqué</span></summary>
+  <div class="body">
+    <p>Ce que tout le monde va voir dans cet audit, c'est de la dette. Ce que je vois, c'est un inventaire d'actifs que le propriétaire n'a pas encore réalisé qu'il possède — et la restructuration, bien menée, est le moment de les faire sortir.</p>
+    <p><strong>Le vrai sous-évalué : NOURU n'est pas un module, c'est le produit.</strong> Une petite équipe congolaise a livré la recherche sémantique texte+image par CLIP, le live commerce avec intervention spectateur en visio, et le paiement mobile money natif (MaxiCash + Flutterwave) — dans un pays où la plupart des marketplaces africaines n'ont même pas de recherche full-text correcte. <code>clients/mobile</code> + <code>backend</code> proprement séparés, ça ne range pas juste NOURU : ça le rend <strong>extractible</strong>. Le jour où la structure cible existe, rien n'empêche de sortir NOURU comme produit autonome, sous licence, vendu à d'autres marketplaces d'Afrique francophone qui n'ont ni le budget ni le temps de construire un moteur CLIP + live commerce depuis zéro. Le module fidélité déjà structuré en src/tests/migrations/docs est un signal : cette équipe sait packager quand elle veut.</p>
+    <p><strong>Le découpage <code>backend/</code> débloque une deuxième API sans le savoir.</strong> Une fois l'API mobile réduite à une source unique, ce backend devient vendable en marque blanche à d'autres commerçants congolais qui veulent « un site + une app » sans reconstruire le moteur de recherche IA ni le live commerce. Le dossier <code>desktop/</code> vide n'est pas un oubli à combler plus tard — c'est le signal que le propriétaire pense déjà multi-surface. Je pousserais plus loin : penser <code>clients/</code> non pas comme web/mobile/desktop mais comme <strong>marque blanche par tenant</strong>.</p>
+    <p>Ce que la dockerisation débloque au-delà du déploiement propre : un environnement reproductible en une commande, c'est la condition pour former d'autres développeurs sur ce vrai projet en production — un vivier de recrutement déjà disponible via les autres casquettes du propriétaire. Le TODO documenté à chaque étape n'est pas de l'hygiène : c'est le prospectus qu'on montre à un investisseur ou à un co-fondateur technique pour prouver que le projet est gouvernable, pas juste codé.</p>
+  </div>
+</details>
+
+<details>
+  <summary>L'Outsider <span class="role">œil neuf, aucun contexte</span></summary>
+  <div class="body">
+    <p><strong>Le mot qui casse tout dans cette demande, c'est « simple ».</strong> Simple pour qui ? La personne qui a écrit <code>ajax_filtre_boutique_premium4.php</code> à côté de <code>1.php</code> et <code>X.php</code> a un modèle mental qui n'a rien à voir avec <code>docs/clients/backend/assets</code>. Réorganiser sans d'abord établir <em>qui lit quoi et pour quoi faire</em> revient à ranger une pièce en feu par couleur de meuble.</p>
+    <p>Les catégories proposées ne tiennent pas. <strong><code>assets/</code></strong> est un panier fourre-tout qui va absorber le CSV de géoloc de 335 Mo, les 90 Mo de dumps SQL, l'APK, l'installateur Rust — des choses qui n'ont rien en commun sinon « pas du code ». Un dump de base de données n'est pas un « asset partagé », c'est une sauvegarde, potentiellement avec des données de production sensibles, potentiellement à exclure du dépôt entièrement.</p>
+    <p><strong><code>backend/</code></strong> au singulier suppose une seule API. Rien ne dit si <code>livekit/</code>, <code>livekite/</code>, <code>chat_server/</code> (vide) et <code>nouru_/</code> (3,3 Go, 85 % du total, jamais expliqué) sont des services séparés, des sous-modules du backend, ou des trucs morts. Personne ne sait ce qu'est <code>nouru_/</code>. C'est la question qui devrait bloquer tout le reste, et elle n'est même pas posée.</p>
+    <p><strong><code>clients/desktop/</code></strong> rangé au même niveau que web et mobile alors qu'il « n'existe pas encore » — ce n'est pas un dossier, c'est un vœu. Le mettre dans le plan de rangement mélange l'état réel et l'état désiré, ce qui va faire chercher des gens dans du vide plus tard.</p>
+    <p>Ce qui est tenu pour évident et ne l'est pas : que les quatre <code>recherche*.php</code> et les trois <code>headers*.php</code> peuvent être triés par un humain qui devine lequel est « le bon » sans lire le code de production qui tourne actuellement. Sur l'ordre : dockeriser avant même de savoir ce qui compose l'app est prématuré, mais le vrai problème est en amont — <strong>il n'y a aucune étape 0</strong> : identifier quel code tourne réellement en production, avant tout déplacement.</p>
+  </div>
+</details>
+
+<details>
+  <summary>L'Exécutant <span class="role">et lundi matin, on fait quoi ?</span></summary>
+  <div class="body">
+    <p><strong>Ordre proposé : mauvais, dans cet ordre il coupe la prod.</strong> « Restructurer les dossiers » en premier, sur une app en production où les URL publiques sont des chemins de fichiers, sans un seul commit git — c'est un suicide sans filet. Bouger <code>boutique/</code>, la racine et ses 142 scripts, ou les 3 copies divergentes d'API vers <code>backend/</code> casse instantanément tout lien externe, tout webhook de paiement, toute URL indexée ou en cache mobile. Et sans historique git, une régression n'est même pas récupérable en 30 secondes.</p>
+    <p><strong>Lundi matin, la vraie première action n'est pas dans le plan proposé</strong> : <code>git add -A &amp;&amp; git commit -m "snapshot avant tout"</code>. Une commande, cinq minutes, et pour la première fois ce projet a un filet.</p>
+    <p>Ensuite, avant toute restructuration : couper le risque immédiat — RCE de l'uploader 2010, identifiants admin en clair, clé Firebase en clair, root MySQL sans mot de passe dans 47 fichiers. Ça n'a rien à voir avec l'arborescence, mais c'est plus urgent que n'importe quelle réorganisation.</p>
+    <p>Sur l'ordre du plan : (1) la restructuration ne peut pas se faire en un bloc — il faut un mapping ancien→nouveau chemin, puis des redirections Apache pour chaque URL publique déplacée, sinon l'application mobile déjà buildée (124 Mo d'APK en production) pointe vers des fichiers qui n'existent plus. (2) Dockeriser avant que la structure soit stable = dockeriser deux fois. (3) Redis avant que le legacy tienne debout = complexité ajoutée sur une base qui a encore 3 copies d'API divergentes. (4) L'outillage dev en dernier alors que c'est justement ce qui manque le plus à un développeur seul : ça devrait venir bien plus tôt.</p>
+    <p><strong>Estimation réaliste, un seul développeur sous Windows/XAMPP</strong> : commit + audit sécurité = 1 semaine. Dédup des 3 API + suppression des parasites = 1-2 semaines. Restructuration réelle avec redirections = 3-4 semaines minimum, pas « une étape ». Docker = 2-3 semaines de plus après que la structure soit stable. <strong>Deux mois minimum avant même de penser à Redis.</strong></p>
+    <p><strong>Irréalisable en l'état</strong> : dockeriser « chaque dossier » séparément — avec zéro autoloader et des includes en dur partout, ça n'a pas de sens technique, ça duplique la config PDO dans des conteneurs isolés. Le client desktop qui n'existe pas encore n'a rien à faire dans ce chantier : c'est une distraction, pas une priorité.</p>
+  </div>
+</details>
+
+<h2 class="sec">La relecture croisée</h2>
+
+<details>
+  <summary>Ce que les relecteurs ont retenu <span class="role">5 relectures en aveugle</span></summary>
+  <div class="body">
+    <p><strong>Réponse la plus forte — pas de consensus, et c'est instructif.</strong> Deux voix pour le Contrarien (« le diagnostic le plus précis et une séquence corrective actionnable dès demain matin »), deux voix pour Premiers Principes (« la seule à contester la question elle-même plutôt qu'à optimiser le plan proposé »), une voix pour l'Exécutant (« la seule qui joint un diagnostic correct à un chiffrage concret »). Le partage recoupe exactement la tension centrale : diagnostiquer juste ou avancer vite.</p>
+    <p><strong>Plus gros angle mort — unanimité contre l'Expansionniste.</strong> Cinq relecteurs sur cinq. Extraits : « il traite un système en danger actif comme un actif à valoriser » · « vendre en marque blanche un système avec root MySQL en clair dans 47 fichiers n'est pas une opportunité différée, c'est une responsabilité juridique immédiate » · « il répond à “quel est le potentiel” sans jamais répondre à “est-ce que ça tient debout” ».</p>
+    <p><strong>Ce que les cinq ont manqué.</strong> Quatre relecteurs sur cinq citent la <em>continuité de service</em> : personne n'a demandé qui gère les commandes, les paiements mobile money et les lives en cours pendant des semaines de déplacement de fichiers, ni proposé d'environnement miroir. Quatre citent le <em>facteur bus</em> : un seul développeur sur 2,2 M de lignes, dont l'indisponibilité une semaine est un risque plus concret que Redis. Trois soulèvent l'<em>exposition réglementaire</em> des données clients. Deux relèvent l'absence de <em>critère de fin mesurable</em> et de <em>test de non-régression</em>, même manuel, sur les parcours critiques.</p>
+    <p style="color:var(--ink-3);font-size:14px">Un relecteur va plus loin que la question posée : « personne ne questionne le “un seul dev” comme contrainte à lever — embaucher ou déléguer avant une restructuration lourde change tout le calcul ». Reporté en question ouverte plutôt qu'en recommandation : ce n'est pas au council d'en décider.</p>
+  </div>
+</details>
+
+<footer>
+  Council tenu le 9 septembre 2026 · Méthodologie <a href="https://x.com/karpathy" style="color:var(--accent)">Andrej Karpathy</a>, adaptation Claude Code<br>
+  Objet : ordre et contenu du plan de restructuration KIMRAH<br>
+  Transcript complet : <code>council-transcript-2026-09-09.md</code> · Plan issu de la délibération : <code>PLAN_RESTRUCTURATION_KIMRAH.md</code>
+</footer>
+
+</div>
+</body>
+</html>

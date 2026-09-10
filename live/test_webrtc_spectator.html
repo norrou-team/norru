@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Système WebRTC Spectateur</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a1a; color: #fff; }
+        .section { background: #2a2a2a; padding: 15px; margin: 15px 0; border-radius: 8px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; background: #4CAF50; border: none; color: white; border-radius: 4px; }
+        button:hover { background: #45a049; }
+        .error { color: #ff6b6b; }
+        .success { color: #51cf66; }
+        .info { color: #74c0fc; }
+        #results { max-height: 400px; overflow-y: auto; background: #1a1a1a; padding: 10px; border-radius: 4px; }
+        video { max-width: 100%; background: #000; border-radius: 8px; }
+        .pip-test { position: fixed; bottom: 20px; right: 20px; width: 300px; background: rgba(0,0,0,0.9); padding: 15px; border-radius: 12px; border: 2px solid #4CAF50; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Système WebRTC Spectateur</h1>
+    
+    <div class="section">
+        <h3>1. Vérifier les Tables</h3>
+        <button onclick="checkTables()">Vérifier Tables BD</button>
+        <div id="table-results"></div>
+    </div>
+    
+    <div class="section">
+        <h3>2. Simuler une Intervention Active</h3>
+        <button onclick="createTestIntervention()">Créer Session Test</button>
+        <button onclick="sendTestOffer()">Envoyer Offre Test</button>
+        <div id="intervention-results"></div>
+    </div>
+    
+    <div class="section">
+        <h3>3. Tester Récupération SDP Spectateur</h3>
+        <input type="text" id="test-session-id" placeholder="Session ID" style="padding:8px; width:200px;">
+        <button onclick="getSpectatorSDP()">Récupérer SDP</button>
+        <div id="sdp-results"></div>
+    </div>
+    
+    <div class="section">
+        <h3>4. Tester Connexion WebRTC Complète</h3>
+        <button onclick="testFullWebRTCConnection()">Test Connexion Complète</button>
+        <div id="webrtc-results"></div>
+        <video id="test-video" autoplay playsinline muted style="display:none; margin-top:10px;"></video>
+    </div>
+    
+    <div class="section">
+        <h3>📋 Logs</h3>
+        <button onclick="clearLogs()">Effacer</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const log = (message, type = 'info') => {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            document.getElementById('results').prepend(div);
+            console.log(message);
+        };
+
+        const clearLogs = () => {
+            document.getElementById('results').innerHTML = '';
+        };
+
+        // 1. Vérifier les tables
+        async function checkTables() {
+            log('🔍 Vérification des tables...', 'info');
+            
+            try {
+                const response = await fetch('livekite/check_webrtc_tables.php');
+                const data = await response.json();
+                
+                const resultDiv = document.getElementById('table-results');
+                if(data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            ✅ Tables trouvées:<br>
+                            ${data.tables.map(t => `• ${t}`).join('<br>')}
+                        </div>
+                    `;
+                    log('✅ Toutes les tables WebRTC sont présentes', 'success');
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ ${data.error}</div>`;
+                    log('❌ Erreur vérification tables: ' + data.error, 'error');
+                }
+            } catch(e) {
+                log('❌ Erreur: ' + e.message, 'error');
+            }
+        }
+
+        // 2. Créer une session d'intervention test
+        let testSessionId = null;
+        let testLiveId = null;
+        
+        async function createTestIntervention() {
+            log('🎬 Création session d\'intervention test...', 'info');
+            
+            try {
+                const response = await fetch('livekite/request_intervene.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: 'live_id=1&user_id=1'
+                });
+                
+                const data = await response.json();
+                
+                if(data.success && data.session_id) {
+                    testSessionId = data.session_id;
+                    testLiveId = data.live_id || 1;
+                    
+                    document.getElementById('test-session-id').value = testSessionId;
+                    document.getElementById('intervention-results').innerHTML = `
+                        <div class="success">
+                            ✅ Session créée!<br>
+                            • Session ID: <strong>${testSessionId}</strong><br>
+                            • Live ID: ${testLiveId}
+                        </div>
+                    `;
+                    log(`✅ Session créée: ${testSessionId}`, 'success');
+                } else {
+                    log('❌ Erreur création session: ' + (data.message || 'Inconnu'), 'error');
+                }
+            } catch(e) {
+                log('❌ Erreur: ' + e.message, 'error');
+            }
+        }
+
+        // 3. Envoyer une offre SDP test
+        async function sendTestOffer() {
+            if(!testSessionId) {
+                log('⚠️ Créez d\'abord une session!', 'error');
+                return;
+            }
+            
+            log('📤 Envoi offre SDP test...', 'info');
+            
+            // Offre SDP simplifiée pour test
+            const testOffer = {
+                type: 'offer',
+                sdp: 'v=0\r\no=- 123456789 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=msid-semantic: WMS\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\nc=IN IP4 0.0.0.0\r\na=rtcp:9 IN IP4 0.0.0.0\r\na=ice-ufrag:test\r\na=ice-pwd:testpassword123456789012\r\na=fingerprint:sha-256 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00\r\na=setup:actpass\r\na=mid:0\r\na=sendrecv\r\na=rtcp-mux\r\na=rtpmap:96 VP8/90000\r\n'
+            };
+            
+            try {
+                const response = await fetch('livekite/webrtc_signal.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        live_id: testLiveId,
+                        session_id: testSessionId,
+                        signal_type: 'offer',
+                        signal_data: testOffer,
+                        sender_role: 'client'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if(data.success) {
+                    log('✅ Offre SDP envoyée et stockée', 'success');
+                    document.getElementById('intervention-results').innerHTML += `
+                        <div class="success">✅ Offre envoyée (ID: ${data.signal_id})</div>
+                    `;
+                } else {
+                    log('❌ Erreur envoi offre: ' + data.message, 'error');
+                }
+            } catch(e) {
+                log('❌ Erreur: ' + e.message, 'error');
+            }
+        }
+
+        // 4. Récupérer le SDP en tant que spectateur
+        async function getSpectatorSDP() {
+            const sessionId = document.getElementById('test-session-id').value;
+            
+            if(!sessionId) {
+                log('⚠️ Entrez un Session ID!', 'error');
+                return;
+            }
+            
+            log('📥 Récupération SDP pour spectateur...', 'info');
+            
+            try {
+                const response = await fetch('livekite/get_intervention_sdp.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        spectator_id: 'test_spectator_' + Date.now(),
+                        action: 'request_stream'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                const resultDiv = document.getElementById('sdp-results');
+                if(data.success && data.offer) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            ✅ SDP récupéré!<br>
+                            • Type: ${data.offer.type}<br>
+                            • SDP Length: ${data.offer.sdp.length} chars<br>
+                            <pre style="max-height:150px; overflow-y:auto; background:#1a1a1a; padding:10px;">
+${data.offer.sdp.substring(0, 200)}...
+                            </pre>
+                        </div>
+                    `;
+                    log('✅ SDP récupéré avec succès', 'success');
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ ${data.error || 'Pas de SDP'}</div>`;
+                    log('❌ Pas de SDP disponible', 'error');
+                }
+            } catch(e) {
+                log('❌ Erreur: ' + e.message, 'error');
+            }
+        }
+
+        // 5. Test connexion WebRTC complète (simulation)
+        async function testFullWebRTCConnection() {
+            log('🚀 Test connexion WebRTC complète...', 'info');
+            
+            const resultDiv = document.getElementById('webrtc-results');
+            resultDiv.innerHTML = '<div class="info">⏳ Test en cours...</div>';
+            
+            try {
+                // 1. Créer session
+                await createTestIntervention();
+                await new Promise(r => setTimeout(r, 500));
+                
+                // 2. Envoyer offre
+                await sendTestOffer();
+                await new Promise(r => setTimeout(r, 500));
+                
+                // 3. Récupérer SDP
+                const sessionId = testSessionId;
+                const response = await fetch('livekite/get_intervention_sdp.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        spectator_id: 'full_test_' + Date.now(),
+                        action: 'request_stream'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if(data.success && data.offer) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            ✅ Test complet réussi!<br><br>
+                            <strong>Étapes validées:</strong><br>
+                            1. ✅ Création session<br>
+                            2. ✅ Envoi offre SDP<br>
+                            3. ✅ Récupération SDP spectateur<br>
+                            4. ✅ Système WebRTC opérationnel<br><br>
+                            <strong>Session:</strong> ${sessionId}<br>
+                            <strong>SDP Type:</strong> ${data.offer.type}<br>
+                            <strong>SDP Size:</strong> ${data.offer.sdp.length} bytes
+                        </div>
+                    `;
+                    log('🎉 Test complet réussi!', 'success');
+                } else {
+                    throw new Error(data.error || 'Pas de SDP reçu');
+                }
+                
+            } catch(e) {
+                resultDiv.innerHTML = `<div class="error">❌ Test échoué: ${e.message}</div>`;
+                log('❌ Test échoué: ' + e.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

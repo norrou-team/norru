@@ -1,0 +1,13 @@
+# Allow access to all files in api folder and subfolders
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+# Optional: Force text/html content type for PHP files
+<FilesMatch "\.php$">
+    AddType application/json .php
+    Header set Content-Type "application/json; charset=utf-8"
+</FilesMatch>
+
+# Enable direct access to API files
+DirectoryIndex index.html index.php

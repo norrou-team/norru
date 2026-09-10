@@ -1,0 +1,10 @@
+# Bloque l'accès web aux sauvegardes de base de données.
+# Ajouté le 2026-09-09 — mesure d'urgence, voir PLAN_RESTRUCTURATION_KIMRAH.md (FEAT-104).
+# Ces fichiers doivent être DEPLACES hors de la racine web ; ce blocage n'est qu'un pansement.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

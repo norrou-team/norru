@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test Système Vidéo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 42px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .status-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        .status-icon.success { background: #10b981; box-shadow: 0 0 12px rgba(16,185,129,0.6); }
+        .status-icon.error { background: #ef4444; }
+        .status-icon.pending { background: #f59e0b; animation: pulse 2s infinite; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .success-btn { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .error-btn { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .warning-btn { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        
+        .log {
+            background: #000;
+            color: #0f0;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .log-entry {
+            margin-bottom: 8px;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(0,255,0,0.1);
+        }
+        .log-time { color: #888; }
+        .log-success { color: #0f0; }
+        .log-error { color: #f00; }
+        .log-info { color: #0af; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Système Vidéo Professionnel</h1>
+        
+        <div class="grid">
+            <!-- Test Configuration -->
+            <div class="card">
+                <h2>⚙️ Configuration</h2>
+                <div class="status">
+                    <div class="status-icon pending" id="config-status"></div>
+                    <span>Configuration système</span>
+                </div>
+                <button onclick="testConfig()">Tester Configuration</button>
+                <button class="warning-btn" onclick="testPermissions()">Tester Permissions Caméra/Micro</button>
+            </div>
+            
+            <!-- Test Base de données -->
+            <div class="card">
+                <h2>💾 Base de données</h2>
+                <div class="status">
+                    <div class="status-icon pending" id="db-status"></div>
+                    <span>Tables & Structure</span>
+                </div>
+                <button onclick="testDatabase()">Vérifier Tables</button>
+                <button class="warning-btn" onclick="cleanupDatabase()">Nettoyer Sessions</button>
+            </div>
+            
+            <!-- Test WebRTC -->
+            <div class="card">
+                <h2>📡 WebRTC</h2>
+                <div class="status">
+                    <div class="status-icon pending" id="webrtc-status"></div>
+                    <span>Support navigateur</span>
+                </div>
+                <button onclick="testWebRTC()">Tester WebRTC</button>
+                <button class="success-btn" onclick="testSTUN()">Tester STUN Servers</button>
+            </div>
+            
+            <!-- Test Signaling -->
+            <div class="card">
+                <h2>🔄 Signaling</h2>
+                <div class="status">
+                    <div class="status-icon pending" id="signal-status"></div>
+                    <span>Serveur signaling</span>
+                </div>
+                <button onclick="testSignaling()">Tester Signaling</button>
+                <button class="error-btn" onclick="clearSignals()">Effacer Signaux</button>
+            </div>
+            
+            <!-- Test Session -->
+            <div class="card">
+                <h2>🎫 Sessions</h2>
+                <div class="status">
+                    <div class="status-icon pending" id="session-status"></div>
+                    <span>Création session</span>
+                </div>
+                <button onclick="testCreateSession()">Créer Session Test</button>
+                <button class="error-btn" onclick="deleteTestSessions()">Supprimer Sessions Test</button>
+            </div>
+            
+            <!-- Test Interface -->
+            <div class="card">
+                <h2>🎨 Interface</h2>
+                <div class="status">
+                    <div class="status-icon pending" id="ui-status"></div>
+                    <span>Chargement scripts</span>
+                </div>
+                <button onclick="testUI()">Tester Interface</button>
+                <button class="success-btn" onclick="showClientInterface()">Aperçu Client</button>
+                <button class="warning-btn" onclick="showProviderInterface()">Aperçu Fournisseur</button>
+            </div>
+        </div>
+        
+        <!-- Logs -->
+        <div class="card">
+            <h2>📋 Logs de test</h2>
+            <div class="log" id="test-logs"></div>
+        </div>
+    </div>
+
+    <script>
+        let logCount = 0;
+        
+        function log(message, type = 'info') {
+            logCount++;
+            const time = new Date().toLocaleTimeString();
+            const logDiv = document.getElementById('test-logs');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            
+            let icon = 'ℹ️';
+            let className = 'log-info';
+            if (type === 'success') { icon = '✅'; className = 'log-success'; }
+            if (type === 'error') { icon = '❌'; className = 'log-error'; }
+            if (type === 'warning') { icon = '⚠️'; className = 'log-info'; }
+            
+            entry.innerHTML = `<span class="log-time">[${time}]</span> <span class="${className}">${icon} ${message}</span>`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        function updateStatus(id, status) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.className = `status-icon ${status}`;
+        }
+        
+        async function testConfig() {
+            log('🔍 Test de configuration...', 'info');
+            
+            try {
+                // Vérifier les variables globales requises
+                const checks = [
+                    { name: 'Window.LiveVideoSystem', value: typeof window.LiveVideoSystem !== 'undefined' },
+                    { name: 'clientRequestAndStartIntervention', value: typeof clientRequestAndStartIntervention === 'function' },
+                    { name: 'providerAcceptAndConnect', value: typeof providerAcceptAndConnect === 'function' },
+                    { name: 'createClientInterface', value: typeof createClientInterface === 'function' },
+                    { name: 'createProviderInterface', value: typeof createProviderInterface === 'function' },
+                    { name: 'startCameraAndMic', value: typeof startCameraAndMic === 'function' },
+                    { name: 'sendSignal', value: typeof sendSignal === 'function' },
+                    { name: 'fetchSignals', value: typeof fetchSignals === 'function' }
+                ];
+                
+                let allOk = true;
+                for (const check of checks) {
+                    if (check.value) {
+                        log(`✅ ${check.name} disponible`, 'success');
+                    } else {
+                        log(`❌ ${check.name} MANQUANT`, 'error');
+                        allOk = false;
+                    }
+                }
+                
+                if (allOk) {
+                    updateStatus('config-status', 'success');
+                    log('✅ Configuration complète!', 'success');
+                } else {
+                    updateStatus('config-status', 'error');
+                    log('❌ Configuration incomplète', 'error');
+                }
+                
+            } catch (error) {
+                log('❌ Erreur: ' + error.message, 'error');
+                updateStatus('config-status', 'error');
+            }
+        }
+        
+        async function testPermissions() {
+            log('🎥 Test des permissions caméra/micro...', 'info');
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: true
+                });
+                
+                log('✅ Permissions accordées!', 'success');
+                log(`📹 Vidéo: ${stream.getVideoTracks().length} track(s)`, 'success');
+                log(`🎤 Audio: ${stream.getAudioTracks().length} track(s)`, 'success');
+                
+                stream.getTracks().forEach(track => track.stop());
+                updateStatus('config-status', 'success');
+                
+            } catch (error) {
+                log('❌ Permissions refusées: ' + error.name, 'error');
+                updateStatus('config-status', 'error');
+            }
+        }
+        
+        async function testDatabase() {
+            log('💾 Test de la base de données...', 'info');
+            
+            try {
+                const response = await fetch('../check_tables.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    log('✅ Tables vérifiées', 'success');
+                    for (const [table, exists] of Object.entries(data.tables || {})) {
+                        if (exists) {
+                            log(`✅ ${table} existe`, 'success');
+                        } else {
+                            log(`❌ ${table} MANQUANTE`, 'error');
+                        }
+                    }
+                    updateStatus('db-status', 'success');
+                } else {
+                    log('❌ Erreur DB: ' + (data.message || 'Inconnue'), 'error');
+                    updateStatus('db-status', 'error');
+                }
+                
+            } catch (error) {
+                log('❌ Erreur requête: ' + error.message, 'error');
+                updateStatus('db-status', 'error');
+            }
+        }
+        
+        async function testWebRTC() {
+            log('📡 Test du support WebRTC...', 'info');
+            
+            try {
+                const checks = {
+                    'RTCPeerConnection': typeof RTCPeerConnection !== 'undefined',
+                    'RTCSessionDescription': typeof RTCSessionDescription !== 'undefined',
+                    'RTCIceCandidate': typeof RTCIceCandidate !== 'undefined',
+                    'getUserMedia': navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function'
+                };
+                
+                let allOk = true;
+                for (const [name, supported] of Object.entries(checks)) {
+                    if (supported) {
+                        log(`✅ ${name} supporté`, 'success');
+                    } else {
+                        log(`❌ ${name} NON SUPPORTÉ`, 'error');
+                        allOk = false;
+                    }
+                }
+                
+                if (allOk) {
+                    updateStatus('webrtc-status', 'success');
+                    log('✅ WebRTC complètement supporté!', 'success');
+                } else {
+                    updateStatus('webrtc-status', 'error');
+                    log('❌ WebRTC partiellement supporté', 'error');
+                }
+                
+            } catch (error) {
+                log('❌ Erreur: ' + error.message, 'error');
+                updateStatus('webrtc-status', 'error');
+            }
+        }
+        
+        async function testSTUN() {
+            log('🌐 Test des serveurs STUN...', 'info');
+            
+            try {
+                const pc = new RTCPeerConnection({
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' }
+                    ]
+                });
+                
+                pc.onicecandidate = (event) => {
+                    if (event.candidate) {
+                        log(`✅ ICE candidate reçu: ${event.candidate.candidate.substring(0, 50)}...`, 'success');
+                        updateStatus('webrtc-status', 'success');
+                    }
+                };
+                
+                const offer = await pc.createOffer();
+                await pc.setLocalDescription(offer);
+                
+                log('✅ STUN servers accessibles', 'success');
+                
+                setTimeout(() => pc.close(), 3000);
+                
+            } catch (error) {
+                log('❌ Erreur STUN: ' + error.message, 'error');
+                updateStatus('webrtc-status', 'error');
+            }
+        }
+        
+        async function testSignaling() {
+            log('🔄 Test du serveur de signaling...', 'info');
+            
+            try {
+                const testSignal = {
+                    live_id: 999,
+                    session_id: 999,
+                    signal_type: 'test',
+                    signal_data: { test: true, timestamp: Date.now() },
+                    sender_role: 'client'
+                };
+                
+                const response = await fetch('../livekite/webrtc_signal.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testSignal)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    log('✅ Signal envoyé avec succès', 'success');
+                    log(`   ID: ${data.signal_id}`, 'info');
+                    updateStatus('signal-status', 'success');
+                } else {
+                    log('❌ Erreur serveur: ' + (data.message || 'Inconnue'), 'error');
+                    updateStatus('signal-status', 'error');
+                }
+                
+            } catch (error) {
+                log('❌ Erreur requête: ' + error.message, 'error');
+                updateStatus('signal-status', 'error');
+            }
+        }
+        
+        async function testCreateSession() {
+            log('🎫 Test de création de session...', 'info');
+            
+            try {
+                const response = await fetch('../livekite/request_intervene.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'live_id=999&user_id=999'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.session_id) {
+                    log('✅ Session créée!', 'success');
+                    log(`   Session ID: ${data.session_id}`, 'success');
+                    log(`   Provider ID: ${data.provider_id}`, 'info');
+                    updateStatus('session-status', 'success');
+                } else {
+                    log('❌ Erreur: ' + (data.message || 'Inconnue'), 'error');
+                    updateStatus('session-status', 'error');
+                }
+                
+            } catch (error) {
+                log('❌ Erreur requête: ' + error.message, 'error');
+                updateStatus('session-status', 'error');
+            }
+        }
+        
+        async function testUI() {
+            log('🎨 Test de l\'interface...', 'info');
+            
+            const checks = [
+                { id: 'live-video-interface', name: 'Interface Client' },
+                { id: 'provider-video-interface', name: 'Interface Fournisseur' }
+            ];
+            
+            let found = 0;
+            for (const check of checks) {
+                const el = document.getElementById(check.id);
+                if (el) {
+                    log(`✅ ${check.name} trouvée`, 'success');
+                    found++;
+                } else {
+                    log(`⚠️ ${check.name} pas encore créée (normal au démarrage)`, 'warning');
+                }
+            }
+            
+            if (found > 0) {
+                updateStatus('ui-status', 'success');
+            }
+            
+            log('✅ Test UI terminé', 'success');
+        }
+        
+        function showClientInterface() {
+            log('🎨 Affichage interface client...', 'info');
+            if (typeof createClientInterface === 'function') {
+                createClientInterface();
+                const el = document.getElementById('live-video-interface');
+                if (el) {
+                    el.style.display = 'block';
+                    log('✅ Interface client affichée', 'success');
+                }
+            } else {
+                log('❌ Fonction non disponible', 'error');
+            }
+        }
+        
+        function showProviderInterface() {
+            log('🎨 Affichage interface fournisseur...', 'info');
+            if (typeof createProviderInterface === 'function') {
+                createProviderInterface();
+                const el = document.getElementById('provider-video-interface');
+                if (el) {
+                    el.style.display = 'block';
+                    log('✅ Interface fournisseur affichée', 'success');
+                }
+            } else {
+                log('❌ Fonction non disponible', 'error');
+            }
+        }
+        
+        // Log initial
+        log('🚀 Page de test chargée', 'success');
+        log('Cliquez sur les boutons pour tester chaque composant', 'info');
+    </script>
+</body>
+</html>

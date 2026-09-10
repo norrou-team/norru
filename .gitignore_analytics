@@ -1,0 +1,6 @@
+# Logs du système de produits récemment consultés
+logs/*.log
+logs/*
+
+# Garder le dossier mais pas son contenu
+!logs/.gitkeep

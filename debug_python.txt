@@ -1,0 +1,10 @@
+Array
+(
+    [0] => Python est introuvable ; exécutez sans arguments à installer à partir du Microsoft Store ou désactivez ce raccourci dans Paramètres > Applications > paramètres d
+    [1] => Traceback (most recent call last):
+    [2] =>   File "C:\xampp\htdocs\EVANTO\KIMRAH/get_recommendations.py", line 2, in <module>
+    [3] =>     import sys, json, mysql.connector, numpy as np
+    [4] => ModuleNotFoundError: No module named 'mysql'
+    [5] => <frozen importlib._bootstrap>:488: RuntimeWarning: The global interpreter lock (GIL) has been enabled to load module 'sklearn.__check_build._check_build', which has not declared that it can run safely without the GIL. To override this behavior and keep the GIL disabled (at your own risk), run with PYTHON_GIL=0 or -Xgil=0.
+    [6] => [101, 96, 94, 93, 89, 83, 126, 95, 145, 144]
+)

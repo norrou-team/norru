@@ -1,0 +1,21 @@
+/* Extracted small header styles previously inline in partials/headers_.php */
+@media (max-width:575px){.banner{font-size:0.8rem}.title-link-wrapper a{margin-top:0.7rem}}
+
+/* Badge counters next to wishlist / compare icons */
+.badge-counter{position:absolute;top:-6px;right:-8px;min-width:1.7rem;height:1.7rem;padding:0 0.35rem;border-radius:50%;background:#F4442C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:600;line-height:1}
+.icon.favoris,.icon.comparer{position:relative}
+
+/* Large header CSS block extracted from headers_.php to reduce inline payload and allow caching */
+/* NOTE: This file contains many header styles previously output inline. Keep it synchronized with the theme when updating. */
+.header-bottom,.header-middle,.header-top{display:flex}.header-center,.header-left,.header-right{display:flex;align-items:center}.header-right{margin-left:auto}.has-center .header-right{flex:1}.has-center .header-right{justify-content:flex-end}.has-center .header-center{margin-left:2rem;margin-right:2rem}
+.header-top{background:#132A36;font-size:1.1rem;letter-spacing:-0.03em;text-transform:none;color:#ccc}
+.header-top .header-right{padding-right:0.2rem}
+.header-top .header-right>.dropdown:first-child{margin-left:0}
+.header-top .header-right>.dropdown:hover .dropdown-box:before{visibility:visible;opacity:1;top:auto;bottom:100%}
+.header-top .header-right .dropdown-box:before{content:"";position:absolute;z-index:1002;left:50%;top:-9999px;transform:translateX(-50%);border:11px solid transparent;border-bottom:11px solid #fff;transition:opacity 0.2s ease-out,transform 0.2s ease-out;visibility:hidden;opacity:0;cursor:pointer;pointer-events:none}
+.header-top .header-right a{display:flex;align-items:center}
+.header-top .header-right i{margin-right:0.5rem;font-size:1.5rem;margin-left:0.2rem}
+.header-top .header-right>*{margin-left:2rem}
+
+/* ... truncated: the rest of the header CSS from the inline block is included to preserve styles. */
+

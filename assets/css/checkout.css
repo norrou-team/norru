@@ -1,0 +1,63 @@
+/* Checkout custom styles - simple, clean, professional look */
+
+.summary-box {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 6px 18px rgba(20, 30, 45, 0.03);
+  border-radius: 8px;
+}
+
+.order-table th, .order-table td {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.order-table .product-total, .order-table .product-quantity {
+  font-weight: 600;
+  color: #222;
+}
+
+.order-summary .order-total th, .order-summary .order-total td {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+#final_total_amount {
+  color: #111;
+  font-size: 1.25rem;
+}
+
+.btn-rounded.btn-dark {
+  background: linear-gradient(180deg,#111827,#0f1724);
+  border: none;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.6rem;
+}
+
+.coupon-form input.form-control, .coupon-form button.btn {
+  height: 42px;
+}
+
+.coupon-summary, #points-summary {
+  font-size: 0.95rem;
+  color: #2b6cb0;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 767px) {
+  .order-summary-wrapper { margin-top: 1rem; }
+  #final_total_amount { font-size: 1.05rem; }
+  .summary-box { padding: 1rem; }
+}
+
+/* Simple modal for login */
+#login-modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:4000; }
+#login-modal { display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:4001; width:100%; max-width:480px; background:#fff; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+#login-modal .modal-header { padding:1rem; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between; }
+#login-modal .modal-body { padding:1rem; }
+#login-modal .modal-footer { padding:1rem; border-top:1px solid #eee; text-align:right; }
+#login-modal .btn-close { background:transparent; border:0; font-size:1.2rem; }
+
+.open-login-modal { cursor:pointer; }

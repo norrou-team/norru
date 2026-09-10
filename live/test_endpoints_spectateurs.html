@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Endpoints Spectateurs</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1e1e1e; color: #d4d4d4; }
+        .test { margin: 20px 0; padding: 15px; background: #2d2d2d; border-left: 4px solid #007acc; }
+        .success { border-left-color: #4ec9b0; }
+        .error { border-left-color: #f48771; }
+        button { padding: 10px 20px; background: #007acc; color: white; border: none; cursor: pointer; margin: 5px; }
+        button:hover { background: #005a9e; }
+        pre { background: #1e1e1e; padding: 10px; overflow-x: auto; border: 1px solid #3e3e3e; }
+        .log { background: #000; color: #0f0; padding: 10px; height: 400px; overflow-y: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Endpoints Système Spectateurs</h1>
+    
+    <div class="test">
+        <h3>1. Test Diagnostic</h3>
+        <button onclick="testDiagnostic()">🔍 Exécuter Diagnostic</button>
+        <div id="result-diagnostic"></div>
+    </div>
+    
+    <div class="test">
+        <h3>2. Test Demande Stream</h3>
+        <button onclick="testRequestStream()">📤 Test Request Stream</button>
+        <div id="result-request"></div>
+    </div>
+    
+    <div class="test">
+        <h3>3. Test Get Offers</h3>
+        <button onclick="testGetOffers()">📥 Test Get Offers</button>
+        <div id="result-offers"></div>
+    </div>
+    
+    <div class="test">
+        <h3>4. Test Get Requests (client-side)</h3>
+        <button onclick="testGetRequests()">📋 Test Get Requests</button>
+        <div id="result-requests"></div>
+    </div>
+    
+    <div class="test">
+        <h3>📝 Logs</h3>
+        <button onclick="clearLogs()">🗑️ Effacer</button>
+        <div class="log" id="logs"></div>
+    </div>
+    
+    <script>
+        const log = (msg, type = 'info') => {
+            const logsDiv = document.getElementById('logs');
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#ff5555' : type === 'success' ? '#55ff55' : '#00ffff';
+            logsDiv.innerHTML += `<div style="color: ${color}">[${time}] ${msg}</div>`;
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        };
+        
+        const clearLogs = () => {
+            document.getElementById('logs').innerHTML = '';
+        };
+        
+        async function testDiagnostic() {
+            const resultDiv = document.getElementById('result-diagnostic');
+            resultDiv.innerHTML = '<p>⏳ Test en cours...</p>';
+            log('▶️ Test diagnostic démarré');
+            
+            try {
+                const response = await fetch('livekite/diagnostic_spectateur.php');
+                const contentType = response.headers.get('content-type');
+                
+                log(`📋 Content-Type: ${contentType}`);
+                
+                if(!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    log(`❌ Réponse non-JSON: ${text.substring(0, 200)}`, 'error');
+                    resultDiv.innerHTML = `<pre style="color:#f48771">${text.substring(0, 500)}</pre>`;
+                    return;
+                }
+                
+                const data = await response.json();
+                log(`✅ JSON valide reçu`, 'success');
+                
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+                if(data.success) {
+                    resultDiv.className = 'test success';
+                    log(`✅ Diagnostic OK`, 'success');
+                } else {
+                    resultDiv.className = 'test error';
+                    log(`❌ Diagnostic erreur: ${data.error}`, 'error');
+                }
+                
+            } catch(e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                resultDiv.innerHTML = `<p style="color:#f48771">❌ ${e.message}</p>`;
+                resultDiv.className = 'test error';
+            }
+        }
+        
+        async function testRequestStream() {
+            const resultDiv = document.getElementById('result-request');
+            resultDiv.innerHTML = '<p>⏳ Test en cours...</p>';
+            log('▶️ Test request stream démarré');
+            
+            try {
+                const testData = {
+                    session_id: 'test_session_123',
+                    client_id: 999,
+                    spectator_id: 'test_spectator_' + Date.now(),
+                    spectator_cust_id: 1
+                };
+                
+                log(`📤 Envoi: ${JSON.stringify(testData)}`);
+                
+                const response = await fetch('livekite/request_spectator_stream.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(testData)
+                });
+                
+                const contentType = response.headers.get('content-type');
+                log(`📋 Content-Type: ${contentType}`);
+                
+                if(!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    log(`❌ Réponse non-JSON`, 'error');
+                    resultDiv.innerHTML = `<pre style="color:#f48771">${text.substring(0, 500)}</pre>`;
+                    return;
+                }
+                
+                const data = await response.json();
+                log(`✅ Réponse JSON: ${JSON.stringify(data)}`, 'success');
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+                if(data.success) {
+                    resultDiv.className = 'test success';
+                } else {
+                    resultDiv.className = 'test error';
+                }
+                
+            } catch(e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                resultDiv.innerHTML = `<p style="color:#f48771">❌ ${e.message}</p>`;
+            }
+        }
+        
+        async function testGetOffers() {
+            const resultDiv = document.getElementById('result-offers');
+            resultDiv.innerHTML = '<p>⏳ Test en cours...</p>';
+            log('▶️ Test get offers démarré');
+            
+            try {
+                const spectatorId = 'test_spectator_' + Date.now();
+                const sessionId = 'test_session_123';
+                
+                const url = `livekite/get_spectator_offer.php?spectator_id=${spectatorId}&session_id=${sessionId}`;
+                log(`📤 GET: ${url}`);
+                
+                const response = await fetch(url);
+                const contentType = response.headers.get('content-type');
+                log(`📋 Content-Type: ${contentType}`);
+                
+                if(!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    log(`❌ Réponse non-JSON`, 'error');
+                    resultDiv.innerHTML = `<pre style="color:#f48771">${text.substring(0, 500)}</pre>`;
+                    return;
+                }
+                
+                const data = await response.json();
+                log(`✅ Réponse: ${JSON.stringify(data)}`, 'success');
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+            } catch(e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                resultDiv.innerHTML = `<p style="color:#f48771">❌ ${e.message}</p>`;
+            }
+        }
+        
+        async function testGetRequests() {
+            const resultDiv = document.getElementById('result-requests');
+            resultDiv.innerHTML = '<p>⏳ Test en cours...</p>';
+            log('▶️ Test get requests démarré');
+            
+            try {
+                const sessionId = 'test_session_123';
+                const url = `livekite/get_spectator_requests.php?session_id=${sessionId}`;
+                log(`📤 GET: ${url}`);
+                
+                const response = await fetch(url);
+                const contentType = response.headers.get('content-type');
+                log(`📋 Content-Type: ${contentType}`);
+                
+                if(!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    log(`❌ Réponse non-JSON`, 'error');
+                    resultDiv.innerHTML = `<pre style="color:#f48771">${text.substring(0, 500)}</pre>`;
+                    return;
+                }
+                
+                const data = await response.json();
+                log(`✅ Réponse: ${JSON.stringify(data)}`, 'success');
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+            } catch(e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                resultDiv.innerHTML = `<p style="color:#f48771">❌ ${e.message}</p>`;
+            }
+        }
+        
+        // Auto-run diagnostic au chargement
+        window.addEventListener('load', () => {
+            log('🚀 Page chargée, exécution auto du diagnostic...');
+            setTimeout(testDiagnostic, 500);
+        });
+    </script>
+</body>
+</html>

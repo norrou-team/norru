@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs Temps Réel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #0f0;
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .controls {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #111;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #0af; }
+        #logs {
+            margin-top: 50px;
+            max-height: calc(100vh - 50px);
+            overflow-y: auto;
+        }
+        .log-line {
+            padding: 2px;
+            margin-bottom: 2px;
+        }
+        .info { color: #0af; }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        .warning { color: #ff0; }
+        .debug { color: #888; }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="clearLogs()">Clear Logs</button>
+        <button onclick="pauseLogs()">Pause</button>
+        <button onclick="resumeLogs()">Resume</button>
+        <button onclick="tailLogs()">Tail to Bottom</button>
+        <span id="log-count" style="color:#f0f; margin-left: auto;">Logs: 0</span>
+    </div>
+    
+    <div id="logs"></div>
+    
+    <script>
+        let logCount = 0;
+        let isPaused = false;
+        let lastLogTime = Date.now();
+        
+        // Intercepter console.log
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        const originalInfo = console.info;
+        
+        function addLog(message, type = 'debug') {
+            if(isPaused) return;
+            
+            logCount++;
+            const timestamp = new Date().toLocaleTimeString();
+            const logsDiv = document.getElementById('logs');
+            
+            const line = document.createElement('div');
+            line.className = `log-line ${type}`;
+            line.textContent = `[${timestamp}] ${message}`;
+            
+            logsDiv.appendChild(line);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+            
+            document.getElementById('log-count').textContent = `Logs: ${logCount}`;
+            
+            // Limiter le nombre de logs
+            if(logsDiv.children.length > 10000) {
+                logsDiv.removeChild(logsDiv.firstChild);
+            }
+        }
+        
+        console.log = function(...args) {
+            originalLog(...args);
+            addLog(args.join(' '), 'info');
+        };
+        
+        console.error = function(...args) {
+            originalError(...args);
+            addLog(args.join(' '), 'error');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn(...args);
+            addLog(args.join(' '), 'warning');
+        };
+        
+        console.info = function(...args) {
+            originalInfo(...args);
+            addLog(args.join(' '), 'info');
+        };
+        
+        function clearLogs() {
+            document.getElementById('logs').innerHTML = '';
+            logCount = 0;
+            document.getElementById('log-count').textContent = 'Logs: 0';
+        }
+        
+        function pauseLogs() {
+            isPaused = true;
+            console.log('⏸️ Logs en pause');
+        }
+        
+        function resumeLogs() {
+            isPaused = false;
+            console.log('▶️ Logs repris');
+        }
+        
+        function tailLogs() {
+            const logsDiv = document.getElementById('logs');
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+        
+        console.log('✅ Capture des logs démarrée');
+    </script>
+</body>
+</html>

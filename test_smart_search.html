@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Kimrah Smart Search - Test Demo</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/smart-search.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .search-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-bar input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-search {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-image-search,
+        .btn-voice-search {
+            background: #f8fafc;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .btn-image-search:hover,
+        .btn-voice-search:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .search-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .option-chip {
+            padding: 8px 16px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-chip:hover,
+        .option-chip.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .status-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 20px;
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse-indicator 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-indicator {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .status-indicator.offline {
+            background: #ef4444;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        
+        .keyboard-shortcuts {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .keyboard-shortcuts h3 {
+            margin-bottom: 10px;
+        }
+        
+        .shortcut {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin: 4px;
+            font-family: monospace;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .status-item {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔍 Kimrah Smart Search</h1>
+            <p>Moteur de recherche intelligent avec IA • Recherche texte • Image • Voix</p>
+        </div>
+        
+        <!-- Barre de recherche principale -->
+        <div class="search-wrapper">
+            <form id="searchForm" onsubmit="return false;">
+                <div class="search-bar">
+                    <input 
+                        type="text" 
+                        id="q" 
+                        placeholder="🔍 Rechercher un produit, une boutique, une catégorie..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn btn-search">
+                        <span>🔍</span>
+                        <span>Rechercher</span>
+                    </button>
+                    <button type="button" class="btn btn-image-search" id="imageSearchBtn" title="Recherche par image (Ctrl+I)">
+                        📸
+                    </button>
+                    <button type="button" class="btn btn-voice-search" id="voiceSearchBtn" title="Recherche vocale (Ctrl+V)">
+                        🎤
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Options de recherche -->
+            <div class="search-options">
+                <div class="option-chip" data-filter="new">✨ Nouveautés</div>
+                <div class="option-chip" data-filter="promo">🔥 Promotions</div>
+                <div class="option-chip" data-filter="trending">📈 Tendances</div>
+                <div class="option-chip" data-filter="best">⭐ Meilleures ventes</div>
+                <div class="option-chip" data-filter="eco">🌱 Éco-responsable</div>
+            </div>
+        </div>
+        
+        <!-- Barre de statut -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-indicator" id="apiStatus"></span>
+                <span id="apiStatusText">Connexion API...</span>
+            </div>
+            <div class="status-item">
+                <span>⚡</span>
+                <span id="searchCount">0 recherches</span>
+            </div>
+            <div class="status-item">
+                <span>⏱️</span>
+                <span id="avgTime">0ms</span>
+            </div>
+            <div class="status-item">
+                <span>🎯</span>
+                <span id="engineMode">Mode: Intelligent</span>
+            </div>
+        </div>
+        
+        <!-- Conteneur des résultats -->
+        <div id="searchResults"></div>
+        
+        <!-- Raccourcis clavier -->
+        <div class="keyboard-shortcuts">
+            <h3>⌨️ Raccourcis clavier</h3>
+            <div>
+                <span class="shortcut">Ctrl + K</span> Focus recherche
+                <span class="shortcut">Ctrl + I</span> Recherche image
+                <span class="shortcut">Ctrl + V</span> Recherche vocale
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Kimrah - Moteur de recherche intelligent propulsé par IA</p>
+            <p>FastAPI • Sentence Transformers • MySQL • jQuery</p>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="js/smart-search.js"></script>
+    
+    <script>
+        // Vérifier le statut de l'API
+        async function checkApiStatus() {
+            try {
+                const response = await fetch('http://localhost:8000/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ keyword: '', limit: 1 })
+                });
+                
+                if (response.ok) {
+                    $('#apiStatus').removeClass('offline');
+                    $('#apiStatusText').text('API connectée');
+                } else {
+                    throw new Error('API error');
+                }
+            } catch (error) {
+                $('#apiStatus').addClass('offline');
+                $('#apiStatusText').text('API déconnectée - Veuillez démarrer l\'API');
+            }
+        }
+        
+        // Vérifier au chargement et toutes les 10 secondes
+        checkApiStatus();
+        setInterval(checkApiStatus, 10000);
+        
+        // Mettre à jour les statistiques
+        setInterval(() => {
+            if (smartSearch) {
+                $('#searchCount').text(smartSearch.stats.totalSearches + ' recherches');
+                $('#avgTime').text(Math.round(smartSearch.stats.avgResponseTime) + 'ms');
+            }
+        }, 1000);
+        
+        // Options de recherche
+        $('.option-chip').on('click', function() {
+            $(this).toggleClass('active');
+            
+            // Collecter les filtres actifs
+            const activeFilters = [];
+            $('.option-chip.active').each(function() {
+                activeFilters.push($(this).data('filter'));
+            });
+            
+            console.log('Filtres actifs:', activeFilters);
+            
+            // Relancer la recherche avec les filtres
+            if (smartSearch && $('#q').val().trim()) {
+                smartSearch.performSmartSearch({
+                    keyword: $('#q').val(),
+                    filters: activeFilters
+                });
+            }
+        });
+        
+        // Message de bienvenue
+        console.log(`
+╔════════════════════════════════════════╗
+║  🚀 KIMRAH SMART SEARCH ENGINE        ║
+║  ────────────────────────────────────  ║
+║  Version: 1.0.0                       ║
+║  Mode: Development                     ║
+║  API: http://localhost:8000           ║
+║  ────────────────────────────────────  ║
+║  Fonctionnalités:                     ║
+║  ✅ Recherche texte sémantique        ║
+║  ✅ Recherche par image               ║
+║  ✅ Recherche vocale                  ║
+║  ✅ Autocomplétion intelligente       ║
+║  ✅ Scoring multi-critères            ║
+║  ────────────────────────────────────  ║
+║  Raccourcis:                          ║
+║  Ctrl+K : Focus recherche             ║
+║  Ctrl+I : Recherche image             ║
+║  Ctrl+V : Recherche vocale            ║
+╚════════════════════════════════════════╝
+        `);
+    </script>
+</body>
+</html>

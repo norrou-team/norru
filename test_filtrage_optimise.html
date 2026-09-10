@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Filtrage Optimisé</title>
+    <link rel="stylesheet" href="assets/css/filtrage-optimise.css">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .test-section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        .test-result { padding: 10px; margin-top: 10px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; border: none; border-radius: 5px; background: #667eea; color: white; }
+        button:hover { background: #764ba2; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test du Système de Filtrage Optimisé</h1>
+    
+    <div class="test-section">
+        <h2>1. Test du CSS</h2>
+        <p>Le fichier CSS doit être chargé pour que les animations fonctionnent.</p>
+        <button id="test-css">Tester CSS</button>
+        <div id="css-result" class="test-result" style="display:none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Test des Filtres de Catégorie</h2>
+        <ul class="widget-body filter-items">
+            <li><a href="#" class="category-filter active" data-category="">Toutes (50)</a></li>
+            <li><a href="#" class="category-filter" data-category="1">Électronique (15)</a></li>
+            <li><a href="#" class="category-filter" data-category="2">Vêtements (20)</a></li>
+            <li><a href="#" class="category-filter" data-category="3">Alimentation (15)</a></li>
+        </ul>
+        <div id="category-result" class="test-result" style="display:none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Test des Filtres d'Offres</h2>
+        <ul class="widget-body filter-items">
+            <li><a href="#" class="offer-filter active" data-offre="">Tous les produits</a></li>
+            <li><a href="#" class="offer-filter" data-offre="1">⚡ Produits en offre</a></li>
+        </ul>
+        <div id="offer-result" class="test-result" style="display:none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Test Feedback Visuel</h2>
+        <button id="test-feedback">Afficher Notification</button>
+        <div id="feedback-result" class="test-result" style="display:none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>5. Test Performance</h2>
+        <button id="test-performance">Tester Rapidité</button>
+        <div id="perf-result" class="test-result" style="display:none;"></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Test 1: CSS chargé
+        $('#test-css').click(function() {
+            const hasTransition = $('.category-filter').css('transition') !== 'all 0s ease 0s';
+            const result = $('#css-result');
+            if (hasTransition) {
+                result.html('✅ CSS chargé correctement! Les transitions sont actives.').addClass('success').removeClass('error');
+            } else {
+                result.html('❌ CSS non chargé. Vérifiez le chemin du fichier.').addClass('error').removeClass('success');
+            }
+            result.show();
+        });
+
+        // Test 2: Filtres de catégorie
+        $('.category-filter').click(function(e) {
+            e.preventDefault();
+            const categoryId = $(this).attr('data-category') || '';
+            const categoryName = $(this).text();
+            
+            $('.category-filter').removeClass('active');
+            $(this).addClass('active');
+            
+            $('#category-result')
+                .html(`✅ Filtre catégorie activé: ID="${categoryId}", Nom="${categoryName}"`)
+                .addClass('success')
+                .removeClass('error')
+                .show();
+            
+            console.log('Catégorie sélectionnée:', categoryId, categoryName);
+        });
+
+        // Test 3: Filtres d'offres
+        $('.offer-filter').click(function(e) {
+            e.preventDefault();
+            const offerValue = $(this).attr('data-offre') || '';
+            const offerName = $(this).text();
+            
+            $('.offer-filter').removeClass('active');
+            $(this).addClass('active');
+            
+            $('#offer-result')
+                .html(`✅ Filtre offre activé: Valeur="${offerValue}", Nom="${offerName}"`)
+                .addClass('success')
+                .removeClass('error')
+                .show();
+            
+            console.log('Offre sélectionnée:', offerValue, offerName);
+        });
+
+        // Test 4: Feedback visuel
+        $('#test-feedback').click(function() {
+            showFilterFeedback('✓ 25 produits trouvés');
+            $('#feedback-result')
+                .html('✅ Notification affichée (vérifiez en haut à droite)')
+                .addClass('success')
+                .removeClass('error')
+                .show();
+        });
+
+        // Fonction de feedback (copie de boutique.views.php)
+        function showFilterFeedback(message, duration = 1500) {
+            const feedback = $('<div class="filter-feedback show"></div>').text(message);
+            $('body').append(feedback);
+            setTimeout(() => {
+                feedback.removeClass('show');
+                setTimeout(() => feedback.remove(), 300);
+            }, duration);
+        }
+
+        // Test 5: Performance
+        $('#test-performance').click(function() {
+            const start = performance.now();
+            
+            // Simuler plusieurs clics rapides
+            for (let i = 0; i < 10; i++) {
+                $('.category-filter').eq(Math.floor(Math.random() * 4)).trigger('click');
+            }
+            
+            const duration = (performance.now() - start).toFixed(2);
+            
+            $('#perf-result')
+                .html(`✅ 10 clics simulés en ${duration}ms (${(duration/10).toFixed(2)}ms par clic)`)
+                .addClass('success')
+                .removeClass('error')
+                .show();
+            
+            console.log('Performance:', duration, 'ms');
+        });
+
+        // Log initial
+        console.log('🧪 Page de test chargée');
+        console.log('- jQuery version:', $.fn.jquery);
+        console.log('- CSS chargé:', $('.category-filter').css('transition'));
+    </script>
+</body>
+</html>

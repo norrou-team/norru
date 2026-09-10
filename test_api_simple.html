@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Recherche Kimrah</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .status.online {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status.offline {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #667eea;
+        }
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        .results {
+            margin-top: 30px;
+        }
+        .result-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .result-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .result-info {
+            flex: 1;
+        }
+        .result-info h3 {
+            font-size: 16px;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+        .result-info p {
+            font-size: 14px;
+            color: #64748b;
+        }
+        .result-score {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .stat-card .label {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Test API Recherche Kimrah</h1>
+        <div class="status offline" id="apiStatus">
+            <span id="statusIcon">⚠️</span>
+            <span id="statusText">Vérification...</span>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="value" id="totalSearches">0</div>
+                <div class="label">Recherches</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="avgTime">0ms</div>
+                <div class="label">Temps moyen</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="totalResults">0</div>
+                <div class="label">Résultats</div>
+            </div>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Rechercher un produit..." />
+            <button onclick="performSearch()">🔍 Rechercher</button>
+        </div>
+        
+        <div id="results" class="results"></div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let searchCount = 0;
+        let totalTime = 0;
+        let totalResults = 0;
+        
+        // Vérifier le statut de l'API
+        async function checkApiStatus() {
+            try {
+                const response = await fetch(`${API_URL}/search`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ keyword: '', limit: 1 })
+                });
+                
+                if (response.ok) {
+                    document.getElementById('apiStatus').className = 'status online';
+                    document.getElementById('statusIcon').textContent = '✅';
+                    document.getElementById('statusText').textContent = 'API en ligne';
+                } else {
+                    throw new Error('API error');
+                }
+            } catch (error) {
+                document.getElementById('apiStatus').className = 'status offline';
+                document.getElementById('statusIcon').textContent = '❌';
+                document.getElementById('statusText').textContent = 'API hors ligne - Démarrer avec: python -m uvicorn search_api:app --reload';
+            }
+        }
+        
+        // Recherche
+        async function performSearch() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) return;
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="loading">🔍 Recherche en cours...</div>';
+            
+            const startTime = performance.now();
+            
+            try {
+                const response = await fetch(`${API_URL}/search`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        keyword: keyword,
+                        limit: 10
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const endTime = performance.now();
+                const responseTime = Math.round(endTime - startTime);
+                
+                // Mettre à jour les statistiques
+                searchCount++;
+                totalTime += responseTime;
+                totalResults += data.products.length;
+                
+                document.getElementById('totalSearches').textContent = searchCount;
+                document.getElementById('avgTime').textContent = Math.round(totalTime / searchCount) + 'ms';
+                document.getElementById('totalResults').textContent = totalResults;
+                
+                // Afficher les résultats
+                displayResults(data, responseTime);
+                
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="result-card" style="background: #fee2e2; border: 2px solid #ef4444;">
+                        <div class="result-info">
+                            <h3>❌ Erreur</h3>
+                            <p>${error.message}</p>
+                            <p style="margin-top: 8px;">
+                                <strong>Solution :</strong> Assurez-vous que l'API est démarrée avec :
+                                <br/><code>python -m uvicorn search_api:app --reload</code>
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Afficher les résultats
+        function displayResults(data, responseTime) {
+            const resultsDiv = document.getElementById('results');
+            
+            if (!data.products || data.products.length === 0) {
+                resultsDiv.innerHTML = '<div class="loading">😕 Aucun résultat trouvé</div>';
+                return;
+            }
+            
+            let html = `
+                <h2 style="margin-bottom: 16px; color: #1a202c;">
+                    📦 ${data.products.length} résultats trouvés en ${responseTime}ms
+                </h2>
+                <p style="margin-bottom: 20px; color: #64748b;">
+                    🤖 Mode: ${data.mode} | Moteur: ${data.engine}
+                </p>
+            `;
+            
+            data.products.forEach(product => {
+                html += `
+                    <div class="result-card">
+                        <img src="boutique/admin_fin/assets/uploads/${product.p_featured_photo}" 
+                             onerror="this.src='https://via.placeholder.com/80'">
+                        <div class="result-info">
+                            <h3>${product.p_name}</h3>
+                            <p>💰 ${product.p_current_price} FCFA</p>
+                            <p>🏪 ${product.nom_boutique || 'N/A'}</p>
+                            <p>📂 ${product.ecat_name || product.mcat_name || 'N/A'}</p>
+                        </div>
+                        <div class="result-score" title="Score de pertinence">
+                            ${product.score}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        // Recherche avec Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        // Vérifier l'API au chargement
+        checkApiStatus();
+        setInterval(checkApiStatus, 10000);
+        
+        console.log('🚀 Test API Kimrah initialisé');
+        console.log('📍 API URL:', API_URL);
+    </script>
+</body>
+</html>

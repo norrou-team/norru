@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Ordre de Chargement</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .log { background: #1a202c; color: #00ff00; padding: 15px; border-radius: 5px; 
+               font-family: monospace; margin: 10px 0; max-height: 400px; overflow-y: auto; }
+        .step { padding: 10px; margin: 5px 0; background: white; border-radius: 5px; }
+        .success { color: #10b981; font-weight: bold; }
+        .error { color: #ef4444; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Test Ordre de Chargement</h1>
+    <p>Ce test simule le chargement de jQuery et jQuery UI comme dans votre application</p>
+    
+    <div class="step">
+        <h3>Étape 1: Head (recherche_pro.php)</h3>
+        <div id="head-status">⏳ En attente...</div>
+    </div>
+    
+    <div class="step">
+        <h3>Étape 2: Body Content</h3>
+        <div id="body-status">⏳ En attente...</div>
+    </div>
+    
+    <div class="step">
+        <h3>Étape 3: Footer (jQuery + jQuery UI)</h3>
+        <div id="footer-status">⏳ En attente...</div>
+    </div>
+    
+    <div class="step">
+        <h3>Étape 4: window.load Event</h3>
+        <div id="load-status">⏳ En attente...</div>
+    </div>
+    
+    <div class="log" id="console"></div>
+    
+    <!-- Simulation: Head (recherche_pro.php) - CSS seulement -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script>
+        function log(msg, type = 'info') {
+            const elem = document.getElementById('console');
+            const time = new Date().toLocaleTimeString();
+            const colors = { success: '#10b981', error: '#ef4444', warning: '#f59e0b', info: '#00ff00' };
+            elem.innerHTML += `<div style="color: ${colors[type]}">[${time}] ${msg}</div>`;
+            elem.scrollTop = elem.scrollHeight;
+            console.log(msg);
+        }
+        
+        log('🎬 Début du chargement de la page', 'info');
+        document.getElementById('head-status').innerHTML = '<span class="success">✅ CSS jQuery UI chargé</span>';
+        log('✅ Head: CSS jQuery UI chargé', 'success');
+        
+        // Vérifier jQuery immédiatement (devrait échouer)
+        if (typeof jQuery === 'undefined') {
+            log('❌ Head: jQuery pas encore disponible (NORMAL)', 'warning');
+        }
+    </script>
+</head>
+<body>
+    <script>
+        log('📄 Body chargé', 'info');
+        document.getElementById('body-status').innerHTML = '<span class="success">✅ Contenu chargé</span>';
+        
+        if (typeof jQuery === 'undefined') {
+            log('❌ Body: jQuery pas encore disponible (NORMAL)', 'warning');
+        }
+    </script>
+    
+    <!-- Footer simulation: Chargement de jQuery puis jQuery UI -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        log('✅ Footer: jQuery chargé - Version ' + jQuery.fn.jquery, 'success');
+        
+        if (typeof jQuery.fn.autocomplete === 'function') {
+            log('❌ Footer: jQuery UI déjà présent (BIZARRE)', 'error');
+        } else {
+            log('⏳ Footer: jQuery UI pas encore chargé...', 'info');
+        }
+    </script>
+    
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script>
+        log('✅ Footer: jQuery UI chargé', 'success');
+        document.getElementById('footer-status').innerHTML = 
+            '<span class="success">✅ jQuery ' + jQuery.fn.jquery + ' + jQuery UI chargés</span>';
+        
+        if (typeof jQuery.fn.autocomplete === 'function') {
+            log('✅ Footer: Autocomplete disponible', 'success');
+        } else {
+            log('❌ Footer: Autocomplete INDISPONIBLE', 'error');
+        }
+    </script>
+    
+    <!-- Script de test avec window.load (comme dans recherche_pro.php) -->
+    <script>
+        // Simulation du code de recherche_pro.php
+        window.addEventListener('load', function() {
+            log('🎯 Event window.load déclenché', 'success');
+            
+            if (typeof jQuery === 'undefined') {
+                log('❌ load: jQuery non disponible', 'error');
+                document.getElementById('load-status').innerHTML = '<span class="error">❌ jQuery non disponible</span>';
+                return;
+            }
+            
+            if (typeof jQuery.fn.autocomplete !== 'function') {
+                log('❌ load: jQuery UI non disponible', 'error');
+                document.getElementById('load-status').innerHTML = '<span class="error">❌ jQuery UI non disponible</span>';
+                return;
+            }
+            
+            log('✅ load: jQuery et jQuery UI disponibles !', 'success');
+            log('✅ load: Autocomplete peut être initialisé', 'success');
+            document.getElementById('load-status').innerHTML = 
+                '<span class="success">✅ Tout est prêt ! Autocomplete peut démarrer</span>';
+            
+            // Test autocomplete
+            const $ = jQuery;
+            $('body').append('<input type="text" id="testInput" placeholder="Test autocomplete" style="padding: 10px; margin: 10px 0; display: block;">');
+            $('#testInput').autocomplete({
+                source: ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'],
+                minLength: 1
+            });
+            log('✅ Autocomplete initialisé avec succès sur #testInput', 'success');
+        });
+        
+        log('📌 Listener window.load enregistré (en attente du chargement complet)', 'info');
+    </script>
+</body>
+</html>

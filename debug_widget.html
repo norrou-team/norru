@@ -1,0 +1,69 @@
+<!-- AIDE RAPIDE POUR LE DÉBOGAGE -->
+<div style="position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 999999; max-width: 400px; font-family: Arial;">
+    <h3 style="margin: 0 0 15px 0; font-size: 18px;">🔍 Aide Debugging</h3>
+    
+    <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+        <strong>État jQuery UI:</strong>
+        <div id="debug-jquery-ui" style="margin-top: 5px;">⏳ Vérification...</div>
+    </div>
+    
+    <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+        <strong>État API:</strong>
+        <div id="debug-api" style="margin-top: 5px;">⏳ Vérification...</div>
+    </div>
+    
+    <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+        <strong>Autocomplete:</strong>
+        <div id="debug-autocomplete" style="margin-top: 5px;">⏳ Vérification...</div>
+    </div>
+    
+    <div style="margin-top: 15px;">
+        <a href="diagnostic_complet.html" target="_blank" style="display: inline-block; background: white; color: #667eea; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-right: 5px;">📋 Diagnostic Complet</a>
+        <button onclick="this.parentElement.parentElement.style.display='none'" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">✕ Fermer</button>
+    </div>
+</div>
+
+<script>
+(function() {
+    // Attendre un peu que tout se charge
+    setTimeout(function() {
+        // 1. Test jQuery UI
+        if (typeof jQuery !== 'undefined' && typeof jQuery.fn.autocomplete === 'function') {
+            document.getElementById('debug-jquery-ui').innerHTML = '<span style="color: #10b981;">✅ jQuery UI chargé</span>';
+        } else {
+            document.getElementById('debug-jquery-ui').innerHTML = '<span style="color: #ef4444;">❌ jQuery UI MANQUANT</span>';
+        }
+        
+        // 2. Test API
+        fetch('http://localhost:8000/')
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('debug-api').innerHTML = '<span style="color: #10b981;">✅ API EN LIGNE</span>';
+            })
+            .catch(e => {
+                document.getElementById('debug-api').innerHTML = '<span style="color: #ef4444;">❌ API HORS LIGNE</span><br><small style="color: #fbbf24;">Lancez: python search_api.py</small>';
+            });
+        
+        // 3. Test Autocomplete
+        const searchInput = document.getElementById('q');
+        if (searchInput) {
+            if (typeof jQuery !== 'undefined' && jQuery(searchInput).autocomplete('instance')) {
+                document.getElementById('debug-autocomplete').innerHTML = '<span style="color: #10b981;">✅ Initialisé</span>';
+            } else {
+                document.getElementById('debug-autocomplete').innerHTML = '<span style="color: #f59e0b;">⚠️ Non initialisé</span>';
+                
+                // Essayer de l'initialiser
+                setTimeout(function() {
+                    if (typeof jQuery !== 'undefined' && jQuery(searchInput).autocomplete('instance')) {
+                        document.getElementById('debug-autocomplete').innerHTML = '<span style="color: #10b981;">✅ Initialisé (après délai)</span>';
+                    } else {
+                        document.getElementById('debug-autocomplete').innerHTML = '<span style="color: #ef4444;">❌ Échec initialisation</span>';
+                    }
+                }, 2000);
+            }
+        } else {
+            document.getElementById('debug-autocomplete').innerHTML = '<span style="color: #ef4444;">❌ Champ #q introuvable</span>';
+        }
+    }, 1000);
+})();
+</script>

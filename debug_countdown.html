@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Countdown</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .test-box { background: white; padding: 20px; margin: 10px 0; border-radius: 8px; }
+        .product-countdown-container { background: #333; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .product-countdown { color: white; font-weight: bold; font-size: 18px; }
+        .log { background: #f8f9fa; padding: 10px; margin: 10px 0; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🐛 Debug du Compte à Rebours</h1>
+    
+    <div class="test-box">
+        <h3>Test 1: Countdown dans 2 minutes</h3>
+        <div class="product-countdown-container">
+            <div class="product-countdown" data-until="" data-product-id="1" id="test1">00:00:00:00</div>
+        </div>
+        <button onclick="startTest1()">Démarrer Test 1</button>
+    </div>
+    
+    <div class="test-box">
+        <h3>Test 2: Countdown dans 30 secondes</h3>
+        <div class="product-countdown-container">
+            <div class="product-countdown" data-until="" data-product-id="2" id="test2">00:00:00:00</div>
+        </div>
+        <button onclick="startTest2()">Démarrer Test 2</button>
+    </div>
+    
+    <div class="test-box">
+        <h3>📝 Console de Debug</h3>
+        <div class="log" id="console-log"></div>
+        <button onclick="clearLog()">Effacer</button>
+    </div>
+
+    <script>
+        function log(msg, type = 'info') {
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'black';
+            $('#console-log').prepend(`<div style="color: ${color}">[${time}] ${msg}</div>`);
+            console.log(msg);
+        }
+        
+        function clearLog() {
+            $('#console-log').empty();
+        }
+        
+        function startTest1() {
+            const futureDate = new Date(Date.now() + 120000); // 2 minutes
+            const dateStr = futureDate.getFullYear() + '/' + 
+                          String(futureDate.getMonth() + 1).padStart(2, '0') + '/' +
+                          String(futureDate.getDate()).padStart(2, '0') + ' ' +
+                          String(futureDate.getHours()).padStart(2, '0') + ':' +
+                          String(futureDate.getMinutes()).padStart(2, '0') + ':' +
+                          String(futureDate.getSeconds()).padStart(2, '0');
+            
+            log('🔧 Test 1: Setting data-until = ' + dateStr);
+            $('#test1').attr('data-until', dateStr);
+            startCountdownElem(document.getElementById('test1'));
+        }
+        
+        function startTest2() {
+            const futureDate = new Date(Date.now() + 30000); // 30 secondes
+            const dateStr = futureDate.getFullYear() + '/' + 
+                          String(futureDate.getMonth() + 1).padStart(2, '0') + '/' +
+                          String(futureDate.getDate()).padStart(2, '0') + ' ' +
+                          String(futureDate.getHours()).padStart(2, '0') + ':' +
+                          String(futureDate.getMinutes()).padStart(2, '0') + ':' +
+                          String(futureDate.getSeconds()).padStart(2, '0');
+            
+            log('🔧 Test 2: Setting data-until = ' + dateStr);
+            $('#test2').attr('data-until', dateStr);
+            startCountdownElem(document.getElementById('test2'));
+        }
+
+        // FONCTION IDENTIQUE À CELLE DE boutique.views.php
+        function startCountdownElem(el){
+            const $el = $(el);
+            
+            // Si déjà initialisé, arrêter l'ancien interval et réinitialiser
+            if($el.data('countdown-initialized')) {
+                const oldInterval = $el.data('countdown-interval');
+                if(oldInterval) {
+                    clearInterval(oldInterval);
+                    log('⚠️ Ancien interval cleared');
+                }
+            }
+            
+            let until = $el.data('until');
+            log('🕐 Countdown init for: ' + until);
+            
+            if(!until) {
+                log('❌ No until date found', 'error');
+                return;
+            }
+            
+            // Normaliser le format de date
+            until = String(until).replace(/-/g,'/');
+            const target = new Date(until);
+            
+            log('🎯 Target date: ' + target);
+            log('📅 Now: ' + new Date());
+            
+            if(isNaN(target.getTime())) {
+                log('❌ Invalid date: ' + until, 'error');
+                return;
+            }
+
+            const productId = $el.data('product-id');
+            let interval = null;
+
+            function tick(){
+                const now = new Date();
+                let diff = Math.max(0, Math.floor((target - now)/1000));
+                
+                // Si le temps est écoulé (diff <= 0)
+                if(diff <= 0) {
+                    clearInterval(interval);
+                    log('⏰ Countdown EXPIRED for product #' + productId, 'success');
+                    $el.text('EXPIRÉ!');
+                    return;
+                }
+                
+                // Calculer les jours, heures, minutes, secondes
+                const days = Math.floor(diff/86400); 
+                diff %= 86400;
+                const hours = Math.floor(diff/3600); 
+                diff %= 3600;
+                const mins = Math.floor(diff/60); 
+                const secs = diff % 60;
+                
+                // Format: JJ:HH:MM:SS
+                const str = String(days).padStart(2,'0') + ':' + 
+                            String(hours).padStart(2,'0') + ':' + 
+                            String(mins).padStart(2,'0') + ':' + 
+                            String(secs).padStart(2,'0');
+                
+                $el.text(str);
+            }
+            
+            // Premier tick immédiat pour afficher le temps restant
+            tick();
+            
+            // Mettre à jour chaque seconde
+            interval = setInterval(tick, 1000);
+            
+            // Sauvegarder l'état
+            $el.data('countdown-initialized', true);
+            $el.data('countdown-interval', interval);
+            
+            log('✅ Countdown started for product #' + productId, 'success');
+        }
+        
+        $(document).ready(function(){
+            log('✅ Page loaded - jQuery ready');
+            log('ℹ️ Cliquez sur les boutons pour démarrer les tests');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Bloque l'accès web aux fichiers sensibles de l'app mobile.
+# Ajouté le 2026-09-09 — mesure d'urgence, voir PLAN_RESTRUCTURATION_KIMRAH.md (FEAT-001/FEAT-104).
+<FilesMatch "\.(json|plist|env|log|sql|apk|aab|keystore|jks|p12|pem|tsbuildinfo)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+<FilesMatch "^(package(-lock)?\.json|app\.json|eas\.json|tsconfig\.json|google-services.*|GoogleService-Info\.plist)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

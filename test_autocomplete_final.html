@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Final Autocomplétion</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 2px solid #ddd; border-radius: 10px; }
+        .search-box { position: relative; margin: 20px 0; }
+        input { width: 100%; padding: 15px; font-size: 16px; border: 2px solid #4CAF50; border-radius: 8px; }
+        button { padding: 12px 25px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 10px 5px 10px 0; }
+        button:hover { background: #45a049; }
+        .autocomplete-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 2px solid #4CAF50; border-top: none; max-height: 400px; overflow-y: auto; display: none; z-index: 1000; border-radius: 0 0 8px 8px; }
+        .autocomplete-dropdown.active { display: block; }
+        .autocomplete-item { padding: 12px 15px; cursor: pointer; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; }
+        .autocomplete-item:hover { background: #f0f0f0; }
+        .autocomplete-item.selected { background: #e3f2fd; }
+        .log { background: #f5f5f5; padding: 15px; border: 1px solid #ddd; border-radius: 5px; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 12px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Test Final - Autocomplétion Complète</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Recherche avec autocomplétion</h2>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tapez pour tester (ex: phone, mode, boutique)...">
+            <div id="autocompleteDropdown" class="autocomplete-dropdown"></div>
+        </div>
+        <button id="searchBtn">🔍 Rechercher (doit fermer l'autocomplete)</button>
+        <button onclick="$('#searchInput').val('').focus()">🔄 Réinitialiser</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Instructions de test:</h2>
+        <ol>
+            <li><strong>Tapez</strong> quelque chose dans le champ → L'autocomplete doit apparaître</li>
+            <li><strong>Appuyez sur Enter</strong> → L'autocomplete doit disparaître</li>
+            <li><strong>Cliquez sur 🔍 Rechercher</strong> → L'autocomplete doit disparaître</li>
+            <li><strong>Utilisez ↑ ↓</strong> pour naviguer dans les suggestions</li>
+            <li><strong>Enter sur une suggestion</strong> → Redirection vers la page</li>
+            <li><strong>Escape</strong> → Ferme l'autocomplete</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>📋 Console de logs:</h2>
+        <div id="logConsole" class="log"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Types de suggestions disponibles:</h2>
+        <ul>
+            <li>🛍️ <strong>Produits</strong> - avec prix et boutique</li>
+            <li>🏪 <strong>Boutiques</strong> - avec nombre de produits</li>
+            <li>🏢 <strong>Types de boutiques</strong> - Mode, Électronique, etc.</li>
+            <li>🗂️ <strong>Catégories (3 niveaux)</strong> - Top, Mid, End categories</li>
+            <li>💡 <strong>Suggestions</strong> - Si aucun résultat trouvé</li>
+        </ul>
+    </div>
+    
+    <script>
+        let typingTimer;
+        const typingDelay = 300;
+        
+        function addLog(message, type = 'info') {
+            const logDiv = $('#logConsole');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = $('<div>').addClass(type).html(`[${timestamp}] ${message}`);
+            logDiv.prepend(entry);
+            console.log(message);
+        }
+        
+        $(document).ready(function() {
+            addLog('✅ Page chargée - jQuery prêt', 'success');
+            
+            // Bouton recherche
+            $('#searchBtn').click(function() {
+                addLog('🔍 Clic sur bouton recherche → Fermeture autocomplete', 'info');
+                hideAutocomplete();
+                const term = $('#searchInput').val().trim();
+                if (term) {
+                    addLog(`✅ Recherche lancée pour: "${term}"`, 'success');
+                    alert(`Recherche pour: "${term}"\n(L'autocomplete a disparu ✓)`);
+                }
+            });
+            
+            // Input avec autocompletion
+            $('#searchInput').on('input', function() {
+                clearTimeout(typingTimer);
+                const term = $(this).val().trim();
+                
+                if (term.length < 1) {
+                    hideAutocomplete();
+                    return;
+                }
+                
+                typingTimer = setTimeout(() => {
+                    loadSuggestions(term);
+                }, typingDelay);
+            });
+            
+            // Gestion du clavier
+            $('#searchInput').on('keydown', function(e) {
+                const autocompleteActive = $('#autocompleteDropdown').hasClass('active');
+                
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addLog('⏎ Enter pressé', 'info');
+                    
+                    if (autocompleteActive) {
+                        const selected = $('.autocomplete-item.selected');
+                        if (selected.length > 0) {
+                            addLog('→ Item sélectionné cliqué', 'success');
+                            selected.click();
+                        } else {
+                            addLog('→ Aucun item sélectionné, fermeture autocomplete', 'info');
+                            hideAutocomplete();
+                        }
+                    } else {
+                        addLog('→ Autocomplete déjà fermé', 'info');
+                    }
+                    return;
+                }
+                
+                if (autocompleteActive) {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        navigateAutocomplete('down');
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        navigateAutocomplete('up');
+                    } else if (e.key === 'Escape') {
+                        addLog('→ Escape pressé, fermeture', 'info');
+                        hideAutocomplete();
+                    }
+                }
+            });
+        });
+        
+        function loadSuggestions(term) {
+            addLog(`🔍 Chargement suggestions pour: "${term}"`, 'info');
+            
+            $.ajax({
+                url: 'ajax_autocomplete_simple.php',
+                method: 'GET',
+                data: { term: term },
+                dataType: 'json',
+                success: function(data) {
+                    addLog(`✅ ${data.length} résultats reçus`, 'success');
+                    
+                    if (data && data.length > 0) {
+                        renderAutocomplete(data);
+                        
+                        // Log types reçus
+                        const types = {};
+                        data.forEach(item => {
+                            types[item.type] = (types[item.type] || 0) + 1;
+                        });
+                        addLog(`📊 Types: ${JSON.stringify(types)}`, 'info');
+                    } else {
+                        addLog('⚠️ Aucune suggestion', 'error');
+                        hideAutocomplete();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    addLog(`❌ Erreur AJAX: ${status}`, 'error');
+                    hideAutocomplete();
+                }
+            });
+        }
+        
+        function renderAutocomplete(items) {
+            let html = '';
+            items.forEach((item, index) => {
+                html += `<div class="autocomplete-item" data-index="${index}" data-type="${item.type}">`;
+                html += `<span style="font-size:20px">${item.icon || '•'}</span>`;
+                html += `<div style="flex:1">`;
+                html += `<strong>${item.label}</strong>`;
+                if (item.info) html += `<br><small style="color:#666">${item.info}</small>`;
+                if (item.price) html += `<br><small style="color:#2e7d32">${item.price}</small>`;
+                html += `</div>`;
+                html += '</div>';
+            });
+            
+            $('#autocompleteDropdown').html(html).addClass('active');
+            addLog('✅ Dropdown activé avec ' + items.length + ' items', 'success');
+            
+            $('.autocomplete-item').on('click', function() {
+                const index = $(this).data('index');
+                const item = items[index];
+                addLog(`🖱️ Clic sur: ${item.label} (${item.type})`, 'success');
+                alert(`Redirection vers:\n${item.url}\n\n(L'autocomplete a disparu ✓)`);
+                hideAutocomplete();
+            });
+        }
+        
+        function navigateAutocomplete(direction) {
+            const items = $('.autocomplete-item');
+            const current = items.filter('.selected');
+            let index = current.length ? current.index() : -1;
+            
+            items.removeClass('selected');
+            
+            if (direction === 'down') {
+                index = index < items.length - 1 ? index + 1 : 0;
+            } else {
+                index = index > 0 ? index - 1 : items.length - 1;
+            }
+            
+            items.eq(index).addClass('selected');
+            addLog(`→ Navigation ${direction}: item ${index + 1}/${items.length}`, 'info');
+        }
+        
+        function hideAutocomplete() {
+            $('#autocompleteDropdown').removeClass('active').empty();
+            addLog('👋 Autocomplete fermé', 'info');
+        }
+    </script>
+</body>
+</html>

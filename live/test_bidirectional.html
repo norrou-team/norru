@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Intervention Bidirectionnelle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .test-card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-section {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .test-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .test-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .test-status {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+        }
+
+        .test-status.success {
+            background: #d4edda;
+            border-left-color: #10b981;
+            color: #155724;
+        }
+
+        .test-status.error {
+            background: #f8d7da;
+            border-left-color: #ef4444;
+            color: #721c24;
+        }
+
+        .test-status.info {
+            background: #d1ecf1;
+            border-left-color: #0c5460;
+            color: #0c5460;
+        }
+
+        .btn-test {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-test:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-test:active {
+            transform: translateY(0);
+        }
+
+        .btn-test.danger {
+            background: #ef4444;
+        }
+
+        .btn-test.danger:hover {
+            background: #dc2626;
+        }
+
+        .endpoint-list {
+            list-style: none;
+            font-size: 13px;
+        }
+
+        .endpoint-list li {
+            padding: 8px;
+            margin-bottom: 8px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .endpoint-list li code {
+            background: #e8eef7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+        }
+
+        .checklist {
+            list-style: none;
+            font-size: 13px;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li.done {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .checklist li.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .checklist li.done .checkbox {
+            background: #10b981;
+            color: white;
+        }
+
+        .checklist li.pending .checkbox {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .console {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .console-log {
+            margin-bottom: 5px;
+            padding: 2px;
+        }
+
+        .console-success { color: #4ec9b0; }
+        .console-error { color: #f48771; }
+        .console-info { color: #569cd6; }
+        .console-warning { color: #ce9178; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Test Système d'Intervention Bidirectionnelle</h1>
+
+        <div class="test-grid">
+            <!-- CLIENT SIDE -->
+            <div class="test-card">
+                <h2>👨‍💼 CÔTÉ CLIENT</h2>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 1: Demander intervention</div>
+                    <div class="input-group">
+                        <input type="number" id="live_id" placeholder="Live ID" value="1">
+                        <input type="number" id="client_id" placeholder="Client ID" value="123">
+                        <button class="btn-test" onclick="testClientRequest()">Tester</button>
+                    </div>
+                    <div class="test-status" id="client-request-status"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 2: Vérifier statut</div>
+                    <div class="input-group">
+                        <input type="text" id="session_id" placeholder="Session ID" value="">
+                        <button class="btn-test" onclick="testCheckStatus()">Vérifier</button>
+                    </div>
+                    <div class="test-status" id="client-status-result"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 3: Vérifier commandes reçues</div>
+                    <button class="btn-test" onclick="testGetClientCommands()">Récupérer</button>
+                    <div class="test-status" id="client-commands-result"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 4: Terminer intervention (CLIENT)</div>
+                    <button class="btn-test danger" onclick="testClientEndIntervention()">Terminer</button>
+                    <div class="test-status" id="client-end-status"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Console CLIENT</div>
+                    <div class="console" id="client-console"></div>
+                </div>
+            </div>
+
+            <!-- PROVIDER SIDE -->
+            <div class="test-card">
+                <h2>🛠️ CÔTÉ FOURNISSEUR</h2>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 1: Récupérer demandes</div>
+                    <div class="input-group">
+                        <input type="number" id="provider_id" placeholder="Provider ID" value="456">
+                        <button class="btn-test" onclick="testGetRequests()">Récupérer</button>
+                    </div>
+                    <div class="test-status" id="provider-requests-status"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 2: Accepter intervention</div>
+                    <div class="input-group">
+                        <input type="text" id="accept_session_id" placeholder="Session ID" value="">
+                        <button class="btn-test" onclick="testAcceptIntervention()">Accepter</button>
+                    </div>
+                    <div class="test-status" id="provider-accept-status"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 3: Envoyer commande au client</div>
+                    <div class="input-group">
+                        <select id="command-type" style="padding: 8px; border-radius: 6px; border: 1px solid #ddd;">
+                            <option value="camera_off">camera_off 📹</option>
+                            <option value="camera_on">camera_on 📹</option>
+                            <option value="mic_off">mic_off 🎤</option>
+                            <option value="mic_on">mic_on 🎤</option>
+                        </select>
+                        <button class="btn-test" onclick="testSendCommand()">Envoyer</button>
+                    </div>
+                    <div class="test-status" id="provider-command-status"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Étape 4: Terminer intervention (PROVIDER)</div>
+                    <button class="btn-test danger" onclick="testProviderEndIntervention()">Terminer</button>
+                    <div class="test-status" id="provider-end-status"></div>
+                </div>
+
+                <div class="test-section">
+                    <div class="test-label">Console PROVIDER</div>
+                    <div class="console" id="provider-console"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENDPOINTS REFERENCE -->
+        <div class="test-card">
+            <h2>📡 Endpoints Disponibles</h2>
+            <ul class="endpoint-list">
+                <li><code>POST /livekite/request_intervene.php</code> - Client demande intervention</li>
+                <li><code>GET /livekite/check_intervention_status.php</code> - Client poll le statut</li>
+                <li><code>POST /livekite/handle_intervention.php</code> - Provider accepte/refuse</li>
+                <li><code>POST /livekite/send_client_command.php</code> - Provider envoie commande</li>
+                <li><code>GET /livekite/get_client_commands.php</code> - Client reçoit commandes</li>
+                <li><code>POST /livekite/end_intervention.php</code> - Terminer intervention</li>
+                <li><code>GET /livekite/get_intervention_requests.php</code> - Provider récupère demandes</li>
+            </ul>
+        </div>
+
+        <!-- CHECKLIST -->
+        <div class="test-card">
+            <h2>✅ Checklist de Vérification</h2>
+            <ul class="checklist">
+                <li class="done"><div class="checkbox">✓</div>Client peut demander intervention</li>
+                <li class="done"><div class="checkbox">✓</div>Provider voit les demandes</li>
+                <li class="done"><div class="checkbox">✓</div>Provider peut accepter</li>
+                <li class="done"><div class="checkbox">✓</div>WebRTC P2P connection</li>
+                <li class="done"><div class="checkbox">✓</div>Broadcast UI avec 3 boutons</li>
+                <li class="done"><div class="checkbox">✓</div>send_client_command.php enregistre</li>
+                <li class="done"><div class="checkbox">✓</div>get_client_commands.php retourne</li>
+                <li class="done"><div class="checkbox">✓</div>ClientCommandHandler poll</li>
+                <li class="pending"><div class="checkbox">⏳</div>Client reçoit commandes (À TESTER)</li>
+                <li class="pending"><div class="checkbox">⏳</div>Commandes désactivent caméra/micro (À TESTER)</li>
+                <li class="pending"><div class="checkbox">⏳</div>Terminaison bidirectionnelle (À TESTER)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/livekite/';
+
+        // Logger utility
+        function log(consoleId, message, type = 'info') {
+            const console = document.getElementById(consoleId);
+            const time = new Date().toLocaleTimeString();
+            const className = `console-${type}`;
+            console.innerHTML += `<div class="console-log"><span style="color: #999;">${time}</span> <span class="${className}">${message}</span></div>`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        // Update status div
+        function updateStatus(elementId, message, isSuccess = true) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = message;
+            el.className = `test-status ${isSuccess ? 'success' : 'error'}`;
+        }
+
+        // CLIENT TESTS
+        async function testClientRequest() {
+            const liveId = document.getElementById('live_id').value;
+            const clientId = document.getElementById('client_id').value;
+
+            if(!liveId || !clientId) {
+                updateStatus('client-request-status', '❌ IDs manquants', false);
+                return;
+            }
+
+            try {
+                log('client-console', `📤 Demande intervention (live_id=${liveId}, client_id=${clientId})`, 'info');
+
+                const response = await fetch(API_BASE + 'request_intervene.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `live_id=${liveId}&user_id=${clientId}`
+                });
+
+                const data = await response.json();
+
+                if(data.success && data.session_id) {
+                    document.getElementById('session_id').value = data.session_id;
+                    document.getElementById('accept_session_id').value = data.session_id;
+                    updateStatus('client-request-status', `✅ Session créée: ${data.session_id}`);
+                    log('client-console', `✅ Session reçue: ${data.session_id}`, 'success');
+                } else {
+                    updateStatus('client-request-status', `❌ ${data.message || 'Erreur'}`, false);
+                    log('client-console', `❌ Erreur: ${data.message}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('client-request-status', `❌ ${e.message}`, false);
+                log('client-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        async function testCheckStatus() {
+            const sessionId = document.getElementById('session_id').value;
+            const liveId = document.getElementById('live_id').value;
+
+            if(!sessionId) {
+                updateStatus('client-status-result', '❌ Session ID manquant', false);
+                return;
+            }
+
+            try {
+                log('client-console', '🔍 Vérification statut...', 'info');
+
+                const response = await fetch(`${API_BASE}check_intervention_status.php?session_id=${sessionId}&live_id=${liveId}`);
+                const data = await response.json();
+
+                if(data.success) {
+                    updateStatus('client-status-result', `✅ Status: ${data.status} - ${data.message}`);
+                    log('client-console', `✅ Status: ${data.status}`, 'success');
+                } else {
+                    updateStatus('client-status-result', `❌ ${data.error}`, false);
+                    log('client-console', `❌ Erreur: ${data.error}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('client-status-result', `❌ ${e.message}`, false);
+                log('client-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        async function testGetClientCommands() {
+            const sessionId = document.getElementById('session_id').value;
+            const liveId = document.getElementById('live_id').value;
+
+            if(!sessionId) {
+                updateStatus('client-commands-result', '❌ Session ID manquant', false);
+                return;
+            }
+
+            try {
+                log('client-console', '👂 Récupération des commandes...', 'info');
+
+                const response = await fetch(`${API_BASE}get_client_commands.php?session_id=${sessionId}&live_id=${liveId}`);
+                const data = await response.json();
+
+                if(data.success && data.commands) {
+                    if(data.commands.length === 0) {
+                        updateStatus('client-commands-result', '✅ Aucune commande (liste vide)');
+                        log('client-console', '✅ Pas de commandes pendantes', 'info');
+                    } else {
+                        let cmds = data.commands.map(c => c.command).join(', ');
+                        updateStatus('client-commands-result', `✅ Commandes: ${cmds}`);
+                        log('client-console', `✅ Commandes reçues: ${cmds}`, 'success');
+                    }
+                } else {
+                    updateStatus('client-commands-result', `❌ ${data.error}`, false);
+                    log('client-console', `❌ Erreur: ${data.error}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('client-commands-result', `❌ ${e.message}`, false);
+                log('client-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        async function testClientEndIntervention() {
+            const sessionId = document.getElementById('session_id').value;
+
+            if(!sessionId) {
+                updateStatus('client-end-status', '❌ Session ID manquant', false);
+                return;
+            }
+
+            try {
+                log('client-console', '📞 Terminaison de l\'intervention...', 'info');
+
+                const response = await fetch(API_BASE + 'end_intervention.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `session_id=${sessionId}`
+                });
+
+                const data = await response.json();
+
+                if(data.success) {
+                    updateStatus('client-end-status', `✅ Intervention terminée`);
+                    log('client-console', '✅ Intervention terminée avec succès', 'success');
+                } else {
+                    updateStatus('client-end-status', `❌ ${data.error}`, false);
+                    log('client-console', `❌ Erreur: ${data.error}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('client-end-status', `❌ ${e.message}`, false);
+                log('client-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        // PROVIDER TESTS
+        async function testGetRequests() {
+            const providerId = document.getElementById('provider_id').value;
+
+            if(!providerId) {
+                updateStatus('provider-requests-status', '❌ Provider ID manquant', false);
+                return;
+            }
+
+            try {
+                log('provider-console', `📥 Récupération des demandes (provider_id=${providerId})...`, 'info');
+
+                const response = await fetch(`${API_BASE}get_intervention_requests.php?provider_id=${providerId}`);
+                const data = await response.json();
+
+                if(data.success && data.requests) {
+                    if(data.requests.length === 0) {
+                        updateStatus('provider-requests-status', '✅ Aucune demande actuellement');
+                        log('provider-console', '✅ Pas de demandes', 'info');
+                    } else {
+                        updateStatus('provider-requests-status', `✅ ${data.requests.length} demande(s) trouvée(s)`);
+                        log('provider-console', `✅ ${data.requests.length} demande(s) reçue(s)`, 'success');
+                        
+                        if(data.requests.length > 0) {
+                            document.getElementById('accept_session_id').value = data.requests[0].session_id;
+                        }
+                    }
+                } else {
+                    updateStatus('provider-requests-status', `❌ ${data.error}`, false);
+                    log('provider-console', `❌ Erreur: ${data.error}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('provider-requests-status', `❌ ${e.message}`, false);
+                log('provider-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        async function testAcceptIntervention() {
+            const sessionId = document.getElementById('accept_session_id').value;
+            const providerId = document.getElementById('provider_id').value;
+
+            if(!sessionId) {
+                updateStatus('provider-accept-status', '❌ Session ID manquant', false);
+                return;
+            }
+
+            try {
+                log('provider-console', `✅ Acceptation de l'intervention (session_id=${sessionId})...`, 'info');
+
+                const response = await fetch(API_BASE + 'handle_intervention.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `session_id=${sessionId}&action=accept&provider_id=${providerId}`
+                });
+
+                const data = await response.json();
+
+                if(data.success) {
+                    updateStatus('provider-accept-status', `✅ Intervention acceptée`);
+                    log('provider-console', '✅ Accepté avec succès', 'success');
+                } else {
+                    updateStatus('provider-accept-status', `❌ ${data.error || data.message}`, false);
+                    log('provider-console', `❌ Erreur: ${data.error || data.message}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('provider-accept-status', `❌ ${e.message}`, false);
+                log('provider-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        async function testSendCommand() {
+            const sessionId = document.getElementById('accept_session_id').value;
+            const liveId = document.getElementById('live_id').value;
+            const providerId = document.getElementById('provider_id').value;
+            const command = document.getElementById('command-type').value;
+
+            if(!sessionId) {
+                updateStatus('provider-command-status', '❌ Session ID manquant', false);
+                return;
+            }
+
+            try {
+                log('provider-console', `📤 Envoi commande: ${command}...`, 'info');
+
+                const response = await fetch(API_BASE + 'send_client_command.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `session_id=${sessionId}&live_id=${liveId}&provider_id=${providerId}&command=${command}`
+                });
+
+                const data = await response.json();
+
+                if(data.success) {
+                    updateStatus('provider-command-status', `✅ Commande envoyée: ${command}`);
+                    log('provider-console', `✅ Commande "${command}" envoyée avec succès`, 'success');
+                } else {
+                    updateStatus('provider-command-status', `❌ ${data.error}`, false);
+                    log('provider-console', `❌ Erreur: ${data.error}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('provider-command-status', `❌ ${e.message}`, false);
+                log('provider-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        async function testProviderEndIntervention() {
+            const sessionId = document.getElementById('accept_session_id').value;
+
+            if(!sessionId) {
+                updateStatus('provider-end-status', '❌ Session ID manquant', false);
+                return;
+            }
+
+            try {
+                log('provider-console', '📞 Terminaison de l\'intervention...', 'info');
+
+                const response = await fetch(API_BASE + 'end_intervention.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `session_id=${sessionId}`
+                });
+
+                const data = await response.json();
+
+                if(data.success) {
+                    updateStatus('provider-end-status', `✅ Intervention terminée`);
+                    log('provider-console', '✅ Intervention terminée avec succès', 'success');
+                } else {
+                    updateStatus('provider-end-status', `❌ ${data.error}`, false);
+                    log('provider-console', `❌ Erreur: ${data.error}`, 'error');
+                }
+            } catch(e) {
+                updateStatus('provider-end-status', `❌ ${e.message}`, false);
+                log('provider-console', `❌ Exception: ${e.message}`, 'error');
+            }
+        }
+
+        log('client-console', '🚀 Page de test chargée', 'success');
+        log('provider-console', '🚀 Page de test chargée', 'success');
+    </script>
+</body>
+</html>

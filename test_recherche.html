@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test Recherche Intelligente</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+        .status-card.ok {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        .status-card.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        .status-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .status-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+        }
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        #searchInput:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .console {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .console-line {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid transparent;
+        }
+        .console-line.success { border-color: #10b981; color: #10b981; }
+        .console-line.error { border-color: #ef4444; color: #ef4444; }
+        .console-line.info { border-color: #3b82f6; color: #3b82f6; }
+        .console-line.warn { border-color: #f59e0b; color: #f59e0b; }
+        .ui-autocomplete {
+            max-width: 760px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Recherche Intelligente</h1>
+        <p class="subtitle">Vérification complète du système</p>
+
+        <div class="status-grid">
+            <div class="status-card" id="status-jquery">
+                <div class="status-icon">⏳</div>
+                <div class="status-label">jQuery</div>
+            </div>
+            <div class="status-card" id="status-ui">
+                <div class="status-icon">⏳</div>
+                <div class="status-label">jQuery UI</div>
+            </div>
+            <div class="status-card" id="status-api">
+                <div class="status-icon">⏳</div>
+                <div class="status-label">API Python</div>
+            </div>
+            <div class="status-card" id="status-php">
+                <div class="status-icon">⏳</div>
+                <div class="status-label">PHP Fallback</div>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" placeholder="Tapez quelque chose pour tester l'autocomplete...">
+        </div>
+
+        <div style="text-align: center;">
+            <button class="btn btn-primary" onclick="testAPI()">🧪 Test API Python</button>
+            <button class="btn btn-primary" onclick="testPHP()">🧪 Test PHP</button>
+            <button class="btn btn-primary" onclick="clearConsole()">🗑️ Effacer</button>
+        </div>
+
+        <div class="console" id="console">
+            <div class="console-line info">🚀 Console de débogage initialisée...</div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/search';
+        const PHP_URL = 'autocomplete_ai.php';
+
+        function log(message, type = 'info') {
+            const console = $('#console');
+            const icons = { success: '✅', error: '❌', info: 'ℹ️', warn: '⚠️' };
+            const line = $(`<div class="console-line ${type}">${icons[type]} ${message}</div>`);
+            console.append(line);
+            console.scrollTop(console[0].scrollHeight);
+        }
+
+        function updateStatus(id, ok) {
+            const card = $(id);
+            card.removeClass('ok error');
+            card.addClass(ok ? 'ok' : 'error');
+            card.find('.status-icon').text(ok ? '✅' : '❌');
+        }
+
+        // Vérification jQuery
+        if (typeof jQuery !== 'undefined') {
+            log('jQuery chargé: version ' + jQuery.fn.jquery, 'success');
+            updateStatus('#status-jquery', true);
+        } else {
+            log('jQuery NON chargé', 'error');
+            updateStatus('#status-jquery', false);
+        }
+
+        // Vérification jQuery UI
+        if (typeof $.fn.autocomplete === 'function') {
+            log('jQuery UI chargé', 'success');
+            updateStatus('#status-ui', true);
+        } else {
+            log('jQuery UI NON chargé', 'error');
+            updateStatus('#status-ui', false);
+        }
+
+        // Test API Python
+        async function testAPI() {
+            log('Test de l\'API Python...', 'info');
+            try {
+                const response = await fetch('http://localhost:8000/');
+                const data = await response.json();
+                log('API Python: ' + JSON.stringify(data), 'success');
+                updateStatus('#status-api', true);
+                return true;
+            } catch(e) {
+                log('API Python HORS LIGNE: ' + e.message, 'error');
+                updateStatus('#status-api', false);
+                return false;
+            }
+        }
+
+        // Test PHP
+        async function testPHP() {
+            log('Test du fallback PHP...', 'info');
+            try {
+                const response = await fetch(PHP_URL + '?keyword=test');
+                const data = await response.json();
+                log('PHP répond: ' + data.length + ' résultats', 'success');
+                updateStatus('#status-php', true);
+                return true;
+            } catch(e) {
+                log('PHP ERREUR: ' + e.message, 'error');
+                updateStatus('#status-php', false);
+                return false;
+            }
+        }
+
+        // Test automatique au chargement
+        $(document).ready(async function() {
+            log('Démarrage des tests automatiques...', 'info');
+            
+            await testAPI();
+            await testPHP();
+
+            // Initialiser l'autocomplete
+            log('Initialisation de l\'autocomplete...', 'info');
+            
+            $('#searchInput').autocomplete({
+                source: async function(request, response) {
+                    const term = request.term;
+                    log('🔍 Recherche pour: "' + term + '"', 'info');
+
+                    // Essayer l'API Python d'abord
+                    try {
+                        log('📡 Appel API Python...', 'info');
+                        const apiResponse = await fetch(API_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ keyword: term, limit: 8 })
+                        });
+
+                        if (!apiResponse.ok) throw new Error('API error');
+                        
+                        const data = await apiResponse.json();
+                        log('✅ API: ' + data.products.length + ' produits trouvés', 'success');
+                        
+                        const suggestions = data.products.map(p => ({
+                            label: p.p_name,
+                            value: p.p_name,
+                            id: p.p_id
+                        }));
+                        
+                        response(suggestions);
+                        return;
+                    } catch(e) {
+                        log('⚠️ API indisponible, fallback PHP...', 'warn');
+                    }
+
+                    // Fallback PHP
+                    try {
+                        log('📡 Appel PHP...', 'info');
+                        const phpResponse = await fetch(PHP_URL + '?keyword=' + encodeURIComponent(term));
+                        const data = await phpResponse.json();
+                        log('✅ PHP: ' + data.length + ' résultats', 'success');
+                        response(data);
+                    } catch(e) {
+                        log('❌ PHP erreur: ' + e.message, 'error');
+                        response([]);
+                    }
+                },
+                minLength: 1,
+                delay: 200,
+                select: function(event, ui) {
+                    log('✅ Sélectionné: ' + ui.item.label, 'success');
+                }
+            });
+
+            log('✅ Autocomplete initialisé', 'success');
+            log('💡 Tapez au moins 1 caractère dans le champ', 'info');
+        });
+
+        function clearConsole() {
+            $('#console').html('<div class="console-line info">🗑️ Console effacée</div>');
+        }
+    </script>
+</body>
+</html>

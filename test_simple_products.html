@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Simple - Produits Récents</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .product { border: 1px solid #ddd; padding: 10px; margin: 10px; display: inline-block; }
+        #debug { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Test Simple - Produits Récents</h1>
+    
+    <div id="debug">
+        <h3>Debug Info:</h3>
+        <div id="debug-output">Chargement...</div>
+    </div>
+    
+    <div id="products-container">
+        <h3>Produits:</h3>
+        <div id="products-list"></div>
+    </div>
+
+    <script>
+        console.log('=== DÉBUT DU TEST ===');
+        
+        // Test 1: Vérifier que le script s'exécute
+        document.getElementById('debug-output').innerHTML += '<br>✓ JavaScript fonctionne';
+        console.log('✓ JavaScript fonctionne');
+        
+        // Test 2: Faire la requête AJAX
+        console.log('→ Tentative de chargement depuis ajax_recent_products.php');
+        
+        fetch('ajax_recent_products.php?limit=8&debug=1')
+            .then(response => {
+                console.log('→ Response status:', response.status);
+                document.getElementById('debug-output').innerHTML += '<br>Response Status: ' + response.status;
+                
+                if (!response.ok) {
+                    throw new Error('HTTP error! status: ' + response.status);
+                }
+                
+                return response.text(); // D'abord en texte pour voir
+            })
+            .then(text => {
+                console.log('→ Response TEXT:', text);
+                document.getElementById('debug-output').innerHTML += '<br>Response reçue (longueur: ' + text.length + ')';
+                
+                // Essayer de parser en JSON
+                try {
+                    const data = JSON.parse(text);
+                    console.log('✓ JSON parsé:', data);
+                    document.getElementById('debug-output').innerHTML += '<br>✓ JSON valide';
+                    
+                    if (data.debug) {
+                        document.getElementById('debug-output').innerHTML += '<br><strong>Debug Info:</strong>';
+                        document.getElementById('debug-output').innerHTML += '<br>- Session ID: ' + data.debug.session_id;
+                        document.getElementById('debug-output').innerHTML += '<br>- Cust ID: ' + data.debug.cust_id;
+                        document.getElementById('debug-output').innerHTML += '<br>- IP: ' + data.debug.ip_address;
+                        document.getElementById('debug-output').innerHTML += '<br>- Connecté: ' + (data.debug.is_logged ? 'OUI' : 'NON');
+                    }
+                    
+                    if (data.success) {
+                        document.getElementById('debug-output').innerHTML += '<br>✓ Success: true';
+                        document.getElementById('debug-output').innerHTML += '<br>✓ Nombre de produits: ' + data.count;
+                        
+                        if (data.products && data.products.length > 0) {
+                            let html = '<p><strong>' + data.count + ' produits trouvés:</strong></p>';
+                            data.products.forEach((product, index) => {
+                                html += `
+                                    <div class="product">
+                                        <strong>${index + 1}. ${product.p_name}</strong><br>
+                                        ID: ${product.p_id}<br>
+                                        Prix: ${product.p_current_price} FCFA<br>
+                                        Image: ${product.p_featured_photo}
+                                    </div>
+                                `;
+                            });
+                            document.getElementById('products-list').innerHTML = html;
+                            console.log('✓ Produits affichés');
+                        } else {
+                            document.getElementById('products-list').innerHTML = '<p style="color: orange;">⚠ Aucun produit trouvé</p>';
+                            console.log('⚠ Aucun produit dans la réponse');
+                        }
+                    } else {
+                        document.getElementById('debug-output').innerHTML += '<br>✗ Success: false';
+                        document.getElementById('debug-output').innerHTML += '<br>Erreur: ' + (data.error || data.message || 'inconnue');
+                        console.error('✗ Erreur dans la réponse:', data);
+                    }
+                } catch (e) {
+                    console.error('✗ Erreur parsing JSON:', e);
+                    document.getElementById('debug-output').innerHTML += '<br>✗ ERREUR parsing JSON: ' + e.message;
+                    document.getElementById('debug-output').innerHTML += '<br>Texte reçu: <pre>' + text.substring(0, 500) + '</pre>';
+                }
+            })
+            .catch(error => {
+                console.error('✗ Erreur fetch:', error);
+                document.getElementById('debug-output').innerHTML += '<br><span style="color: red;">✗ ERREUR: ' + error.message + '</span>';
+            });
+    </script>
+</body>
+</html>

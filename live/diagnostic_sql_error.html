@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnostic Erreur SQL</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #0f0; }
+        .error { color: #f00; background: #300; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { color: #0f0; }
+        .test { background: #222; padding: 15px; margin: 10px 0; border-radius: 4px; border-left: 4px solid #0f0; }
+        button { background: #0f0; color: #000; padding: 10px 20px; border: none; cursor: pointer; font-family: inherit; }
+        pre { background: #000; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Diagnostic Erreur SQL Column Not Found</h1>
+    
+    <div class="test">
+        <h3>Test 1: Get Intervention Broadcast</h3>
+        <button onclick="testBroadcast()">▶️ Test</button>
+        <div id="result1"></div>
+    </div>
+    
+    <div class="test">
+        <h3>Test 2: Get Active Lives</h3>
+        <button onclick="testActiveLives()">▶️ Test</button>
+        <div id="result2"></div>
+    </div>
+    
+    <div class="test">
+        <h3>Test 3: Debug Intervention Viewers</h3>
+        <button onclick="testDebugViewers()">▶️ Test</button>
+        <div id="result3"></div>
+    </div>
+    
+    <div class="test">
+        <h3>Test 4: Track Intervention View</h3>
+        <button onclick="testTrack()">▶️ Test</button>
+        <div id="result4"></div>
+    </div>
+
+    <script>
+        async function testEndpoint(url, resultId, method = 'GET', body = null) {
+            const resultDiv = document.getElementById(resultId);
+            resultDiv.innerHTML = '<p>⏳ Test en cours...</p>';
+            
+            try {
+                const options = { method };
+                if (body) {
+                    options.headers = { 'Content-Type': 'application/json' };
+                    options.body = JSON.stringify(body);
+                }
+                
+                const response = await fetch(url, options);
+                const text = await response.text();
+                
+                console.log('Response from', url, ':', text);
+                
+                let html = '';
+                
+                // Vérifier si c'est une erreur SQL
+                if (text.includes('SQLSTATE') || text.includes('Column not found')) {
+                    html = `<div class="error">❌ ERREUR SQL TROUVÉE!<pre>${escapeHtml(text)}</pre></div>`;
+                } else {
+                    try {
+                        const data = JSON.parse(text);
+                        if (data.success === false && data.error) {
+                            html = `<div class="error">❌ ${data.error}</div>`;
+                        } else {
+                            html = `<p class="success">✅ OK</p><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                        }
+                    } catch(e) {
+                        html = `<div class="error">❌ Réponse invalide<pre>${escapeHtml(text.substring(0, 500))}</pre></div>`;
+                    }
+                }
+                
+                resultDiv.innerHTML = html;
+                
+            } catch(error) {
+                resultDiv.innerHTML = `<div class="error">❌ ${error.message}</div>`;
+            }
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function testBroadcast() {
+            testEndpoint('../livekite/get_intervention_broadcast.php', 'result1');
+        }
+        
+        function testActiveLives() {
+            testEndpoint('../boutique/admin_fin/inc/get_active_lives.php', 'result2');
+        }
+        
+        function testDebugViewers() {
+            testEndpoint('livekite/debug_intervention_viewers.php', 'result3');
+        }
+        
+        function testTrack() {
+            testEndpoint('livekite/track_intervention_view.php', 'result4', 'POST', {
+                session_id: 1,
+                viewer_id: 1,
+                action: 'view'
+            });
+        }
+        
+        // Auto-test au chargement
+        window.addEventListener('load', () => {
+            console.log('🚀 Auto-test démarré');
+            setTimeout(() => testBroadcast(), 500);
+            setTimeout(() => testActiveLives(), 1000);
+            setTimeout(() => testDebugViewers(), 1500);
+        });
+    </script>
+</body>
+</html>

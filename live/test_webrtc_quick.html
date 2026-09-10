@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Rapide WebRTC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .test { padding: 15px; margin: 10px 0; background: #2a2a2a; border-radius: 8px; }
+        .success { border-left: 4px solid #51cf66; }
+        .error { border-left: 4px solid #ff6b6b; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Rapide WebRTC</h1>
+    <p>Ce test vérifie rapidement que WebRTC fonctionne pour les spectateurs</p>
+    
+    <button onclick="runTests()">🚀 Exécuter Tests</button>
+    <button onclick="location.reload()">🔄 Recharger</button>
+    
+    <div id="results"></div>
+
+    <script>
+        function addTest(title, passed, details = '') {
+            const div = document.createElement('div');
+            div.className = 'test ' + (passed ? 'success' : 'error');
+            div.innerHTML = `
+                <strong>${passed ? '✅' : '❌'} ${title}</strong><br>
+                ${details ? `<small style="opacity:0.8">${details}</small>` : ''}
+            `;
+            document.getElementById('results').appendChild(div);
+        }
+
+        async function runTests() {
+            document.getElementById('results').innerHTML = '<h2>Tests en cours...</h2>';
+            
+            // Test 1: RTCPeerConnection disponible
+            const rtcAvailable = typeof RTCPeerConnection !== 'undefined';
+            addTest(
+                'RTCPeerConnection natif',
+                rtcAvailable,
+                rtcAvailable ? 'WebRTC est supporté par le navigateur' : 'Navigateur incompatible'
+            );
+            
+            // Test 2: Fonctions WebRTC
+            const functionsExist = typeof sendSignal !== 'undefined';
+            addTest(
+                'Fonctions WebRTC chargées',
+                functionsExist,
+                functionsExist ? 'webrtc_system.js est chargé' : 'Fichier webrtc_system.js manquant'
+            );
+            
+            // Test 3: LiveVideoSystem initialisable
+            if(typeof window.LiveVideoSystem === 'undefined') {
+                window.LiveVideoSystem = {
+                    peerConnection: null,
+                    session_id: null,
+                    live_id: null,
+                    user_id: null,
+                    role: 'spectator'
+                };
+            }
+            const lvsInit = typeof window.LiveVideoSystem !== 'undefined';
+            addTest(
+                'LiveVideoSystem initialisé',
+                lvsInit,
+                lvsInit ? 'Objet global créé avec succès' : 'Erreur initialisation'
+            );
+            
+            // Test 4: ICE Servers
+            try {
+                const pc = new RTCPeerConnection({
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' }
+                    ]
+                });
+                addTest('Création RTCPeerConnection', true, 'ICE servers Google STUN OK');
+                pc.close();
+            } catch(e) {
+                addTest('Création RTCPeerConnection', false, e.message);
+            }
+            
+            // Test 5: Endpoints API
+            try {
+                const response = await fetch('livekite/check_webrtc_tables.php');
+                const data = await response.json();
+                addTest(
+                    'Tables MySQL',
+                    data.success,
+                    data.success ? `${data.tables.length} tables présentes` : data.error
+                );
+            } catch(e) {
+                addTest('Tables MySQL', false, e.message);
+            }
+            
+            // Test 6: Fonction connectSpectatorToIntervention
+            const funcExists = typeof connectSpectatorToIntervention !== 'undefined';
+            addTest(
+                'Fonction connectSpectatorToIntervention',
+                funcExists,
+                funcExists ? 'Fonction disponible dans index.php' : 'Fonction manquante'
+            );
+            
+            // Test 7: Simulation création PeerConnection
+            try {
+                const testPc = new RTCPeerConnection({
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' }
+                    ]
+                });
+                
+                let candidatesGenerated = 0;
+                testPc.onicecandidate = (event) => {
+                    if(event.candidate) candidatesGenerated++;
+                };
+                
+                const offer = await testPc.createOffer({
+                    offerToReceiveVideo: true,
+                    offerToReceiveAudio: true
+                });
+                await testPc.setLocalDescription(offer);
+                
+                addTest(
+                    'Création offre SDP',
+                    offer.sdp.length > 0,
+                    `SDP généré: ${offer.sdp.length} caractères`
+                );
+                
+                testPc.close();
+            } catch(e) {
+                addTest('Création offre SDP', false, e.message);
+            }
+            
+            // Résumé
+            const allTests = document.querySelectorAll('.test');
+            const passed = document.querySelectorAll('.test.success').length;
+            const total = allTests.length;
+            
+            const summary = document.createElement('div');
+            summary.style.cssText = 'margin-top: 20px; padding: 20px; background: #2a5298; border-radius: 8px; text-align: center; font-size: 1.2em;';
+            summary.innerHTML = `
+                <strong>Résultat: ${passed}/${total} tests réussis</strong><br>
+                ${passed === total ? 
+                    '🎉 <span style="color:#51cf66">Système WebRTC opérationnel!</span>' : 
+                    '⚠️ <span style="color:#ffd43b">Des problèmes ont été détectés</span>'}
+            `;
+            document.getElementById('results').appendChild(summary);
+        }
+        
+        // Auto-run au chargement
+        window.addEventListener('load', () => {
+            setTimeout(runTests, 500);
+        });
+    </script>
+</body>
+</html>

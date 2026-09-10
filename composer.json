@@ -1,0 +1,7 @@
+{
+    "name": "miche/kimrah",
+    "description": "LiveKit token generator",
+    "require": {
+        "firebase/php-jwt": "^7.0"
+    }
+}

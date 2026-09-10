@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic WebRTC</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #0f0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 { margin-bottom: 30px; font-size: 24px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .panel {
+            background: #222;
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        h2 { font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .log {
+            background: #000;
+            padding: 15px;
+            border-radius: 3px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .log-line {
+            margin-bottom: 5px;
+            padding: 3px;
+        }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        .warning { color: #ff0; }
+        .info { color: #0af; }
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        button:hover { background: #0af; }
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .status-item {
+            background: #111;
+            padding: 10px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .status-label { opacity: 0.7; }
+        .status-value { font-weight: bold; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Diagnostic Système Intervention WebRTC</h1>
+        
+        <div class="grid">
+            <div class="panel">
+                <h2>🔌 État Système</h2>
+                <div class="status-grid" id="system-status"></div>
+                <button onclick="checkSystem()">Vérifier Système</button>
+                <button onclick="clearLogs('system-log')">Effacer</button>
+                <div class="log" id="system-log"></div>
+            </div>
+            
+            <div class="panel">
+                <h2>📊 Données BD</h2>
+                <button onclick="checkDatabase()">Voir Sessions</button>
+                <button onclick="checkRequests()">Voir Demandes</button>
+                <button onclick="clearLogs('db-log')">Effacer</button>
+                <div class="log" id="db-log"></div>
+            </div>
+        </div>
+        
+        <div class="grid" style="margin-top: 20px;">
+            <div class="panel">
+                <h2>🎬 WebRTC Client</h2>
+                <button onclick="checkClientWebRTC()">Vérifier WebRTC Client</button>
+                <button onclick="clearLogs('client-webrtc-log')">Effacer</button>
+                <div class="log" id="client-webrtc-log"></div>
+            </div>
+            
+            <div class="panel">
+                <h2>🎬 WebRTC Provider</h2>
+                <button onclick="checkProviderWebRTC()">Vérifier WebRTC Provider</button>
+                <button onclick="clearLogs('provider-webrtc-log')">Effacer</button>
+                <div class="log" id="provider-webrtc-log"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function log(elementId, message, type = 'info') {
+            const el = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const classMap = { success: 'success', error: 'error', warning: 'warning', info: 'info' };
+            const line = `<div class="log-line ${classMap[type]}">[${timestamp}] ${message}</div>`;
+            el.innerHTML += line;
+            el.scrollTop = el.scrollHeight;
+        }
+        
+        function clearLogs(elementId) {
+            document.getElementById(elementId).innerHTML = '';
+        }
+        
+        function setStatus(label, value, type = 'info') {
+            let statusGrid = document.getElementById('system-status');
+            if(!statusGrid.innerHTML.includes(label)) {
+                const classMap = { success: 'success', error: 'error', warning: 'warning', info: 'info' };
+                statusGrid.innerHTML += `
+                    <div class="status-item">
+                        <div class="status-label">${label}</div>
+                        <div class="status-value ${classMap[type]}" id="status-${label}">${value}</div>
+                    </div>
+                `;
+            } else {
+                const el = document.getElementById('status-' + label);
+                if(el) el.textContent = value;
+            }
+        }
+        
+        async function checkSystem() {
+            clearLogs('system-log');
+            log('system-log', 'Vérification système...', 'info');
+            
+            // Vérifier localStorage
+            try {
+                localStorage.setItem('test', 'ok');
+                localStorage.removeItem('test');
+                setStatus('LocalStorage', '✅ OK', 'success');
+                log('system-log', '✅ LocalStorage OK', 'success');
+            } catch(e) {
+                setStatus('LocalStorage', '❌ Erreur', 'error');
+                log('system-log', '❌ LocalStorage erreur: ' + e.message, 'error');
+            }
+            
+            // Vérifier fetch
+            try {
+                const response = await fetch('check_config.php');
+                if(response.ok) {
+                    setStatus('Fetch API', '✅ OK', 'success');
+                    log('system-log', '✅ Fetch API OK', 'success');
+                } else {
+                    setStatus('Fetch API', '❌ Status ' + response.status, 'error');
+                    log('system-log', '❌ Fetch retourné ' + response.status, 'error');
+                }
+            } catch(e) {
+                setStatus('Fetch API', '❌ Erreur', 'error');
+                log('system-log', '❌ Fetch erreur: ' + e.message, 'error');
+            }
+            
+            // Vérifier WebRTC
+            if(typeof RTCPeerConnection !== 'undefined') {
+                setStatus('WebRTC', '✅ OK', 'success');
+                log('system-log', '✅ WebRTC disponible', 'success');
+            } else {
+                setStatus('WebRTC', '❌ Non supporté', 'error');
+                log('system-log', '❌ WebRTC non supporté', 'error');
+            }
+            
+            // Vérifier getUserMedia
+            if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                setStatus('getUserMedia', '✅ OK', 'success');
+                log('system-log', '✅ getUserMedia disponible', 'success');
+            } else {
+                setStatus('getUserMedia', '❌ Non disponible', 'error');
+                log('system-log', '❌ getUserMedia non disponible', 'error');
+            }
+        }
+        
+        async function checkDatabase() {
+            clearLogs('db-log');
+            log('db-log', 'Récupération sessions...', 'info');
+            
+            try {
+                const response = await fetch('../livekite/debug_sessions.php');
+                const text = await response.text();
+                
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch(e) {
+                    log('db-log', '❌ Erreur JSON: ' + e.message, 'error');
+                    log('db-log', 'Réponse: ' + text.substring(0, 200), 'error');
+                    return;
+                }
+                
+                if(data.success) {
+                    log('db-log', `✅ Total: ${data.total} sessions`, 'success');
+                    
+                    data.counts.forEach(c => {
+                        log('db-log', `   ${c.status}: ${c.count}`, 'info');
+                    });
+                    
+                    if(data.sessions.length > 0) {
+                        log('db-log', '📋 Sessions:', 'info');
+                        data.sessions.forEach(s => {
+                            log('db-log', `   [${s.session_id}] Live:${s.live_id} Client:${s.client_id} Status:${s.status}`, 'info');
+                        });
+                    } else {
+                        log('db-log', '⚠️ Aucune session', 'warning');
+                    }
+                } else {
+                    log('db-log', '❌ Erreur: ' + data.error, 'error');
+                }
+            } catch(e) {
+                log('db-log', '❌ Erreur réseau: ' + e.message, 'error');
+            }
+        }
+        
+        async function checkRequests() {
+            clearLogs('db-log');
+            log('db-log', 'Récupération demandes...', 'info');
+            
+            try {
+                const response = await fetch('../livekite/get_intervention_requests.php?live_id=1&provider_id=1');
+                const text = await response.text();
+                
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch(e) {
+                    log('db-log', '❌ Erreur JSON: ' + e.message, 'error');
+                    log('db-log', 'Réponse: ' + text.substring(0, 200), 'error');
+                    return;
+                }
+                
+                if(data.success) {
+                    log('db-log', `✅ Demandes trouvées: ${data.count}`, 'success');
+                    
+                    if(data.pending_requests && data.pending_requests.length > 0) {
+                        data.pending_requests.forEach(req => {
+                            log('db-log', `   [${req.session_id}] ${req.client_name} (${req.waiting_seconds}s)`, 'success');
+                        });
+                    } else {
+                        log('db-log', '⚠️ Aucune demande en attente', 'warning');
+                    }
+                } else {
+                    log('db-log', '❌ Erreur: ' + data.error, 'error');
+                }
+            } catch(e) {
+                log('db-log', '❌ Erreur réseau: ' + e.message, 'error');
+            }
+        }
+        
+        function checkClientWebRTC() {
+            clearLogs('client-webrtc-log');
+            log('client-webrtc-log', 'Vérification WebRTC Client...', 'info');
+            
+            if(typeof window.LiveVideoSystem === 'undefined') {
+                log('client-webrtc-log', '❌ window.LiveVideoSystem non initialisé', 'error');
+                return;
+            }
+            
+            log('client-webrtc-log', '✅ LiveVideoSystem trouvé', 'success');
+            log('client-webrtc-log', `   Role: ${window.LiveVideoSystem.role || 'non défini'}`, 'info');
+            log('client-webrtc-log', `   Session ID: ${window.LiveVideoSystem.session_id || 'non défini'}`, 'info');
+            log('client-webrtc-log', `   Live ID: ${window.LiveVideoSystem.live_id || 'non défini'}`, 'info');
+            log('client-webrtc-log', `   Peer Connection: ${window.LiveVideoSystem.peerConnection ? '✅ Établie' : '❌ Aucune'}`, 'info');
+            log('client-webrtc-log', `   Local Stream: ${window.LiveVideoSystem.localStream ? '✅ Disponible' : '❌ Aucun'}`, 'info');
+            log('client-webrtc-log', `   Remote Stream: ${window.LiveVideoSystem.remoteStream ? '✅ Disponible' : '❌ Aucun'}`, 'info');
+            
+            if(typeof clientRequestAndStartIntervention === 'function') {
+                log('client-webrtc-log', '✅ clientRequestAndStartIntervention disponible', 'success');
+            } else {
+                log('client-webrtc-log', '❌ clientRequestAndStartIntervention non trouvée', 'error');
+            }
+        }
+        
+        function checkProviderWebRTC() {
+            clearLogs('provider-webrtc-log');
+            log('provider-webrtc-log', 'Vérification WebRTC Provider...', 'info');
+            
+            if(typeof window.LiveVideoSystem === 'undefined') {
+                log('provider-webrtc-log', '❌ window.LiveVideoSystem non initialisé', 'error');
+                return;
+            }
+            
+            log('provider-webrtc-log', '✅ LiveVideoSystem trouvé', 'success');
+            log('provider-webrtc-log', `   Role: ${window.LiveVideoSystem.role || 'non défini'}`, 'info');
+            log('provider-webrtc-log', `   Session ID: ${window.LiveVideoSystem.session_id || 'non défini'}`, 'info');
+            log('provider-webrtc-log', `   Peer Connection: ${window.LiveVideoSystem.peerConnection ? '✅ Établie' : '❌ Aucune'}`, 'info');
+            log('provider-webrtc-log', `   Remote Stream: ${window.LiveVideoSystem.remoteStream ? '✅ Disponible' : '❌ Aucun'}`, 'info');
+            
+            // Vérifier les éléments DOM
+            const videoEl = document.getElementById('provider-remote-video');
+            log('provider-webrtc-log', `   Élément video: ${videoEl ? '✅ Trouvé' : '❌ Manquant'}`, 'info');
+            
+            const connectingMsg = document.getElementById('provider-connecting-message');
+            log('provider-webrtc-log', `   Message connexion: ${connectingMsg ? '✅ Trouvé' : '❌ Manquant'}`, 'info');
+            
+            if(typeof providerAcceptAndConnect === 'function') {
+                log('provider-webrtc-log', '✅ providerAcceptAndConnect disponible', 'success');
+            } else {
+                log('provider-webrtc-log', '❌ providerAcceptAndConnect non trouvée', 'error');
+            }
+            
+            if(typeof ProviderInterventionManager !== 'undefined') {
+                log('provider-webrtc-log', '✅ ProviderInterventionManager disponible', 'success');
+                log('provider-webrtc-log', `   Status: Initialisé=${ProviderInterventionManager.liveId ? 'oui' : 'non'}`, 'info');
+            } else {
+                log('provider-webrtc-log', '❌ ProviderInterventionManager non trouvé', 'error');
+            }
+        }
+        
+        // Vérification auto au chargement
+        setTimeout(checkSystem, 500);
+    </script>
+</body>
+</html>

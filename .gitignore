@@ -1,0 +1,104 @@
+# ==========================================================
+# KIMRAH — .gitignore
+# Créé le 2026-09-09 (FEAT-000). Voir PLAN_RESTRUCTURATION_KIMRAH.md
+# ==========================================================
+
+# --- Dépendances installables (regénérables par npm/pip/composer) ---
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# --- Caches d'outils et de build ---
+.expo/
+.gradle/
+.cxx/
+.kotlin/
+build/
+dist/
+dist-*/
+*.tsbuildinfo
+.cache/
+tmp/
+cache/
+models_cache/
+
+# --- Modèles d'IA (téléchargeables, plusieurs centaines de Mo) ---
+*.safetensors
+*.onnx
+*.pt
+*.pth
+models--*/
+
+# --- Binaires d'application ---
+*.apk
+*.aab
+*.ipa
+*.so
+*.o
+*.a
+*.dll
+*.dylib
+*.exe
+
+# --- Sauvegardes et dumps de base de données ---
+backups/
+*.sql.gz
+*.dump
+nouru-2*.sql
+
+# --- Journaux ---
+*.log
+logs/*
+!logs/.gitkeep
+
+# --- Secrets et configuration locale ---
+.env
+.env.local
+.env.*.local
+*.keystore
+*.jks
+*.p12
+*.pem
+google-services-key.json
+google-services.json
+GoogleService-Info.plist
+local.properties
+
+# --- Bases de données externes volumineuses ---
+IP2LOCATION*.CSV
+IP2LOCATION*.zip
+
+# --- Médias envoyés par les utilisateurs ---
+uploads/
+assets/uploads/
+assets/media/
+nouru_/app/src/uploads/
+
+# --- État d'exécution (regénéré par l'application) ---
+storage/rate_limit/
+storage/invoices/
+.expo-export-*/
+*.orig
+*.rej
+
+# --- Fichiers système et éditeurs ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# --- Divers sans lien avec le projet ---
+rustup-init.exe
+
+# --- Sorties de session Claude (hors projet) ---
+Claude outputs/
+
+# --- Etat de test (regenere) ---
+.checkout-test-sessions/

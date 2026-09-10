@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration Mobile - Caméra</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .icon {
+            text-align: center;
+            font-size: 80px;
+            margin: 20px 0;
+        }
+        .status {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .badge-success {
+            background: #10b981;
+        }
+        .badge-error {
+            background: #ef4444;
+        }
+        .badge-warning {
+            background: #f59e0b;
+        }
+        .solution {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .solution h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .solution ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        .warning {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.02);
+        }
+        button:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+        }
+        .code {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">📹</div>
+        <h1>Accès Caméra Mobile</h1>
+        <p style="text-align: center; opacity: 0.9; margin-bottom: 20px;">
+            Configuration requise pour utiliser la caméra
+        </p>
+        
+        <div class="status">
+            <div class="status-item">
+                <span>🌐 Protocole</span>
+                <span class="badge" id="protocol-badge">-</span>
+            </div>
+            <div class="status-item">
+                <span>📱 Appareil</span>
+                <span class="badge badge-warning" id="device-badge">-</span>
+            </div>
+            <div class="status-item">
+                <span>📷 API Caméra</span>
+                <span class="badge" id="camera-badge">-</span>
+            </div>
+            <div class="status-item">
+                <span>✅ État</span>
+                <span class="badge" id="status-badge">-</span>
+            </div>
+        </div>
+        
+        <div id="error-message" style="display: none;"></div>
+        <div id="solution-message" style="display: none;"></div>
+        
+        <button id="test-button" onclick="testCamera()">🧪 Tester l'accès caméra</button>
+        <button id="back-button" onclick="goBack()" style="background: rgba(255,255,255,0.2);">← Retour au Live</button>
+    </div>
+    
+    <script>
+        // Détecter configuration
+        const isHTTPS = window.location.protocol === 'https:';
+        const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const hasGetUserMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        
+        // Afficher statut
+        document.getElementById('protocol-badge').textContent = isHTTPS || isLocalhost ? 'HTTPS ✓' : 'HTTP ✗';
+        document.getElementById('protocol-badge').className = 'badge ' + (isHTTPS || isLocalhost ? 'badge-success' : 'badge-error');
+        
+        document.getElementById('device-badge').textContent = isMobile ? 'Mobile' : 'Desktop';
+        
+        document.getElementById('camera-badge').textContent = hasGetUserMedia ? 'Disponible ✓' : 'Non supporté ✗';
+        document.getElementById('camera-badge').className = 'badge ' + (hasGetUserMedia ? 'badge-success' : 'badge-error');
+        
+        const canUseCamera = (isHTTPS || isLocalhost) && hasGetUserMedia;
+        document.getElementById('status-badge').textContent = canUseCamera ? 'Prêt ✓' : 'Bloqué ✗';
+        document.getElementById('status-badge').className = 'badge ' + (canUseCamera ? 'badge-success' : 'badge-error');
+        
+        // Afficher message selon situation
+        if (!canUseCamera) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.style.display = 'block';
+            errorDiv.className = 'warning';
+            
+            if (!hasGetUserMedia) {
+                errorDiv.innerHTML = `
+                    <h3>❌ Navigateur non compatible</h3>
+                    <p>Votre navigateur ne supporte pas l'accès à la caméra.</p>
+                    <p>Utilisez Chrome, Firefox, Safari ou Edge.</p>
+                `;
+            } else if (isMobile && !isHTTPS && !isLocalhost) {
+                errorDiv.innerHTML = `
+                    <h3>🔒 HTTPS requis sur mobile</h3>
+                    <p>Les navigateurs mobiles bloquent l'accès à la caméra sur HTTP.</p>
+                `;
+                
+                const solutionDiv = document.getElementById('solution-message');
+                solutionDiv.style.display = 'block';
+                solutionDiv.className = 'solution';
+                solutionDiv.innerHTML = `
+                    <h3>💡 Solutions</h3>
+                    <ol>
+                        <li><strong>Option 1 - HTTPS avec Cloudflare (Gratuit)</strong>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Créez un compte sur cloudflare.com</li>
+                                <li>Ajoutez votre domaine</li>
+                                <li>Activez le proxy (nuage orange)</li>
+                                <li>Accédez via https://votre-domaine.com</li>
+                            </ul>
+                        </li>
+                        <li style="margin-top: 15px;"><strong>Option 2 - Certificat SSL Let's Encrypt</strong>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Installez Certbot sur votre serveur</li>
+                                <li>Obtenez un certificat SSL gratuit</li>
+                                <li>Configurez Apache/Nginx pour HTTPS</li>
+                            </ul>
+                        </li>
+                        <li style="margin-top: 15px;"><strong>Option 3 - Tunnel HTTPS (ngrok)</strong>
+                            <div class="code">ngrok http 80</div>
+                            <p style="margin-top: 5px; font-size: 14px;">Donne une URL HTTPS temporaire</p>
+                        </li>
+                    </ol>
+                `;
+            }
+        } else {
+            const solutionDiv = document.getElementById('solution-message');
+            solutionDiv.style.display = 'block';
+            solutionDiv.className = 'solution';
+            solutionDiv.innerHTML = `
+                <h3>✅ Configuration correcte!</h3>
+                <p>Votre configuration permet d'utiliser la caméra.</p>
+                <p>Cliquez sur "Tester l'accès caméra" pour vérifier.</p>
+            `;
+        }
+        
+        async function testCamera() {
+            const button = document.getElementById('test-button');
+            button.disabled = true;
+            button.textContent = '⏳ Test en cours...';
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                
+                // Arrêter le stream
+                stream.getTracks().forEach(track => track.stop());
+                
+                alert('✅ Succès! La caméra et le micro fonctionnent correctement.');
+                button.textContent = '✅ Test réussi!';
+                button.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                
+            } catch (error) {
+                console.error('Erreur test caméra:', error);
+                
+                let msg = 'Erreur: ' + error.name;
+                if (error.name === 'NotAllowedError') {
+                    msg = '⛔ Permission refusée - autorisez l\'accès à la caméra dans les paramètres';
+                } else if (error.name === 'NotFoundError') {
+                    msg = '❌ Aucune caméra détectée sur cet appareil';
+                } else if (error.name === 'NotReadableError') {
+                    msg = '❌ Caméra déjà utilisée par une autre application';
+                } else if (error.name === 'SecurityError') {
+                    msg = '🔒 Erreur de sécurité - vérifiez que vous êtes en HTTPS';
+                }
+                
+                alert('❌ ' + msg);
+                button.textContent = '❌ Test échoué';
+                button.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+            } finally {
+                button.disabled = false;
+            }
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

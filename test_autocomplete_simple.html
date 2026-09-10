@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Autocomplétion Simple</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .search-box {
+            position: relative;
+            margin: 20px 0;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .autocomplete-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #4CAF50;
+            border-top: none;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            border-radius: 0 0 8px 8px;
+        }
+        .autocomplete-dropdown.active {
+            display: block;
+        }
+        .autocomplete-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        .autocomplete-item:hover {
+            background: #f0f0f0;
+        }
+        .log {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+        }
+        .log-success { color: green; }
+        .log-error { color: red; }
+        .log-info { color: blue; }
+        .log-warning { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Test Autocomplétion Simple</h1>
+    
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tapez quelque chose (ex: shirt, phone, nike)...">
+        <div id="autocompleteDropdown" class="autocomplete-dropdown"></div>
+    </div>
+    
+    <h3>📋 Console de débogage :</h3>
+    <div id="logConsole" class="log"></div>
+    
+    <script>
+        let typingTimer;
+        const typingDelay = 300;
+        
+        function addLog(message, type = 'info') {
+            const logDiv = $('#logConsole');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = $('<div>')
+                .addClass('log-entry log-' + type)
+                .html(`[${timestamp}] ${message}`);
+            logDiv.prepend(entry);
+            console.log(message);
+        }
+        
+        $(document).ready(function() {
+            addLog('✅ jQuery chargé et prêt', 'success');
+            
+            $('#searchInput').on('input', function() {
+                clearTimeout(typingTimer);
+                const term = $(this).val().trim();
+                
+                addLog(`⌨️ Saisie : "${term}"`, 'info');
+                
+                if (term.length < 1) {
+                    hideAutocomplete();
+                    return;
+                }
+                
+                typingTimer = setTimeout(() => {
+                    loadSuggestions(term);
+                }, typingDelay);
+            });
+        });
+        
+        function loadSuggestions(term) {
+            addLog(`🔍 Chargement suggestions pour : "${term}"`, 'info');
+            
+            $.ajax({
+                url: 'ajax_autocomplete_smart.php',
+                method: 'GET',
+                data: { term: term },
+                dataType: 'json',
+                beforeSend: function() {
+                    addLog('📡 Envoi requête AJAX...', 'info');
+                },
+                success: function(data) {
+                    addLog(`✅ Réponse reçue : ${data.length} résultats`, 'success');
+                    console.log('Data:', data);
+                    
+                    if (data && data.length > 0) {
+                        renderAutocomplete(data);
+                    } else {
+                        addLog('⚠️ Aucune suggestion trouvée', 'warning');
+                        hideAutocomplete();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    addLog(`❌ Erreur AJAX : ${status} - ${error}`, 'error');
+                    addLog(`Response: ${xhr.responseText}`, 'error');
+                    console.error('XHR:', xhr);
+                    hideAutocomplete();
+                }
+            });
+        }
+        
+        function renderAutocomplete(items) {
+            addLog(`🎨 Rendu de ${items.length} items`, 'success');
+            
+            let html = '';
+            items.forEach((item, index) => {
+                html += `<div class="autocomplete-item" data-index="${index}">`;
+                html += `${item.icon || '•'} ${item.label}`;
+                if (item.info) {
+                    html += ` <small style="color:#666">(${item.info})</small>`;
+                }
+                html += '</div>';
+            });
+            
+            $('#autocompleteDropdown').html(html).addClass('active');
+            addLog('✅ Dropdown activé', 'success');
+            
+            $('.autocomplete-item').on('click', function() {
+                const index = $(this).data('index');
+                const item = items[index];
+                addLog(`🖱️ Clic sur : ${item.label}`, 'info');
+                alert(`Vous avez cliqué sur : ${item.label}\nType: ${item.type}\nURL: ${item.url || 'N/A'}`);
+            });
+        }
+        
+        function hideAutocomplete() {
+            $('#autocompleteDropdown').removeClass('active').empty();
+            addLog('👋 Dropdown masqué', 'info');
+        }
+    </script>
+</body>
+</html>

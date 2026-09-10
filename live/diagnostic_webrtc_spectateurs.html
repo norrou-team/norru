@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🔧 Diagnostic WebRTC Spectateurs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .summary {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .summary h2 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .summary-card {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .summary-card .label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        .test-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .test-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .status-passed {
+            background: #51cf66;
+            color: #000;
+        }
+        .status-failed {
+            background: #ff6b6b;
+            color: #fff;
+        }
+        .status-running {
+            background: #ffd43b;
+            color: #000;
+        }
+        .test-details {
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th {
+            background: rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .loader {
+            text-align: center;
+            padding: 50px;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .refresh-btn {
+            background: #51cf66;
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s;
+        }
+        .refresh-btn:hover {
+            background: #40c057;
+            transform: scale(1.05);
+        }
+        .error-msg {
+            background: rgba(255,107,107,0.2);
+            border: 2px solid #ff6b6b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .json-viewer {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .collapsible {
+            cursor: pointer;
+            user-select: none;
+        }
+        .collapsible:hover {
+            opacity: 0.8;
+        }
+        .content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .content.active {
+            max-height: 2000px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Diagnostic WebRTC Spectateurs</h1>
+        
+        <div id="loading" class="loader">
+            <div class="spinner"></div>
+            <p style="margin-top: 20px;">Analyse en cours...</p>
+        </div>
+        
+        <div id="results" style="display:none;">
+            <div class="summary">
+                <h2>📊 Résumé Général</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="label">Tests Réussis</div>
+                        <div class="value" id="passed-count">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">Tests Échoués</div>
+                        <div class="value" id="failed-count">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">Taux de Succès</div>
+                        <div class="value" id="success-rate">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">Statut Global</div>
+                        <div class="value" id="overall-status" style="font-size:1.5em;">-</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; text-align: center; opacity: 0.8;">
+                    <strong>Timestamp:</strong> <span id="timestamp">-</span>
+                </p>
+            </div>
+            
+            <div id="tests-container"></div>
+            
+            <button class="refresh-btn" onclick="runDiagnostic()">🔄 Actualiser le Diagnostic</button>
+        </div>
+    </div>
+
+    <script>
+        async function runDiagnostic() {
+            const loading = document.getElementById('loading');
+            const results = document.getElementById('results');
+            
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            
+            try {
+                const response = await fetch('diagnostic_webrtc_complet.php');
+                const data = await response.json();
+                
+                displayResults(data);
+                
+                loading.style.display = 'none';
+                results.style.display = 'block';
+                
+            } catch(error) {
+                loading.innerHTML = `
+                    <div class="error-msg">
+                        <strong>❌ Erreur:</strong> ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        function displayResults(data) {
+            // Résumé
+            document.getElementById('passed-count').textContent = data.summary.passed;
+            document.getElementById('failed-count').textContent = data.summary.failed;
+            document.getElementById('success-rate').textContent = data.summary.success_rate;
+            document.getElementById('overall-status').textContent = data.summary.overall_status;
+            document.getElementById('timestamp').textContent = data.timestamp;
+            
+            // Tests
+            const container = document.getElementById('tests-container');
+            container.innerHTML = '';
+            
+            Object.entries(data.tests).forEach(([key, test]) => {
+                const section = document.createElement('div');
+                section.className = 'test-section';
+                
+                const statusClass = `status-${test.status}`;
+                
+                section.innerHTML = `
+                    <div class="test-header">
+                        <h3>${getTestIcon(test.status)} ${test.name}</h3>
+                        <span class="status-badge ${statusClass}">${test.status.toUpperCase()}</span>
+                    </div>
+                    ${renderTestDetails(key, test)}
+                `;
+                
+                container.appendChild(section);
+            });
+        }
+        
+        function getTestIcon(status) {
+            switch(status) {
+                case 'passed': return '✅';
+                case 'failed': return '❌';
+                case 'running': return '⏳';
+                default: return '❓';
+            }
+        }
+        
+        function renderTestDetails(key, test) {
+            let html = '';
+            
+            if(test.summary) {
+                html += `<p><strong>Résumé:</strong> ${test.summary}</p>`;
+            }
+            
+            if(test.error) {
+                html += `<div class="error-msg"><strong>Erreur:</strong> ${test.error}</div>`;
+            }
+            
+            // Tables
+            if(test.details && key === 'tables') {
+                html += '<table><thead><tr><th>Table</th><th>Existe</th><th>Lignes</th></tr></thead><tbody>';
+                Object.entries(test.details).forEach(([table, info]) => {
+                    html += `
+                        <tr>
+                            <td>${table}</td>
+                            <td>${info.exists ? '✅ Oui' : '❌ Non'}</td>
+                            <td>${info.rows !== undefined ? info.rows : 'N/A'}</td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
+            }
+            
+            // Fichiers
+            if(test.details && key === 'files') {
+                html += '<table><thead><tr><th>Fichier</th><th>Existe</th><th>Taille</th><th>Modifiable</th></tr></thead><tbody>';
+                Object.entries(test.details).forEach(([file, info]) => {
+                    html += `
+                        <tr>
+                            <td>${file}</td>
+                            <td>${info.exists ? '✅ Oui' : '❌ Non'}</td>
+                            <td>${info.size} bytes</td>
+                            <td>${info.writable ? '✅ Oui' : '❌ Non'}</td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
+            }
+            
+            // Interventions actives
+            if(test.sessions && key === 'active_interventions') {
+                if(test.sessions.length > 0) {
+                    html += '<table><thead><tr><th>Session ID</th><th>Live ID</th><th>Client ID</th><th>Durée</th><th>Spectateurs</th></tr></thead><tbody>';
+                    test.sessions.forEach(session => {
+                        html += `
+                            <tr>
+                                <td>${session.session_id}</td>
+                                <td>${session.live_id}</td>
+                                <td>${session.client_id}</td>
+                                <td>${session.duration_seconds}s</td>
+                                <td>${session.viewer_count}</td>
+                            </tr>
+                        `;
+                    });
+                    html += '</tbody></table>';
+                } else {
+                    html += '<p style="opacity:0.7;">Aucune intervention active</p>';
+                }
+            }
+            
+            // Offres SDP
+            if(test.offers && key === 'sdp_offers') {
+                if(test.offers.length > 0) {
+                    html += '<table><thead><tr><th>Session</th><th>Rôle</th><th>Taille SDP</th><th>Type</th><th>Créé</th></tr></thead><tbody>';
+                    test.offers.forEach(offer => {
+                        html += `
+                            <tr>
+                                <td>${offer.session_id}</td>
+                                <td>${offer.role}</td>
+                                <td>${offer.sdp_size} bytes</td>
+                                <td>${offer.sdp_type}</td>
+                                <td>${offer.created_at}</td>
+                            </tr>
+                        `;
+                    });
+                    html += '</tbody></table>';
+                } else {
+                    html += '<p style="opacity:0.7;">Aucune offre SDP disponible</p>';
+                }
+            }
+            
+            // Connexions spectateurs
+            if(test.connections && key === 'spectator_connections') {
+                if(test.connections.length > 0) {
+                    html += '<table><thead><tr><th>Session</th><th>Spectateur</th><th>Nom</th><th>Il y a</th></tr></thead><tbody>';
+                    test.connections.forEach(conn => {
+                        html += `
+                            <tr>
+                                <td>${conn.session_id}</td>
+                                <td>${conn.cust_id}</td>
+                                <td>${conn.cust_name || 'N/A'}</td>
+                                <td>${conn.ago_seconds}s</td>
+                            </tr>
+                        `;
+                    });
+                    html += '</tbody></table>';
+                } else {
+                    html += '<p style="opacity:0.7;">Aucune connexion spectateur récente</p>';
+                }
+            }
+            
+            // Config PHP
+            if(test.details && key === 'php_config') {
+                html += '<table><thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead><tbody>';
+                Object.entries(test.details).forEach(([param, value]) => {
+                    html += `
+                        <tr>
+                            <td>${param}</td>
+                            <td>${typeof value === 'boolean' ? (value ? '✅ Oui' : '❌ Non') : value}</td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
+            }
+            
+            // Statistiques
+            if(test.data && key === 'statistics') {
+                html += '<table><thead><tr><th>Métrique</th><th>Valeur</th></tr></thead><tbody>';
+                Object.entries(test.data).forEach(([metric, value]) => {
+                    html += `
+                        <tr>
+                            <td>${metric.replace(/_/g, ' ')}</td>
+                            <td><strong>${value}</strong></td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
+            }
+            
+            return html;
+        }
+        
+        // Lancer le diagnostic au chargement
+        runDiagnostic();
+        
+        // Auto-refresh toutes les 30 secondes
+        setInterval(runDiagnostic, 30000);
+    </script>
+</body>
+</html>

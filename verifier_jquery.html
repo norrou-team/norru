@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Vérification jQuery - Diagnostic</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5; 
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .success { color: #10b981; font-weight: bold; }
+        .error { color: #ef4444; font-weight: bold; }
+        .warning { color: #f59e0b; font-weight: bold; }
+        h1 { color: #333; }
+        h2 { color: #666; margin-top: 20px; }
+        .status { font-size: 24px; margin-right: 10px; }
+        button { 
+            padding: 10px 20px; 
+            margin: 5px; 
+            cursor: pointer; 
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background: #667eea;
+            color: white;
+            font-size: 14px;
+        }
+        button:hover { background: #5568d3; }
+        .console-log {
+            background: #1a202c;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Diagnostic jQuery & Recherche Intelligente</h1>
+    
+    <div class="test-box">
+        <h2>📦 1. Vérification des Librairies</h2>
+        <div id="jquery-status"></div>
+        <div id="jquery-ui-status"></div>
+        <div id="api-status"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>🔍 2. Test Autocomplete</h2>
+        <input type="text" id="testSearch" placeholder="Tapez quelque chose..." style="width: 100%; padding: 10px; border: 2px solid #667eea; border-radius: 5px;">
+        <div id="autocomplete-status"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>📸 3. Test Recherche par Image</h2>
+        <button onclick="testImageSearch()">Test Upload Image</button>
+        <button onclick="testCamera()">Test Caméra</button>
+        <input type="file" id="testImageInput" accept="image/*" style="display: none;">
+        <input type="file" id="testCameraInput" accept="image/*" capture="environment" style="display: none;">
+        <div id="image-status"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>🎤 4. Test Recherche Vocale</h2>
+        <button onclick="testVoice()">Test Reconnaissance Vocale</button>
+        <div id="voice-status"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>📋 Console de Diagnostic</h2>
+        <div class="console-log" id="console"></div>
+    </div>
+    
+    <!-- Charger jQuery d'abord -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Puis jQuery UI -->
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    
+    <script>
+        // Console personnalisée
+        function log(msg, type = 'info') {
+            const console_elem = document.getElementById('console');
+            const time = new Date().toLocaleTimeString();
+            const colors = {
+                'success': '#10b981',
+                'error': '#ef4444',
+                'warning': '#f59e0b',
+                'info': '#00ff00'
+            };
+            console_elem.innerHTML += `<div style="color: ${colors[type]}">[${time}] ${msg}</div>`;
+            console_elem.scrollTop = console_elem.scrollHeight;
+            console.log(msg);
+        }
+        
+        // 1. Vérification jQuery
+        $(document).ready(function() {
+            log('🚀 Page chargée, début des tests...', 'info');
+            
+            // Test jQuery
+            if (typeof $ !== 'undefined') {
+                $('#jquery-status').html('<span class="status">✅</span> <span class="success">jQuery chargé - Version: ' + $.fn.jquery + '</span>');
+                log('✅ jQuery version ' + $.fn.jquery, 'success');
+            } else {
+                $('#jquery-status').html('<span class="status">❌</span> <span class="error">jQuery NON chargé</span>');
+                log('❌ jQuery NON chargé', 'error');
+            }
+            
+            // Test jQuery UI
+            if (typeof $.fn.autocomplete === 'function') {
+                $('#jquery-ui-status').html('<span class="status">✅</span> <span class="success">jQuery UI chargé (autocomplete disponible)</span>');
+                log('✅ jQuery UI chargé', 'success');
+                
+                // Activer autocomplete de test
+                $('#testSearch').autocomplete({
+                    source: ['Test 1', 'Test 2', 'Test 3', 'Exemple A', 'Exemple B'],
+                    minLength: 1
+                });
+                $('#autocomplete-status').html('<span class="success">✅ Autocomplete activé - Tapez pour tester</span>');
+                log('✅ Autocomplete activé sur #testSearch', 'success');
+            } else {
+                $('#jquery-ui-status').html('<span class="status">❌</span> <span class="error">jQuery UI NON chargé</span>');
+                $('#autocomplete-status').html('<span class="error">❌ jQuery UI requis pour autocomplete</span>');
+                log('❌ jQuery UI NON chargé', 'error');
+            }
+            
+            // Test API
+            fetch('http://localhost:8000/search', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({keyword: 'test', limit: 1})
+            })
+            .then(r => {
+                if (r.ok) {
+                    $('#api-status').html('<span class="status">✅</span> <span class="success">API Python (search_api.py) est EN LIGNE</span>');
+                    log('✅ API Python est EN LIGNE (port 8000)', 'success');
+                    return r.json();
+                } else {
+                    throw new Error('Status: ' + r.status);
+                }
+            })
+            .then(data => {
+                log('📦 API Response: ' + JSON.stringify(data).substring(0, 100) + '...', 'info');
+            })
+            .catch(e => {
+                $('#api-status').html('<span class="status">⚠️</span> <span class="warning">API Python HORS LIGNE - ' + e.message + '</span>');
+                log('⚠️ API Python HORS LIGNE: ' + e.message, 'warning');
+            });
+        });
+        
+        // Test Image Upload
+        function testImageSearch() {
+            log('🖼️ Test upload image...', 'info');
+            const input = document.getElementById('testImageInput');
+            input.onchange = function(e) {
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    $('#image-status').html('<span class="success">✅ Fichier sélectionné: ' + file.name + ' (' + (file.size/1024).toFixed(2) + ' KB)</span>');
+                    log('✅ Fichier image sélectionné: ' + file.name, 'success');
+                }
+            };
+            input.click();
+        }
+        
+        // Test Caméra
+        function testCamera() {
+            log('📷 Test caméra...', 'info');
+            const input = document.getElementById('testCameraInput');
+            
+            // Vérifier si c'est un appareil mobile
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (!isMobile) {
+                $('#image-status').html('<span class="warning">⚠️ Vous êtes sur un PC - L\'attribut capture="environment" n\'ouvre PAS la caméra sur PC, seulement le sélecteur de fichiers</span>');
+                log('⚠️ PC détecté - capture="environment" ne fonctionne que sur mobile', 'warning');
+            } else {
+                log('📱 Mobile détecté - l\'attribut capture devrait ouvrir la caméra', 'info');
+            }
+            
+            input.onchange = function(e) {
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    $('#image-status').html('<span class="success">✅ Photo capturée: ' + file.name + '</span>');
+                    log('✅ Photo capturée: ' + file.name, 'success');
+                }
+            };
+            input.click();
+        }
+        
+        // Test Vocal
+        function testVoice() {
+            log('🎤 Test reconnaissance vocale...', 'info');
+            
+            if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+                $('#voice-status').html('<span class="error">❌ Reconnaissance vocale NON supportée par ce navigateur</span>');
+                log('❌ Reconnaissance vocale NON supportée', 'error');
+                return;
+            }
+            
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            
+            recognition.lang = 'fr-FR';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            
+            $('#voice-status').html('<span class="warning">🎤 En écoute... Parlez maintenant</span>');
+            log('🎤 Reconnaissance vocale démarrée', 'info');
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                $('#voice-status').html('<span class="success">✅ Texte reconnu: "' + transcript + '"</span>');
+                log('✅ Texte reconnu: ' + transcript, 'success');
+            };
+            
+            recognition.onerror = function(event) {
+                $('#voice-status').html('<span class="error">❌ Erreur: ' + event.error + '</span>');
+                log('❌ Erreur reconnaissance vocale: ' + event.error, 'error');
+            };
+            
+            recognition.start();
+        }
+    </script>
+</body>
+</html>

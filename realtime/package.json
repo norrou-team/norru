@@ -1,0 +1,14 @@
+{
+  "name": "nouru-realtime",
+  "version": "1.0.0",
+  "private": true,
+  "main": "socket-server.js",
+  "scripts": {
+    "start": "node socket-server.js",
+    "dev": "node socket-server.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}
+

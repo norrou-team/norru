@@ -1,0 +1,30 @@
+# NOURU AI Services - dépendances Python
+# Installer :   pip install -r requirements.txt
+#
+# Pour CPU uniquement (recommandé en dev) :
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# puis :
+#   pip install -r requirements.txt
+
+# --- IA / embeddings ---
+sentence-transformers>=2.5.0
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.30.0
+Pillow>=10.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+
+# --- Base de données ---
+mysql-connector-python>=8.2.0
+
+# --- API HTTP ---
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+python-multipart>=0.0.9
+requests>=2.31.0
+
+# --- Utilitaires ---
+python-dotenv>=1.0.0
+loguru>=0.7.0

@@ -1,0 +1,20 @@
+.popup{
+	width: 500px;
+	padding: 20px;
+	background: #fff;
+	border-radius: 15px;
+	box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+label{
+	font-size: 18px;
+	font-weight: 700;
+	display: block;
+	margin-bottom: 5px;
+}
+input{
+	width: 100%;
+	padding: 10px 15px;
+	font-size: 16px;
+	font-family: arial;
+	margin-bottom: 10px;
+}

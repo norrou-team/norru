@@ -1,0 +1,60 @@
+/* Styles pour le skeleton loader des produits récemment consultés */
+.skeleton-loading {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.skeleton-image {
+    border-radius: 4px;
+    margin: 0 auto;
+}
+
+.skeleton-text {
+    border-radius: 4px;
+}
+
+/* Optimisation du chargement des images */
+#recent-products-container img {
+    transition: opacity 0.3s ease;
+}
+
+#recent-products-container img[loading="lazy"] {
+    opacity: 0;
+}
+
+#recent-products-container img[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* Animation d'apparition des produits */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.swiper-slide {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.swiper-slide:nth-child(1) { animation-delay: 0.05s; }
+.swiper-slide:nth-child(2) { animation-delay: 0.1s; }
+.swiper-slide:nth-child(3) { animation-delay: 0.15s; }
+.swiper-slide:nth-child(4) { animation-delay: 0.2s; }
+.swiper-slide:nth-child(5) { animation-delay: 0.25s; }
+.swiper-slide:nth-child(6) { animation-delay: 0.3s; }
+.swiper-slide:nth-child(7) { animation-delay: 0.35s; }
+.swiper-slide:nth-child(8) { animation-delay: 0.4s; }

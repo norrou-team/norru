@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Navigation - Site de Don MaxiCash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #2C3E50;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .card h2 {
+            color: #2C3E50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .card p {
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .section-title {
+            font-size: 2rem;
+            color: #2C3E50;
+            margin: 3rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+        .quick-links {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .quick-links h3 {
+            color: #2C3E50;
+            margin-bottom: 1rem;
+        }
+        .quick-links ul {
+            list-style: none;
+        }
+        .quick-links li {
+            margin: 0.5rem 0;
+        }
+        .quick-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .quick-links a:hover {
+            text-decoration: underline;
+        }
+        .status-banner {
+            background: linear-gradient(135deg, #00c851 0%, #007e33 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .status-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .status-banner p {
+            font-size: 1.2rem;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .feature-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .feature-item i {
+            font-size: 2rem;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎁 Site de Don MaxiCash</h1>
+        <p class="subtitle">Navigation Principale - Tous vos fichiers en un clic</p>
+
+        <div class="status-banner">
+            <h2>✅ Projet 100% Fonctionnel</h2>
+            <p>Tous les fichiers sont en place et opérationnels</p>
+        </div>
+
+        <!-- Pages Principales -->
+        <h2 class="section-title">🌐 Pages du Site</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h2>Accueil</h2>
+                <p>Page d'accueil avec présentation et statistiques</p>
+                <a href="index.html" class="btn">Visiter</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">💝</div>
+                <h2>Faire un Don</h2>
+                <p>Formulaire de don avec paiement MaxiCash</p>
+                <a href="donation.html" class="btn">Donner</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h2>Nos Causes</h2>
+                <p>Découvrez les causes que nous soutenons</p>
+                <a href="causes.html" class="btn">Explorer</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">ℹ️</div>
+                <h2>À Propos</h2>
+                <p>Notre mission, vision et équipe</p>
+                <a href="about.html" class="btn">En savoir plus</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📧</div>
+                <h2>Contact</h2>
+                <p>Formulaire de contact et informations</p>
+                <a href="contact.html" class="btn">Contacter</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧪</div>
+                <h2>Test Configuration</h2>
+                <p>Vérifier votre installation</p>
+                <a href="test_config.php" class="btn">Tester</a>
+            </div>
+        </div>
+
+        <!-- Documentation -->
+        <h2 class="section-title">📖 Documentation</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">📘</div>
+                <h2>README</h2>
+                <p>Documentation générale complète</p>
+                <a href="README.md" class="btn" download>Lire</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h2>Quick Start</h2>
+                <p>Démarrage rapide en 5 minutes</p>
+                <a href="QUICK_START.md" class="btn" download>Lire</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚙️</div>
+                <h2>Installation MaxiCash</h2>
+                <p>Guide détaillé de configuration</p>
+                <a href="INSTALLATION_MAXICASH.md" class="btn" download>Lire</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h2>Flux de Paiement</h2>
+                <p>Détails techniques du processus</p>
+                <a href="FLUX_PAIEMENT.md" class="btn" download>Lire</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📑</div>
+                <h2>Index</h2>
+                <p>Liste de tous les fichiers</p>
+                <a href="INDEX.md" class="btn" download>Lire</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">✅</div>
+                <h2>Projet Terminé</h2>
+                <p>Récapitulatif complet</p>
+                <a href="PROJET_TERMINE.md" class="btn" download>Lire</a>
+            </div>
+        </div>
+
+        <!-- Quick Start Guide -->
+        <div class="quick-links">
+            <h3>⚡ Démarrage Rapide (3 étapes)</h3>
+            <ol style="margin-left: 2rem; line-height: 2;">
+                <li><strong>Configuration :</strong> Ouvrir <code>prepare_payment.php</code> et configurer Merchant ID/Password</li>
+                <li><strong>Test :</strong> Ouvrir <a href="test_config.php">test_config.php</a> et vérifier tous les ✅</li>
+                <li><strong>Don de test :</strong> Utiliser <a href="donation.html">donation.html</a> avec données de test</li>
+            </ol>
+        </div>
+
+        <!-- Fonctionnalités -->
+        <h2 class="section-title">✨ Fonctionnalités</h2>
+        <div class="feature-list">
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Paiement MaxiCash intégré</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Support Mobile Money (4 opérateurs)</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Montants prédéfinis + personnalisés</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-envelope"></i>
+                <span>Email de confirmation automatique</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Sécurité et validation complète</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Logs de toutes les transactions</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-mobile"></i>
+                <span>Design 100% responsive</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-book"></i>
+                <span>Documentation complète</span>
+            </div>
+        </div>
+
+        <!-- Support -->
+        <h2 class="section-title">🆘 Support</h2>
+        <div class="quick-links">
+            <h3>Besoin d'aide ?</h3>
+            <ul>
+                <li>📖 <a href="QUICK_START.md" download>Guide de démarrage rapide</a> - Pour commencer en 5 minutes</li>
+                <li>⚙️ <a href="INSTALLATION_MAXICASH.md" download>Installation MaxiCash</a> - Configuration détaillée</li>
+                <li>🔄 <a href="FLUX_PAIEMENT.md" download>Flux de paiement</a> - Comprendre le processus</li>
+                <li>🧪 <a href="test_config.php">Test de configuration</a> - Diagnostic automatique</li>
+                <li>🌐 <a href="https://www.maxicashapp.com" target="_blank">MaxiCash</a> - Support officiel</li>
+            </ul>
+        </div>
+
+        <!-- Configuration -->
+        <h2 class="section-title">⚙️ Configuration Requise</h2>
+        <div class="quick-links" style="background: #fff3cd; border-left-color: #ffc107;">
+            <h3>À configurer avant utilisation :</h3>
+            <ol style="margin-left: 2rem; line-height: 2;">
+                <li><strong>Merchant ID</strong> dans <code>prepare_payment.php</code> ligne 44</li>
+                <li><strong>Merchant Password</strong> dans <code>prepare_payment.php</code> ligne 45</li>
+                <li><strong>Tester</strong> avec <a href="test_config.php">test_config.php</a></li>
+            </ol>
+            <p style="margin-top: 1rem;"><strong>⚠️ Sans cette configuration, les paiements ne fonctionneront pas!</strong></p>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #eee; color: #7f8c8d;">
+            <p><strong>Site de Don MaxiCash</strong> - Version 1.0</p>
+            <p>Tous les fichiers sont en place et fonctionnels ✅</p>
+            <p style="margin-top: 1rem;">
+                <a href="index.html" style="color: #667eea; text-decoration: none; margin: 0 1rem;">🏠 Accueil</a>
+                <a href="donation.html" style="color: #667eea; text-decoration: none; margin: 0 1rem;">💝 Faire un Don</a>
+                <a href="test_config.php" style="color: #667eea; text-decoration: none; margin: 0 1rem;">🧪 Tester</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

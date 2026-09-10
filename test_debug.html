@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Recherche - Debug</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .status.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        #console {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .log-line {
+            margin: 3px 0;
+            padding: 3px 0;
+        }
+        .log-line.success { color: #4ade80; }
+        .log-line.error { color: #f87171; }
+        .log-line.warning { color: #fbbf24; }
+        .log-line.info { color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test de Recherche Intelligente</h1>
+
+    <div class="test-section">
+        <h2>1️⃣ Vérifications</h2>
+        <div id="checks"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2️⃣ Test API Python</h2>
+        <button onclick="testAPI()">🧪 Tester l'API</button>
+        <div id="apiStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3️⃣ Test Autocomplete</h2>
+        <input type="text" id="searchInput" placeholder="Tapez pour tester l'autocomplete...">
+        <div id="autocompleteStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4️⃣ Console de débogage</h2>
+        <button onclick="clearConsole()">🗑️ Effacer</button>
+        <div id="console"></div>
+    </div>
+
+    <script>
+        // Fonction pour logger
+        function log(msg, type = 'info') {
+            const console = $('#console');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            const line = $(`<div class="log-line ${type}">${icons[type]} ${msg}</div>`);
+            console.append(line);
+            console.scrollTop(console[0].scrollHeight);
+        }
+
+        function clearConsole() {
+            $('#console').html('');
+            log('Console effacée', 'info');
+        }
+
+        // 1. Vérifications initiales
+        function runChecks() {
+            const checks = [
+                { name: 'jQuery', test: () => typeof jQuery !== 'undefined', info: jQuery ? 'v' + jQuery.fn.jquery : '' },
+                { name: 'jQuery UI', test: () => typeof $.fn.autocomplete === 'function', info: '' },
+                { name: 'API (localhost:8000)', test: async () => {
+                    try {
+                        const r = await fetch('http://localhost:8000/');
+                        return r.ok;
+                    } catch { return false; }
+                }, info: '', async: true }
+            ];
+
+            const container = $('#checks');
+            container.html('');
+
+            checks.forEach(async (check) => {
+                const div = $('<div class="status"></div>');
+                
+                if (check.async) {
+                    div.addClass('warning').text(`⏳ ${check.name}... vérification en cours`);
+                    container.append(div);
+                    const result = await check.test();
+                    div.removeClass('warning').addClass(result ? 'success' : 'error');
+                    div.text(`${result ? '✅' : '❌'} ${check.name} ${check.info}`);
+                    log(`${check.name}: ${result ? 'OK' : 'ERREUR'}`, result ? 'success' : 'error');
+                } else {
+                    const result = check.test();
+                    div.addClass(result ? 'success' : 'error');
+                    div.text(`${result ? '✅' : '❌'} ${check.name} ${check.info}`);
+                    container.append(div);
+                    log(`${check.name}: ${result ? 'OK' : 'ERREUR'}`, result ? 'success' : 'error');
+                }
+            });
+        }
+
+        // 2. Test API
+        async function testAPI() {
+            log('Test de l\'API Python...', 'info');
+            const status = $('#apiStatus');
+            
+            try {
+                // Test 1: Endpoint racine
+                log('GET http://localhost:8000/', 'info');
+                const r1 = await fetch('http://localhost:8000/');
+                const d1 = await r1.json();
+                log(`Réponse: ${JSON.stringify(d1)}`, 'success');
+                
+                // Test 2: Recherche
+                log('POST http://localhost:8000/search', 'info');
+                const r2 = await fetch('http://localhost:8000/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ keyword: 'test', limit: 5 })
+                });
+                const d2 = await r2.json();
+                log(`Produits trouvés: ${d2.products?.length || 0}`, 'success');
+                log(`Mode: ${d2.mode}`, 'info');
+                
+                status.html('<div class="status success">✅ API fonctionne parfaitement</div>');
+            } catch(e) {
+                log(`ERREUR: ${e.message}`, 'error');
+                status.html('<div class="status error">❌ API hors ligne<br>Lancez: python search_api.py</div>');
+            }
+        }
+
+        // 3. Initialiser autocomplete
+        function initAutocomplete() {
+            log('Initialisation autocomplete...', 'info');
+            
+            if (typeof $.fn.autocomplete !== 'function') {
+                log('jQuery UI non disponible!', 'error');
+                $('#autocompleteStatus').html('<div class="status error">❌ jQuery UI manquant</div>');
+                return;
+            }
+
+            $('#searchInput').autocomplete({
+                source: async function(request, response) {
+                    const term = request.term;
+                    log(`Recherche: "${term}"`, 'info');
+
+                    try {
+                        log('Appel API...', 'info');
+                        const r = await fetch('http://localhost:8000/search', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ keyword: term, limit: 8 })
+                        });
+                        
+                        if (!r.ok) throw new Error('API error');
+                        
+                        const data = await r.json();
+                        log(`Résultats: ${data.products.length} produits`, 'success');
+                        
+                        const items = data.products.map(p => ({
+                            label: p.p_name,
+                            value: p.p_name,
+                            price: p.p_current_price
+                        }));
+                        
+                        response(items);
+                        $('#autocompleteStatus').html('<div class="status success">✅ Autocomplete fonctionne</div>');
+                    } catch(e) {
+                        log(`Erreur: ${e.message}`, 'error');
+                        $('#autocompleteStatus').html('<div class="status error">❌ Erreur API</div>');
+                        response([]);
+                    }
+                },
+                minLength: 1,
+                delay: 200,
+                select: function(e, ui) {
+                    log(`Sélectionné: ${ui.item.label}`, 'success');
+                }
+            }).autocomplete("instance")._renderItem = function(ul, item) {
+                return $("<li>")
+                    .append(`<div><strong>${item.label}</strong><br><small>${item.price} FCFA</small></div>`)
+                    .appendTo(ul);
+            };
+
+            log('Autocomplete initialisé', 'success');
+        }
+
+        // Au chargement
+        $(document).ready(function() {
+            log('Page chargée', 'success');
+            runChecks();
+            
+            // Attendre un peu pour être sûr que jQuery UI est chargé
+            setTimeout(() => {
+                if (typeof $.fn.autocomplete === 'function') {
+                    initAutocomplete();
+                } else {
+                    log('jQuery UI toujours pas chargé après 500ms', 'error');
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

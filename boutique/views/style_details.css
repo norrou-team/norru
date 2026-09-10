@@ -1,0 +1,1287 @@
+    .p-quantity {
+    background: #ffffff; /* Fond blanc propre */
+    paddings: 15px;
+    border-radiuss: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.p-quantity label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #000; /* Noir */
+    min-width: 80px;
+    margin-bottom: 0;
+}
+.custom-select {
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    padding: 8px;
+    width: 100%;
+    transition: all 0.3s ease-in-out;
+}
+.custom-select:focus {
+    border-color: #007bff;
+    box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.3);
+}
+
+.d-flex {
+    display: flex;
+    align-items: center;
+}
+
+.me-2 {
+    margin-right: 10px;
+}
+
+.mb-2 {
+    margin-bottom: 10px;
+}
+
+.flex-grow-1 {
+    flex-grow: 1;
+}
+
+.p-quantity label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #000; /* Noir */
+    min-width: 80px;
+    margin-bottom: 0;
+}
+
+.custom-select,
+.qty-input {
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    padding: 8px;
+    width: 17.5%;
+    transition: all 0.3s ease-in-out;
+}
+
+.custom-select:focus,
+.qty-input:focus {
+    border-color: #007bff;
+    box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.3);
+}
+
+
+.d-flex {
+    display: flex;
+    align-items: center;
+}
+
+.me-2 {
+    margin-right: 10px;
+}
+
+.mb-2 {
+    margin-bottom: 10px;
+}
+
+
+.flex-grow-1 {
+    flex-grow: 1;
+}
+
+.label-fixed {
+    font-weight: 700;
+    font-size: 14px;
+    color: #000; /* Noir */
+     flex-shrink: 0; /* Empêche le rétrécissement */
+      width: 90px; /* Largeur fixe pour aligner les labels */
+    text-align: left;
+}
+
+
+
+
+
+
+.custom-select:focus,
+.qty-input:focus {
+    border-color: #007bff;
+    box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.3);
+}
+
+.d-flex {
+    display: flex;
+    align-items: center;
+}
+
+.mb-2 {
+    margin-bottom: 10px;
+}
+
+
+.thumbnail-containers {
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  align-items: center; /* Aligne verticalement */
+  gap: 10px; /* Espacement entre les miniatures */
+  margin-top: 10px;
+}
+
+.thumbnail {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.thumbnail:hover, .thumbnail.active {
+  transform: scale(1.1); /* Zoom léger au survol */
+  border-color: black;
+}
+
+
+
+
+  .thumbnail-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .thumbnail {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border 0.3s ease;
+  }
+  .thumbnail:hover, .thumbnail.active {
+    border: 2px solid #ff8f9c;
+  }
+  .color-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    border: 2px solid #ccc;
+  }
+  .color-circle:hover, .color-circle.selected {
+    border: 2px solid black;
+  }
+  .showcase-banner img {
+    transition: opacity 0.3s ease-in-out;
+  }
+
+
+
+/* Style général pour la FAQ */
+.faq {
+  width: 100%;
+  max-widths: 1150px;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.7;
+  paddings: 10px;
+}
+
+/* Ajustement pour les petits écrans */
+@media (min-width: 768px) {
+  .faq {
+    width: 90%;
+  }
+}
+
+
+.faq-section {
+  margin-bottom: 40px;
+}
+
+.faq-section-title {
+  padding: 0px;
+  margin: auto;
+  font-size: 15px;
+  background: #fff;
+  color: #454545;
+  margin-top: 25px;
+  letter-spacing:1px;
+  font-family:"Poppins", sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+
+}
+
+.faq-item {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.faq-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  font-size: 20px;
+  sfont-weight: bolds;
+  color: #333;
+  background-color: #f4f4f4;
+  border-tops: 4px solid #007bff;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.faq-headings:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.faq-text {
+  flex-grow: 1;
+}
+
+.faq-toggle {
+  font-size: 22px;
+  color:#ff8f9c;
+  font-weights: bolds;
+  transition: transform 0.3s ease;
+}
+
+.faq-toggle::before {
+  content: " +";
+}
+
+.faq-toggle.open::before {
+  content: " −";
+  color: #ff8f9c;
+  transform: rotate(180deg);
+}
+
+.faq-body {
+  display: none;
+  padding: 15px;
+  font-size: 16px;
+  color: #555;
+  background-color: #fafafa;
+  border-left: 3px solid #ff8f9c;
+  margin: 0;
+  transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.faq-body p {
+  margin: 0;
+}
+
+.faq-body.open {
+  display: block;
+  max-height: 500px;
+  padding: 15px;
+  transition: max-height 0.5s ease-in;
+}
+.faq-text {
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.faq-text:hover {
+  color:  #ff8f9c; /* Changer la couleur au survol pour plus d'interaction visuelle */
+}
+
+
+
+
+.title-bars {
+    width: 50px;
+    height: 3px;
+    background-color: #ff8f9c;
+    margin: 10px auto 0;
+}
+
+
+
+
+.faq-section-title {
+   
+    color: #454545;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.faq-section-title::after {
+    content: "";
+    display: block;
+    width: 50px; /* Longueur du bar */
+    height: 3px; /* Épaisseur du bar */
+    background-color:  #ff8f9c; /* Couleur du bar */
+    margin: 10px auto 0; /* Centrage et espacement */
+}
+
+.faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    padding: 0 15px;
+    background-color: #f9f9f9;
+    
+    
+}
+
+
+.faq-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px 15px;
+    background-color: #eee;
+    
+}
+
+.faq-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out, opacity 0.3s ease-in-out;
+  opacity: 0;
+}
+
+.faq-body.open {
+  max-height: 500px; /* Ajuste selon la taille du contenu */
+  opacity: 1;
+}
+
+
+
+
+ .containers {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  paddingS: 20px;
+}
+
+/* Style des colonnes */
+.boxs {
+  background-color: #f0f0f0;
+  padding: 20px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+/* Layout pour les grands écrans */
+.box:first-child {
+  grid-column: span 4; /* La première box occupe 4 colonnes */
+}
+
+.box:last-child {
+  grid-column: span 8; /* La deuxième box occupe 8 colonnes */
+}
+
+/* Responsive : Maintenir 4/8 colonnes à 768px */
+@media (max-width: 768px) {
+  .containers {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .box:first-child {
+    grid-column: span 12; /* La première box prend 4 colonnes */
+  }
+
+  .box:last-child {
+    grid-column: span 12; /* La deuxième box prend 8 colonnes */
+  }
+}
+
+
+
+ .rating-summary {
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.rating-average {
+  font-size: 20px; /* Increased font size for better visibility */
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.average-rating {
+  color: #f1c40f; /* Yellow color for the average rating */
+  font-size: 22px; /* Increased font size for average rating */
+}
+
+.rating-distribution {
+  margin-bottom: 20px;
+}
+
+.rating-bar-container {
+  width: 100%;
+  margin-bottom: 10px; /* Reduced margin for tighter spacing */
+  display: flex;
+  align-items: center; /* Align items vertically centered */
+  position: relative;
+}
+
+.rating-stars {
+  font-size: 14px; /* Slightly smaller font size for stars */
+  color: #f1c40f; /* Yellow color for stars */
+  margin-right: 10px; /* Space between stars and progress bar */
+}
+
+.rating-bar {
+  width: 100%;
+  background-color: #e0e0e0; /* Light gray for the background of the bar */
+  border-radius: 5px;
+  height: 10px; /* Smaller height for compact bars */
+  position: relative;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  background-color: #f1c40f; /* Yellow color for the filled part of the bar */
+  border-radius: 5px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.rating-comment-count {
+  font-size: 12px;
+  color: #333;
+  margin-left: 10px; /* Space between progress bar and comment count */
+}
+
+.rating-percentage {
+  font-size: 12px;
+  color: #333;
+  margin-left: auto; /* Push percentage to the far right */
+}
+
+.rating-overall {
+  font-size: 16px; /* Increased font size for overall rating */
+  font-weight: bold;
+  color: #333;
+  margin-top: 20px; /* Space above the total reviews section */
+}
+
+.total-reviews {
+  font-size: 18px; /* Font size for total number of reviews */
+  color: #333;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Ajoute un espace entre les colonnes */
+}
+
+.col-md-6 {
+    width: 50%; /* Sur écrans larges */
+}
+
+/* Sur mobile (moins de 768px), chaque colonne prend toute la largeur */
+@media (max-width: 767px) {
+    .col-md-6 {
+        width: 100%;
+    }
+}
+
+ body {
+            background-colors: #f8f9fa;
+        }
+        .review-container {
+            max-widths: 700px;
+            margin: auto;
+        }
+        .review-card {
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .review-header img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .review-body img {
+            max-width: 60px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .review-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: end;
+        }
+        .review-actions span {
+            cursor: pointer;
+            color: #6c757d;
+            transition: color 0.3s;
+        }
+        .review-actions span:hover {
+            color: #007bff;
+        }
+        .stars {
+            color: #f1c40f;
+            text-align: left;
+        }
+        .review-feedback {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .review-feedback span {
+            cursor: pointer;
+            color: #6c757d;
+            transition: color 0.3s;
+        }
+        .review-feedback span:hover {
+            color: #007bff;
+        }
+        #review-form {
+            display: none;
+            border-radius: 10px;
+            padding: 15px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Additional Styling */
+        .title-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-reviews {
+            font-size: 16px;
+        }
+
+
+.add-cart-btn_avis {
+  background: var(--salmon-pink);
+  padding: 8px 15px;
+  color: var(--white);
+  font-weight: var(--fs-9);
+  font-weight: var(--weight-700);
+  text-transform: uppercase;
+  -webkit-border-radius: var(--border-radius-md);
+          border-radius: var(--border-radius-md);
+  margin-bottoms: 15px;
+  -webkit-transition: var(--transition-timing);
+  -o-transition: var(--transition-timing);
+  transition: var(--transition-timing);
+}
+
+.add-cart-btn_avis:hover {
+  background: var(--eerie-black);
+  color: var(--white);
+}
+
+        /* Horizontal line styling */
+         hr {
+            width: 100%;
+            border: 1px solid #f0f0f0;
+            margin-tops: 5px;
+        }
+
+
+.title-container h3 {
+  color: var(--eerie-black);
+  font-size: var(--fs-7);
+  font-weight: var(--weight-600);
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  -o-text-overflow: ellipsis;
+     text-overflow: ellipsis;
+  margin-bottoms: 2px;
+}
+.no-comments {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Arial', sans-serif;
+    color: #555;
+    font-size: 16px;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.no-comments i {
+    font-size: 24px;
+    color: #f44336; /* Red color for the icon */
+    margin-right: 10px;
+}
+
+.no-comments span {
+    font-weight: bold;
+    color: #333;
+}
+
+.image-input {
+    display: none;
+  }
+  .image-label {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .image-preview {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  .image-preview img {
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 5px;
+    position: relative;
+  }
+  .remove-image {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: rgba(255, 0, 0, 0.7);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    line-height: 20px;
+    cursor: pointer;
+  }
+
+   .rating-summary {
+        text-align: center;
+    }
+    .average-rating {
+        font-size: 28px;
+        color: #fcb941;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    .rating-stars-container, .rating-stars {
+        display: flex;
+        justify-content: center;
+    }
+    .star {
+        font-size: 14px;
+        color: #fcb941;
+        margin-right: 2px;
+    }
+    .star.empty {
+        color: #ccc;
+    }
+    .total-reviews {
+        font-size: 12px;
+        color: #555;
+    }
+    .rating-label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+    .rating-bar-container {
+        display: flex;
+        align-items: center;
+        margin-bottom: 3px;
+    }
+    .rating-bar {
+        flex: 1;
+        height: 2px;
+        background-color: #e0e0e0;
+        border-radius: 2px;
+        overflow: hidden;
+        max-width: 80px;
+        margin-right: 6px;
+        position: relative;
+    }
+    .rating-bar-fill {
+        height: 100%;
+        background-color: #fcb941;
+        border-radius: 2px;
+        transition: width 0.5s ease-in-out;
+    }
+    .rating-bar-placeholder {
+        flex: 1;
+        max-width: 80px;
+        height: 2px;
+        visibility: hidden;
+    }
+    .rating-percentage {
+        font-size: 12px;
+        font-weight: bold;
+        color: #444;
+        min-width: 28px;
+    }
+       .rating-bar {
+    height: 2.5px !important;
+    max-width: 100% !important;
+}
+
+
+
+
+
+.rating-summary {
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.rating-average {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.rating-distribution {
+  margin-bottom: 20px;
+}
+
+.rating-bar-container {
+  width: 100%;
+  margin-bottom: 10px; /* Reduced margin for tighter spacing */
+  display: flex;
+  align-items: center; /* Align items vertically centered */
+  position: relative;
+}
+
+.rating-stars {
+  font-size: 14px; /* Slightly smaller font size for stars */
+  color: #f1c40f; /* Yellow color for stars */
+  margin-right: 10px; /* Space between stars and progress bar */
+}
+
+.rating-bar {
+  width: 100%;
+  background-color: #e0e0e0; /* Light gray for the background of the bar */
+  border-radius: 5px;
+  height: 10px; /* Smaller height for compact bars */
+  position: relative;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  background-color: #f1c40f; /* Yellow color for the filled part of the bar */
+  border-radius: 5px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.rating-comment-count {
+  font-size: 12px;
+  color: #333;
+  margin-left: 10px; /* Space between progress bar and comment count */
+}
+
+.rating-percentage {
+  font-size: 12px;
+  color: #333;
+  margin-left: auto; /* Push percentage to the far right */
+}
+
+.rating-overall {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+ .comment-icon {
+      margin-right: 5px;
+      color: #007bff; /* La couleur de l'icône */
+  }
+
+  .images {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.pro {
+  display: inline-block;
+  position: relative;
+}
+
+.pro img {
+  height: 50px;
+  width: 50px;
+  margin-left: 35px;
+  border-radius: 50%;
+  object-fit: cover; /* Ensures the image is fully contained within the circle */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for a professional look */
+}
+
+h4 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #333;
+  text-align: scenter;
+}
+
+h4 a {
+  text-decoration: none;
+  color: #333; /* Dark color for professionalism */
+  transition: color 0.3s ease;
+}
+
+h4 a:hover {
+  color: #007bff; /* Optional: Changes the color on hover for interactivity */
+}
+
+  .review-actiona {
+  text-decoration: none;
+  color: #333;
+  margin-right: 15px;
+}
+
+.review-actionai {
+  margin-right: 5px;
+}
+
+.review-actiona:hover {
+  color: #007bff;
+}
+
+.review-action.like-count,
+.review-action.dislike-count {
+  font-weight: bold;
+}
+
+ .highlight {
+  color: blue;
+  font-weight: bold;
+}
+.no-comments {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: #888; /* Gray color */
+  margin-top: 10px;
+}
+
+.no-comments i {
+  font-size: 20px;
+  margin-right: 8px;
+  color: #ff6666; /* Red color for the icon */
+}
+
+.no-comments span {
+  font-weight: sbold;
+}
+/* Style pour masquer les boutons radio et afficher les étoiles jaunes */
+.rating {
+  display: none;
+}
+
+.rating-label {
+  font-size: 24px; /* Réduire la taille des étoiles */
+  color: #ccc;
+  cursor: pointer;
+}
+
+.rating-label.highlighted {
+  color: #ffcc00;
+}
+
+/* Style pour afficher la note sélectionnée */
+.selected-rating {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* Style pour le champ textarea */
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  color: #333;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+}
+
+/* Style pour le bouton submit */
+.btn-default {
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-default:hover {
+  background-color: #0056b3;
+}
+
+/* Style pour le label de description de la sélection des étoiles */
+.rating-description {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  display: block;
+  font-weight: bold;
+}
+
+ .intro-slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-slide {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide_style_left {
+            text-align: left;
+            padding-left: 15%;
+        }
+
+        .slide_style_center {
+            text-align: center;
+        }
+
+        .slide_style_right {
+            text-align: right;
+            padding-right: 15%;
+        }
+
+        .owl-nav button {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+        }
+
+        .owl-dots .owl-dot span {
+            width: 10px;
+            height: 10px;
+            margin: 5px;
+            background: #ccc;
+            border-radius: 50%;
+        }
+
+        .owl-dots .owl-dot.active span {
+            background: #333;
+        }
+
+        .intro-slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+
+        .intro-slide {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+
+
+
+        .content {
+            color: white;
+            text-aligns: center;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .carousel-title {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+
+         /* Custom styling for the carousel dots (indicators) */
+         .owl-dots {
+            position: absolute;
+            bottom: 20px; /* Position the dots near the bottom */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .owl-dots .owl-dot {
+            display: inline-block;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .owl-dots .owl-dot img {
+            width: 20px; /* Adjust size of image indicator */
+            height: 20px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .owl-dots .owl-dot.active img {
+            transform: scale(1.2); /* Enlarge active image indicator */
+        }
+
+        .owl-dots .owl-dot:hover img {
+            transform: scale(1.3); /* Hover effect for images */
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff5722;
+            color: #fff;
+            font-size: 16px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .buttons a:hover {
+            background-color: #e64a19;
+            color: #fff;
+            border-color: #e64a19;
+            transform: scale(1.05);
+        }
+
+        .buttons a:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 87, 34, 0.7);
+        }
+
+        .dot-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 5px;
+    cursor: pointer;
+    transition: transform 0.3s ease, border 0.3s ease;
+}
+
+.dot-image:hover {
+    transform: scale(1.1);
+}
+
+.owl-dot.active .dot-image {
+    border: 3px solid white;
+    transform: scale(1.1);
+}
+ .rating-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rating-group {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Ajuste l'espacement entre les étoiles */
+}
+
+.rating-label {
+    font-size: 24px; /* Taille des étoiles */
+    cursor: pointer;
+}
+
+/* Cache les boutons radio */
+.rating {
+    display: none;
+}
+
+/* Style pour les étoiles lorsqu'elles sont sélectionnées */
+.rating-label:hover,
+.rating:checked + .rating-label {
+    color: gold;
+}
+
+
+/* Styliser le textarea */
+.form-group textarea {
+    width: 100%; /* Prend toute la largeur disponible */
+    max-width: 600px; /* Limite la largeur pour un meilleur affichage */
+    height: 120px; /* Ajuste la hauteur */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    resize: none; /* Empêche le redimensionnement */
+    outline: none;
+    transition: border 0.3s ease-in-out;
+}
+
+.form-group textarea:focus {
+    border-color: #007bff; /* Bleu Bootstrap */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Styliser le bouton de soumission */
+.add-cart-btn_avis {
+    display: block;
+    width: 150px; /* Réduit la largeur */
+   
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+
+
+.image-preview div {
+    position: relative;
+    display: inline-block;
+}
+
+.remove-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 20px;
+}
+
+    /* Styliser l'input file */
+.image-input {
+    display: block;
+    margin-top: 5px;
+}
+
+/* Zone d'aperçu des images */
+.image-preview {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* Miniatures des images */
+.image-preview img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 2px;
+}
+
+/* Style pour masquer les boutons radio et afficher les étoiles jaunes */
+.rating {
+  display: none;
+}
+
+.rating-label {
+  font-size: 24px; /* Réduire la taille des étoiles */
+  color: #ccc;
+  cursor: pointer;
+}
+
+.rating-label.highlighted {
+  color: #ffcc00;
+}
+
+/* Style pour afficher la note sélectionnée */
+.selected-rating {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* Style pour le champ textarea */
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  color: #333;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+}
+
+/* Style pour le bouton submit */
+.btn-default {
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-default:hover {
+  background-color: #0056b3;
+}
+
+/* Style pour le label de description de la sélection des étoiles */
+.rating-description {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  display: block;
+  font-weight: bold;
+}

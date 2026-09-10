@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🎯 WebRTC Spectateurs - Centre de Tests</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h2 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .link-grid {
+            display: grid;
+            gap: 15px;
+        }
+        .link-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .link-item:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .link-info {
+            flex: 1;
+        }
+        .link-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .link-desc {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+        .btn {
+            background: #4CAF50;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background: #2196F3;
+        }
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+        .btn-warning {
+            background: #ff9800;
+        }
+        .btn-warning:hover {
+            background: #e68900;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .status-ready {
+            background: #51cf66;
+            color: #000;
+        }
+        .status-info {
+            background: #74c0fc;
+            color: #000;
+        }
+        .instructions {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+        .instructions h4 {
+            margin-bottom: 10px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .quick-action {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .quick-action:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+        .quick-action-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Centre de Tests WebRTC</h1>
+        <p class="subtitle">Système WebRTC Spectateurs - Tous les outils en un seul endroit</p>
+        
+        <!-- DIAGNOSTIC -->
+        <div class="card">
+            <h2>🔧 Diagnostic & Monitoring</h2>
+            <div class="link-grid">
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">Diagnostic Complet Visuel</div>
+                        <div class="link-desc">Dashboard avec auto-refresh (30s) - Surveillance en temps réel</div>
+                        <span class="status status-ready">✅ RECOMMANDÉ</span>
+                    </div>
+                    <a href="diagnostic_webrtc_spectateurs.html" target="_blank" class="btn">Ouvrir</a>
+                </div>
+                
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">Diagnostic JSON (API)</div>
+                        <div class="link-desc">Format JSON brut pour intégration ou scripting</div>
+                    </div>
+                    <a href="diagnostic_webrtc_complet.php" target="_blank" class="btn btn-secondary">Ouvrir</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TESTS -->
+        <div class="card">
+            <h2>🧪 Tests Fonctionnels</h2>
+            <div class="link-grid">
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">Tests WebRTC Spectateurs</div>
+                        <div class="link-desc">Tests interactifs complets (création session, SDP, connexion)</div>
+                        <span class="status status-ready">✅ RECOMMANDÉ</span>
+                    </div>
+                    <a href="test_webrtc_spectator.html" target="_blank" class="btn">Ouvrir</a>
+                </div>
+                
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">Vérification Tables MySQL</div>
+                        <div class="link-desc">Vérifie et crée automatiquement les tables nécessaires</div>
+                    </div>
+                    <a href="livekite/check_webrtc_tables.php" target="_blank" class="btn btn-secondary">Vérifier</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- APIs ENDPOINTS -->
+        <div class="card">
+            <h2>🌐 Endpoints API</h2>
+            <div class="link-grid">
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">get_intervention_broadcast.php</div>
+                        <div class="link-desc">Récupère les interventions actives (polling spectateurs)</div>
+                    </div>
+                    <a href="livekite/get_intervention_broadcast.php" target="_blank" class="btn btn-secondary">Test</a>
+                </div>
+                
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">get_intervention_sdp.php</div>
+                        <div class="link-desc">Récupère l'offre SDP pour un spectateur (POST)</div>
+                    </div>
+                    <button onclick="testSDP()" class="btn btn-warning">Test POST</button>
+                </div>
+                
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">webrtc_signal.php</div>
+                        <div class="link-desc">Signaling WebRTC (offres/réponses/ICE)</div>
+                    </div>
+                    <button onclick="testSignal()" class="btn btn-warning">Test POST</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DOCUMENTATION -->
+        <div class="card">
+            <h2>📚 Documentation</h2>
+            <div class="link-grid">
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">Documentation Complète</div>
+                        <div class="link-desc">Architecture, flux, tables, debugging - Tout y est!</div>
+                    </div>
+                    <a href="DOCUMENTATION_WEBRTC_SPECTATEURS.md" target="_blank" class="btn">Lire</a>
+                </div>
+                
+                <div class="link-item">
+                    <div class="link-info">
+                        <div class="link-title">README - Guide Rapide</div>
+                        <div class="link-desc">Installation, utilisation, dépannage</div>
+                    </div>
+                    <a href="README_WEBRTC_SPECTATEURS.md" target="_blank" class="btn btn-secondary">Lire</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QUICK ACTIONS -->
+        <div class="card">
+            <h2>⚡ Actions Rapides</h2>
+            <div class="quick-actions">
+                <div class="quick-action" onclick="openMultiple(['diagnostic_webrtc_spectateurs.html', 'test_webrtc_spectator.html'])">
+                    <div class="quick-action-icon">🚀</div>
+                    <div><strong>Test Complet</strong></div>
+                    <div style="font-size:0.85em; opacity:0.8; margin-top:5px;">Diagnostic + Tests</div>
+                </div>
+                
+                <div class="quick-action" onclick="simulateLive()">
+                    <div class="quick-action-icon">🎥</div>
+                    <div><strong>Simuler Live</strong></div>
+                    <div style="font-size:0.85em; opacity:0.8; margin-top:5px;">3 onglets (Provider/Client/Spectateur)</div>
+                </div>
+                
+                <div class="quick-action" onclick="checkHealth()">
+                    <div class="quick-action-icon">💚</div>
+                    <div><strong>Health Check</strong></div>
+                    <div style="font-size:0.85em; opacity:0.8; margin-top:5px;">Vérifier statut système</div>
+                </div>
+                
+                <div class="quick-action" onclick="viewLogs()">
+                    <div class="quick-action-icon">📊</div>
+                    <div><strong>Voir Stats</strong></div>
+                    <div style="font-size:0.85em; opacity:0.8; margin-top:5px;">Statistiques temps réel</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- INSTRUCTIONS -->
+        <div class="card">
+            <h2>📖 Guide Rapide</h2>
+            <div class="instructions">
+                <h4>🚀 Premier Test (Recommandé)</h4>
+                <ol>
+                    <li>Cliquez sur <strong>"Diagnostic Complet Visuel"</strong> pour vérifier que tout est OK</li>
+                    <li>Ouvrez <strong>"Tests WebRTC Spectateurs"</strong></li>
+                    <li>Cliquez sur <strong>"Test Connexion Complète"</strong> dans la page de tests</li>
+                    <li>Vérifiez que tous les tests passent ✅</li>
+                </ol>
+                
+                <h4 style="margin-top:20px;">🎬 Test Live Réel</h4>
+                <ol>
+                    <li><strong>Onglet 1</strong>: Ouvrez <code>index.php</code> en tant que <strong>Provider</strong> et démarrez un live</li>
+                    <li><strong>Onglet 2</strong>: Ouvrez <code>index.php</code> en tant que <strong>Client</strong> et demandez une intervention</li>
+                    <li><strong>Provider</strong>: Acceptez l'intervention</li>
+                    <li><strong>Onglet 3</strong>: Ouvrez <code>index.php</code> en tant que <strong>Spectateur</strong></li>
+                    <li><strong>Résultat</strong>: Le spectateur voit la notification + PiP avec vidéo du client 🎉</li>
+                </ol>
+                
+                <h4 style="margin-top:20px;">🔧 En cas de problème</h4>
+                <ol>
+                    <li>Ouvrez <strong>Diagnostic Complet Visuel</strong> pour identifier le problème</li>
+                    <li>Vérifiez la console navigateur (F12) pour les logs WebRTC</li>
+                    <li>Consultez <code>README_WEBRTC_SPECTATEURS.md</code> section "Dépannage"</li>
+                    <li>Vérifiez les tables MySQL via <strong>Vérification Tables</strong></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openMultiple(urls) {
+            urls.forEach(url => window.open(url, '_blank'));
+        }
+        
+        function simulateLive() {
+            alert('Ouvrez manuellement 3 onglets:\n\n1. index.php (Provider)\n2. index.php (Client)\n3. index.php (Spectateur)\n\nSuivez les instructions du Guide Rapide ci-dessus.');
+        }
+        
+        async function checkHealth() {
+            try {
+                const response = await fetch('diagnostic_webrtc_complet.php');
+                const data = await response.json();
+                
+                const status = data.summary.overall_status;
+                const rate = data.summary.success_rate;
+                
+                alert(`Health Check:\n\n${status}\nTaux de succès: ${rate}\n\nTests passés: ${data.summary.passed}/${data.summary.total_tests}`);
+            } catch(e) {
+                alert('❌ Erreur Health Check: ' + e.message);
+            }
+        }
+        
+        async function viewLogs() {
+            window.open('diagnostic_webrtc_spectateurs.html', '_blank');
+        }
+        
+        async function testSDP() {
+            const sessionId = prompt('Session ID à tester:');
+            if(!sessionId) return;
+            
+            try {
+                const response = await fetch('livekite/get_intervention_sdp.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        spectator_id: 'test_' + Date.now(),
+                        action: 'request_stream'
+                    })
+                });
+                
+                const data = await response.json();
+                alert(JSON.stringify(data, null, 2));
+            } catch(e) {
+                alert('Erreur: ' + e.message);
+            }
+        }
+        
+        async function testSignal() {
+            alert('Test signaling - Ouvrez test_webrtc_spectator.html pour des tests interactifs complets.');
+        }
+    </script>
+</body>
+</html>

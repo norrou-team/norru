@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Recherche Boutiques & Types</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial; max-width: 900px; margin: 30px auto; padding: 20px; }
+        .test-box { margin: 20px 0; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; }
+        h2 { color: #4CAF50; }
+        input { width: 100%; padding: 15px; font-size: 16px; border: 2px solid #ddd; border-radius: 8px; margin: 10px 0; }
+        .results { margin: 15px 0; padding: 15px; background: #f5f5f5; border-radius: 5px; max-height: 400px; overflow-y: auto; }
+        .result-item { padding: 10px; margin: 5px 0; background: white; border-left: 4px solid #4CAF50; border-radius: 3px; cursor: pointer; }
+        .result-item:hover { background: #e8f5e9; }
+        .boutique { border-left-color: #ff9800; }
+        .type { border-left-color: #2196F3; }
+        .product { border-left-color: #4CAF50; }
+        .icon { font-size: 20px; margin-right: 10px; }
+        .info { color: #666; font-size: 14px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Test Recherche avec Boutiques et Types</h1>
+    
+    <div class="test-box">
+        <h2>Test 1: Recherche par nom de boutique</h2>
+        <input type="text" id="test1" placeholder="Tapez un nom de boutique...">
+        <div id="results1" class="results"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>Test 2: Recherche par type de boutique</h2>
+        <input type="text" id="test2" placeholder="Tapez 'mode', 'électronique', 'alimentation'...">
+        <div id="results2" class="results"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>Test 3: Recherche mixte</h2>
+        <input type="text" id="test3" placeholder="Tapez n'importe quoi...">
+        <div id="results3" class="results"></div>
+        <p style="color:#666; font-size:14px;">
+            Cette recherche affiche : Produits + Boutiques + Types de boutiques + Catégories
+        </p>
+    </div>
+    
+    <script>
+        function testSearch(inputId, resultsId) {
+            $(`#${inputId}`).on('input', function() {
+                const term = $(this).val().trim();
+                
+                if (term.length < 2) {
+                    $(`#${resultsId}`).html('<p style="color:#999">Tapez au moins 2 caractères...</p>');
+                    return;
+                }
+                
+                $.ajax({
+                    url: 'ajax_autocomplete_simple.php',
+                    method: 'GET',
+                    data: { term: term },
+                    dataType: 'json',
+                    success: function(data) {
+                        if (data && data.length > 0) {
+                            let html = '<p><strong>' + data.length + ' résultats trouvés</strong></p>';
+                            
+                            data.forEach(item => {
+                                let className = 'result-item';
+                                if (item.type === 'boutique') className += ' boutique';
+                                else if (item.type === 'boutique_type') className += ' type';
+                                else if (item.type === 'product') className += ' product';
+                                
+                                html += `<div class="${className}">`;
+                                html += `<span class="icon">${item.icon}</span>`;
+                                html += `<strong>${item.label}</strong>`;
+                                if (item.info) html += `<div class="info">${item.info}</div>`;
+                                if (item.price) html += `<div class="info" style="color:#2e7d32">${item.price}</div>`;
+                                html += `<div class="info" style="color:#1976d2">→ ${item.url}</div>`;
+                                html += '</div>';
+                            });
+                            
+                            $(`#${resultsId}`).html(html);
+                        } else {
+                            $(`#${resultsId}`).html('<p style="color:#999">Aucun résultat trouvé</p>');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $(`#${resultsId}`).html(
+                            `<p style="color:red">❌ Erreur: ${status}</p>` +
+                            `<pre style="color:#666;font-size:12px">${xhr.responseText}</pre>`
+                        );
+                    }
+                });
+            });
+        }
+        
+        $(document).ready(function() {
+            testSearch('test1', 'results1');
+            testSearch('test2', 'results2');
+            testSearch('test3', 'results3');
+            
+            // Pré-remplir pour test rapide
+            setTimeout(() => {
+                $('#test1').val('').focus();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?php
+ob_start();
+session_start();
+include("inc/config.php");
+include("inc/functions.php");
+include("inc/CSRF_Protect.php");
+$csrf = new CSRF_Protect();
+$error_message = '';
+$success_message = '';
+$error_message1 = '';
+$success_message1 = '';
+$search = $_POST['search'] ?? '';
+$type = $_POST['type_boutique'] ?? '';
+$country = $_POST['country'] ?? '';
+$city = $_POST['city'] ?? '';
+$sort = $_POST['sort'] ?? 'new';
+
+$query = "
+    SELECT b.*, t.type_boutique_nom, c.country_name, cust.cust_name, cust.cust_email, cust.cust_phone, cust.cust_city, cust.photo_profil 
+    FROM tbl_boutiques b
+    LEFT JOIN type_boutique t ON b.type_boutique = t.id
+    LEFT JOIN tbl_customer cust ON b.id_proprietaire = cust.cust_id
+    LEFT JOIN tbl_country c ON cust.cust_country = c.country_id
+    WHERE b.actif = 1
+";
+
+$params = [];
+if (!empty($search)) {
+    $query .= " AND (b.nom_boutique LIKE ? OR b.description_boutique LIKE ?)";
+    $params[] = "%$search%";
+    $params[] = "%$search%";
+}
+if (!empty($type)) {
+    $query .= " AND b.type_boutique = ?";
+    $params[] = $type;
+}
+if (!empty($country)) {
+    $query .= " AND cust.cust_country = ?";
+    $params[] = $country;
+}
+if (!empty($city)) {
+    $query .= " AND cust.cust_city LIKE ?";
+    $params[] = "%$city%";
+}
+
+switch ($sort) {
+    case 'old': $query .= " ORDER BY b.date_creation ASC"; break;
+    case 'a-z': $query .= " ORDER BY b.nom_boutique ASC"; break;
+    case 'z-a': $query .= " ORDER BY b.nom_boutique DESC"; break;
+    default: $query .= " ORDER BY b.date_creation DESC";
+}
+
+$stmt = $pdo->prepare($query);
+$stmt->execute($params);
+$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+if (!$results) {
+    echo "<p>Aucune boutique trouvée.</p>";
+    exit;
+}
+
+foreach ($results as $b) {
+    $photo = !empty($b['photo_profil']) ? "uploads/{$b['photo_profil']}" : "assets/images/vendor/brand/default.jpg";
+    echo "
+    <div class='store-wrap mb-4'>
+        <div class='store store-grid store-wcfm'>
+            <div class='store-header'>
+                <figure class='store-banner'>
+                    <img src='assets/images/vendor/dokan/default.jpg' alt='Vendor' width='400' height='194' style='background-color: #40475E'>
+                </figure>
+            </div>
+            <div class='store-content'>
+                <h4 class='store-title'>
+                    <a href='boutique.php?id={$b['id']}'>" . htmlspecialchars($b['nom_boutique']) . "</a>
+                </h4>
+                <ul class='seller-info-list list-style-none'>
+                    <li class='store-email'><i class='far fa-envelope'></i> {$b['cust_email']}</li>
+                    <li class='store-phone'><i class='w-icon-phone'></i> {$b['cust_phone']}</li>
+                    <li><i class='w-icon-map-marker'></i> {$b['cust_city']} ({$b['country_name']})</li>
+                </ul>
+            </div>
+            <div class='store-footer'>
+                <figure class='seller-brand'>
+                    <img src='{$photo}' alt='Brand' width='80' height='80'>
+                </figure>
+                <a href='#' class='btn btn-inquiry btn-rounded btn-icon-left'>
+                    <i class='far fa-question-circle'></i> Contacter
+                </a>
+                <a href='boutique.php?id={$b['id']}' class='btn btn-rounded btn-visit'>Visiter la boutique</a>
+            </div>
+        </div>
+    </div>";
+}
+?>

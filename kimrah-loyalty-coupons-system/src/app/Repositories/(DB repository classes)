@@ -1,0 +1,106 @@
+<?php
+
+namespace App\Repositories;
+
+use PDO;
+
+class CouponRepository
+{
+    private $db;
+
+    public function __construct(PDO $db)
+    {
+        $this->db = $db;
+    }
+
+    public function getCouponByCode($code)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM tbl_coupons WHERE coupon_code = :code AND is_active = 1");
+        $stmt->execute(['code' => $code]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function createCoupon($data)
+    {
+        $stmt = $this->db->prepare("INSERT INTO tbl_coupons (coupon_code, boutique_id, coupon_type, discount_value, min_purchase, max_uses, description, valid_from, valid_until, is_active) VALUES (:coupon_code, :boutique_id, :coupon_type, :discount_value, :min_purchase, :max_uses, :description, :valid_from, :valid_until, :is_active)");
+        return $stmt->execute($data);
+    }
+
+    public function updateCoupon($id, $data)
+    {
+        $data['id'] = $id;
+        $stmt = $this->db->prepare("UPDATE tbl_coupons SET coupon_code = :coupon_code, boutique_id = :boutique_id, coupon_type = :coupon_type, discount_value = :discount_value, min_purchase = :min_purchase, max_uses = :max_uses, description = :description, valid_from = :valid_from, valid_until = :valid_until, is_active = :is_active WHERE id = :id");
+        return $stmt->execute($data);
+    }
+
+    public function deleteCoupon($id)
+    {
+        $stmt = $this->db->prepare("DELETE FROM tbl_coupons WHERE id = :id");
+        return $stmt->execute(['id' => $id]);
+    }
+}
+
+class LoyaltyProgramRepository
+{
+    private $db;
+
+    public function __construct(PDO $db)
+    {
+        $this->db = $db;
+    }
+
+    public function getLoyaltyProgramByBoutiqueId($boutiqueId)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM tbl_loyalty_programs WHERE boutique_id = :boutique_id AND is_active = 1");
+        $stmt->execute(['boutique_id' => $boutiqueId]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function createLoyaltyProgram($data)
+    {
+        $stmt = $this->db->prepare("INSERT INTO tbl_loyalty_programs (boutique_id, program_name, points_per_dollar, welcome_bonus, min_order_for_points, is_active) VALUES (:boutique_id, :program_name, :points_per_dollar, :welcome_bonus, :min_order_for_points, :is_active)");
+        return $stmt->execute($data);
+    }
+
+    public function updateLoyaltyProgram($id, $data)
+    {
+        $data['id'] = $id;
+        $stmt = $this->db->prepare("UPDATE tbl_loyalty_programs SET program_name = :program_name, points_per_dollar = :points_per_dollar, welcome_bonus = :welcome_bonus, min_order_for_points = :min_order_for_points, is_active = :is_active WHERE id = :id");
+        return $stmt->execute($data);
+    }
+
+    public function deleteLoyaltyProgram($id)
+    {
+        $stmt = $this->db->prepare("DELETE FROM tbl_loyalty_programs WHERE id = :id");
+        return $stmt->execute(['id' => $id]);
+    }
+}
+
+class LoyaltyPointsRepository
+{
+    private $db;
+
+    public function __construct(PDO $db)
+    {
+        $this->db = $db;
+    }
+
+    public function getPointsByCustomerIdAndBoutiqueId($customerId, $boutiqueId)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM tbl_loyalty_points WHERE customer_id = :customer_id AND boutique_id = :boutique_id");
+        $stmt->execute(['customer_id' => $customerId, 'boutique_id' => $boutiqueId]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function updatePoints($customerId, $boutiqueId, $points)
+    {
+        $stmt = $this->db->prepare("UPDATE tbl_loyalty_points SET points_balance = points_balance + :points WHERE customer_id = :customer_id AND boutique_id = :boutique_id");
+        return $stmt->execute(['points' => $points, 'customer_id' => $customerId, 'boutique_id' => $boutiqueId]);
+    }
+
+    public function createPoints($data)
+    {
+        $stmt = $this->db->prepare("INSERT INTO tbl_loyalty_points (customer_id, boutique_id, points_balance) VALUES (:customer_id, :boutique_id, :points_balance)");
+        return $stmt->execute($data);
+    }
+}
