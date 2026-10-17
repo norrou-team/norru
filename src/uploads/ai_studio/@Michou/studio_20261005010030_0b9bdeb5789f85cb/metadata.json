@@ -1,0 +1,163 @@
+{
+  "enabled": true,
+  "mode": "python_pillow_fallback",
+  "quality": {
+    "score": 72,
+    "width": 700,
+    "height": 700,
+    "size": 14206,
+    "brightness": 191.0,
+    "background_removed": true,
+    "optimized": true
+  },
+  "quality_report": {
+    "score": 72,
+    "decision": "accepted_with_recommendations",
+    "decision_label": "Acceptee avec recommandations",
+    "reasons": [],
+    "recommendations": [
+      "Le produit est trop petit ou trop eloigne."
+    ],
+    "badges": [],
+    "fingerprint": "6061617171717971",
+    "detected_angle": "undetermined",
+    "checks": {
+      "sharpness": {
+        "score": 100,
+        "label": "Excellente"
+      },
+      "resolution": {
+        "score": 24,
+        "label": "700x700"
+      },
+      "lighting": {
+        "score": 69,
+        "label": "A corriger"
+      },
+      "contrast": {
+        "score": 100,
+        "label": "Conforme"
+      },
+      "noise": {
+        "score": 100,
+        "label": "Faible"
+      },
+      "background": {
+        "score": 94,
+        "label": "Blanc conforme"
+      },
+      "visibility": {
+        "score": 41,
+        "label": "Produit estime a 36%"
+      },
+      "compression": {
+        "score": 48,
+        "label": "A surveiller"
+      },
+      "professionalism": {
+        "score": 70,
+        "label": "Correct"
+      }
+    },
+    "policy": {
+      "text_detection": "pending_model_review",
+      "prohibited_content": "pending_model_review",
+      "multiple_products": "pending_model_review",
+      "manual_review_required": false
+    },
+    "seo": {
+      "filename": "apple-iphone-16-128gb-black-2024-reconditionné-excellent-état509-nouru.jpg",
+      "alt": "APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excellent état509 - photo produit NOURU",
+      "short_description": "Photo optimisee de APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excellent état509 disponible sur NOURU.",
+      "keywords": [
+        "APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excellent état509",
+        "NOURU",
+        "marketplace",
+        "achat en ligne",
+        "RDC"
+      ]
+    }
+  },
+  "validation": {
+    "decision": "accepted_with_recommendations",
+    "label": "Acceptee avec recommandations",
+    "badges": []
+  },
+  "seo": {
+    "filename": "apple-iphone-16-128gb-black-2024-reconditionné-excellent-état509-nouru.jpg",
+    "alt": "APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excellent état509 - photo produit NOURU",
+    "short_description": "Photo optimisee de APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excellent état509 disponible sur NOURU.",
+    "keywords": [
+      "APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excellent état509",
+      "NOURU",
+      "marketplace",
+      "achat en ligne",
+      "RDC"
+    ]
+  },
+  "actions": [
+    "compression",
+    "color_optimization",
+    "exposure_correction",
+    "smart_framing",
+    "thumbnail_generated"
+  ],
+  "suggestions": [
+    "Le produit est trop petit ou trop eloigne.",
+    "Photo optimisee automatiquement par le Studio IA NOURU."
+  ],
+  "variants": {
+    "catalogue": {
+      "label": "Version catalogue",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005010030_0b9bdeb5789f85cb/catalogue_1791158431.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "white": {
+      "label": "Fond blanc professionnel",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005010030_0b9bdeb5789f85cb/fond_blanc_1791158431.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "transparent": {
+      "label": "Fond transparent",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005010030_0b9bdeb5789f85cb/fond_transparent_1791158431.png",
+      "format": "PNG transparent"
+    },
+    "thumbnail": {
+      "label": "Miniature optimisee",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005010030_0b9bdeb5789f85cb/miniature_1791158431.jpg",
+      "format": "480x480 JPG"
+    },
+    "social": {
+      "label": "Version reseaux sociaux",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005010030_0b9bdeb5789f85cb/reseaux_sociaux_1791158431.jpg",
+      "format": "1080x1080 JPG"
+    },
+    "banner": {
+      "label": "Banniere promotionnelle",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005010030_0b9bdeb5789f85cb/banniere_promo_1791158431.jpg",
+      "format": "1200x628 JPG"
+    }
+  },
+  "marketing": {
+    "headline": "APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excelle disponible maintenant",
+    "caption": "APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excelle est disponible chez @Michou. Commandez facilement sur NOURU.",
+    "hashtags": [
+      "#NOURU",
+      "#ShoppingRDC",
+      "#Marketplace",
+      "#LiveCommerce",
+      "#Promo"
+    ],
+    "video_script": [
+      "0-2s: montrer le produit en gros plan",
+      "2-5s: afficher les benefices principaux",
+      "5-8s: prix, boutique et appel a l action",
+      "8-10s: logo NOURU et message commander maintenant"
+    ]
+  },
+  "jobs": {
+    "poster": "generated",
+    "banner": "generated",
+    "short_video": "queued_for_python_ai_or_ffmpeg"
+  }
+}

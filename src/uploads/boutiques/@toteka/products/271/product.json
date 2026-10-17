@@ -1,0 +1,17 @@
+{
+    "product_id": 271,
+    "boutique_id": 1,
+    "nom_boutique": "@toteka",
+    "name": "Chaussures",
+    "sku": "PRD-0000-9181",
+    "price": "45000",
+    "old_price": "50000",
+    "stock": "5",
+    "featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/ 40toteka/studio_20260709114839_3e5e2d6ca74e8459/catalogue_1783594119.jpg",
+    "video": "",
+    "description": "Chaussures est disponible chez @toteka. Commandez facilement sur NOURU.",
+    "features": "Noir",
+    "condition": "{\"sizes\":[\"42\",\"41\"],\"colors\":[\"Noir\"],\"gallery\":[\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/ai_studio\\/ 40toteka\\/studio_20260709114906_3c6336f0ea6b41d2\\/catalogue_1783594147.jpg\"],\"thumb\":\"\",\"ai_studio\":{\"enabled\":true,\"mode\":\"python_pillow_fallback\",\"quality\":{\"score\":98,\"width\":960,\"height\":1280,\"size\":175688,\"brightness\":99.2,\"background_removed\":true,\"optimized\":true},\"suggestions\":[\"Photo optimisee automatiquement par le Studio IA NOURU.\"],\"variants\":{\"catalogue\":{\"label\":\"Version catalogue\",\"url\":\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/ai_studio\\/ 40toteka\\/studio_20260709114839_3e5e2d6ca74e8459\\/catalogue_1783594119.jpg\",\"format\":\"1200x1200 JPG\"},\"white\":{\"label\":\"Fond blanc professionnel\",\"url\":\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/ai_studio\\/ 40toteka\\/studio_20260709114839_3e5e2d6ca74e8459\\/fond_blanc_1783594119.jpg\",\"format\":\"1200x1200 JPG\"},\"transparent\":{\"label\":\"Fond transparent\",\"url\":\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/ai_studio\\/ 40toteka\\/studio_20260709114839_3e5e2d6ca74e8459\\/fond_transparent_1783594119.png\",\"format\":\"PNG transparent\"},\"social\":{\"label\":\"Version reseaux sociaux\",\"url\":\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/ai_studio\\/ 40toteka\\/studio_20260709114839_3e5e2d6ca74e8459\\/reseaux_sociaux_1783594119.jpg\",\"format\":\"1080x1080 JPG\"},\"banner\":{\"label\":\"Banniere promotionnelle\",\"url\":\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/ai_studio\\/ 40toteka\\/studio_20260709114839_3e5e2d6ca74e8459\\/banniere_promo_1783594119.jpg\",\"format\":\"1200x628 JPG\"}},\"marketing\":{\"headline\":\"Chaussures disponible maintenant\",\"caption\":\"Chaussures est disponible chez @toteka. Commandez facilement sur NOURU.\",\"hashtags\":[\"#NOURU\",\"#ShoppingRDC\",\"#Marketplace\",\"#LiveCommerce\",\"#Promo\"],\"video_script\":[\"0-2s: montrer le produit en gros plan\",\"2-5s: afficher les benefices principaux\",\"5-8s: prix, boutique et appel a l action\",\"8-10s: logo NOURU et message commander maintenant\"]},\"jobs\":{\"poster\":\"generated\",\"banner\":\"generated\",\"short_video\":\"queued_for_python_ai_or_ffmpeg\"}},\"quality_score\":100,\"currency\":\"CDF\",\"wholesale\":{\"enabled\":false,\"min_qty\":0,\"price\":0,\"discount\":0}}",
+    "published_at": "2026-07-09 12:49:11",
+    "synced_at": "2026-07-09T11:49:11+01:00"
+}

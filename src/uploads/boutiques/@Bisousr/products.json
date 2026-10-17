@@ -1,0 +1,46 @@
+{
+    "boutique": {
+        "boutique_id": 62,
+        "nom_boutique": "@Bisousr",
+        "type_boutique": "12",
+        "description": "Boutique vérifiée depuis l'application mobile. Pièce KYC: 6cd22c57-bf6a-417b-ba4f-b407c740e714.jpeg. Ville: Kinshasa. Boutique sans point physique déclaré.",
+        "owner_id": "72",
+        "synced_at": "2026-07-13T18:51:00+01:00"
+    },
+    "products": [
+        {
+            "p_id": "273",
+            "p_name": "Chapeau",
+            "sku": "PRD-0000-4305",
+            "p_current_price": "60",
+            "p_old_price": "0",
+            "p_qty": "5",
+            "p_featured_photo": "http://10.30.175.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Bisousr/studio_20260713184917_e426fb82e0ddb2f6/fond_transparent_1783964958.png",
+            "p_video": "",
+            "date_publication": "2026-07-13 19:51:00"
+        },
+        {
+            "p_id": "272",
+            "p_name": "Chaupeau",
+            "sku": "PRD-0000-1281",
+            "p_current_price": "50",
+            "p_old_price": "0",
+            "p_qty": "1",
+            "p_featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Bisousr/studio_20260713155151_f165a9038e602e83/fond_transparent_1783954311.png",
+            "p_video": "",
+            "date_publication": "2026-07-13 16:54:10"
+        },
+        {
+            "p_id": "267",
+            "p_name": "Voiture",
+            "sku": "PRD-0000-9090",
+            "p_current_price": "300",
+            "p_old_price": "0",
+            "p_qty": "4",
+            "p_featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Bisousr/product-featured-1780924775-22ad13d69e73c320.jpg",
+            "p_video": "",
+            "date_publication": "2026-07-13 11:35:29"
+        }
+    ],
+    "synced_at": "2026-07-13T18:51:00+01:00"
+}

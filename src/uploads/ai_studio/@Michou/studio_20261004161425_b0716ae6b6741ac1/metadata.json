@@ -1,0 +1,171 @@
+{
+  "enabled": true,
+  "mode": "python_pillow_fallback",
+  "quality": {
+    "score": 74,
+    "width": 3456,
+    "height": 4608,
+    "size": 1773654,
+    "brightness": 94.8,
+    "background_removed": true,
+    "optimized": true
+  },
+  "quality_report": {
+    "score": 74,
+    "decision": "accepted_with_recommendations",
+    "decision_label": "Acceptee avec recommandations",
+    "reasons": [],
+    "recommendations": [
+      "Corrigez l'eclairage pour mieux reveler le produit.",
+      "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+      "Le produit semble coupe ou trop proche des bords."
+    ],
+    "badges": [
+      "Photo HD"
+    ],
+    "fingerprint": "2f7772fcdcf8d8f0",
+    "detected_angle": "undetermined",
+    "checks": {
+      "sharpness": {
+        "score": 100,
+        "label": "Excellente"
+      },
+      "resolution": {
+        "score": 100,
+        "label": "3456x4608"
+      },
+      "lighting": {
+        "score": 62,
+        "label": "A corriger"
+      },
+      "contrast": {
+        "score": 100,
+        "label": "Conforme"
+      },
+      "noise": {
+        "score": 100,
+        "label": "Faible"
+      },
+      "background": {
+        "score": 0,
+        "label": "A remplacer"
+      },
+      "visibility": {
+        "score": 62,
+        "label": "Produit estime a 100%"
+      },
+      "compression": {
+        "score": 95,
+        "label": "Conforme"
+      },
+      "professionalism": {
+        "score": 34,
+        "label": "A ameliorer"
+      }
+    },
+    "policy": {
+      "text_detection": "pending_model_review",
+      "prohibited_content": "pending_model_review",
+      "multiple_products": "pending_model_review",
+      "manual_review_required": false
+    },
+    "seo": {
+      "filename": "basquette-nouru.jpg",
+      "alt": "Basquette - photo produit NOURU",
+      "short_description": "Photo optimisee de Basquette disponible sur NOURU.",
+      "keywords": [
+        "Basquette",
+        "NOURU",
+        "marketplace",
+        "achat en ligne",
+        "RDC"
+      ]
+    }
+  },
+  "validation": {
+    "decision": "accepted_with_recommendations",
+    "label": "Acceptee avec recommandations",
+    "badges": [
+      "Photo HD"
+    ]
+  },
+  "seo": {
+    "filename": "basquette-nouru.jpg",
+    "alt": "Basquette - photo produit NOURU",
+    "short_description": "Photo optimisee de Basquette disponible sur NOURU.",
+    "keywords": [
+      "Basquette",
+      "NOURU",
+      "marketplace",
+      "achat en ligne",
+      "RDC"
+    ]
+  },
+  "actions": [
+    "compression",
+    "color_optimization",
+    "exposure_correction",
+    "smart_framing",
+    "thumbnail_generated"
+  ],
+  "suggestions": [
+    "Corrigez l'eclairage pour mieux reveler le produit.",
+    "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+    "Le produit semble coupe ou trop proche des bords.",
+    "Photo optimisee automatiquement par le Studio IA NOURU."
+  ],
+  "variants": {
+    "catalogue": {
+      "label": "Version catalogue",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261004161425_b0716ae6b6741ac1/catalogue_1791126868.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "white": {
+      "label": "Fond blanc professionnel",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261004161425_b0716ae6b6741ac1/fond_blanc_1791126868.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "transparent": {
+      "label": "Fond transparent",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261004161425_b0716ae6b6741ac1/fond_transparent_1791126868.png",
+      "format": "PNG transparent"
+    },
+    "thumbnail": {
+      "label": "Miniature optimisee",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261004161425_b0716ae6b6741ac1/miniature_1791126868.jpg",
+      "format": "480x480 JPG"
+    },
+    "social": {
+      "label": "Version reseaux sociaux",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261004161425_b0716ae6b6741ac1/reseaux_sociaux_1791126868.jpg",
+      "format": "1080x1080 JPG"
+    },
+    "banner": {
+      "label": "Banniere promotionnelle",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261004161425_b0716ae6b6741ac1/banniere_promo_1791126868.jpg",
+      "format": "1200x628 JPG"
+    }
+  },
+  "marketing": {
+    "headline": "Basquette disponible maintenant",
+    "caption": "Basquette est disponible chez @Michou. Commandez facilement sur NOURU.",
+    "hashtags": [
+      "#NOURU",
+      "#ShoppingRDC",
+      "#Marketplace",
+      "#LiveCommerce",
+      "#Promo"
+    ],
+    "video_script": [
+      "0-2s: montrer le produit en gros plan",
+      "2-5s: afficher les benefices principaux",
+      "5-8s: prix, boutique et appel a l action",
+      "8-10s: logo NOURU et message commander maintenant"
+    ]
+  },
+  "jobs": {
+    "poster": "generated",
+    "banner": "generated",
+    "short_video": "queued_for_python_ai_or_ffmpeg"
+  }
+}

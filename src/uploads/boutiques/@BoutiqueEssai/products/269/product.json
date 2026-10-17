@@ -1,0 +1,17 @@
+{
+    "product_id": 269,
+    "boutique_id": 63,
+    "nom_boutique": "@BoutiqueEssai",
+    "name": "Veste",
+    "sku": "PRD-0000-2159",
+    "price": "50",
+    "old_price": "0",
+    "stock": "5",
+    "featured_photo": "http://10.16.254.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40BoutiqueEssai/product-featured-1781373662-8218cab6e04c25e8.jpg",
+    "video": "",
+    "description": "Veste est disponible chez @BoutiqueEssai. Commandez facilement sur NOURU et profitez d une experience rapide, simple et securisee.",
+    "features": "Cuire",
+    "condition": "{\"sizes\":[\"M\",\"l\"],\"colors\":[\"Noir\",\"blanc\",\"rouge\"],\"gallery\":[\"http:\\/\\/10.16.254.171\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40BoutiqueEssai\\/product-featured-1781373698-02a00fc47019af2d.jpg\",\"http:\\/\\/10.16.254.171\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40BoutiqueEssai\\/product-featured-1781373698-3347f0bfb29c96db.jpg\",\"http:\\/\\/10.16.254.171\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40BoutiqueEssai\\/product-featured-1781373698-5a9524a26da80c15.jpg\"],\"thumb\":\"http:\\/\\/10.16.254.171\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40BoutiqueEssai\\/product-featured-1781373698-573f57533f1e2d37.jpg\",\"ai_studio\":{\"enabled\":false,\"mode\":\"metadata_only\",\"quality\":{\"score\":70,\"width\":739,\"height\":1080,\"size\":71021,\"background_removed\":false,\"optimized\":false},\"suggestions\":[\"Ajoutez une photo plus nette ou plus grande pour augmenter le score.\",\"Cadrez le produit au centre dans un format plus proche du carre.\",\"Activez GD ou ImageMagick sur PHP pour generer les variantes localement.\"],\"variants\":[],\"marketing\":{\"headline\":\"Veste disponible maintenant\",\"caption\":\"Veste est disponible chez @BoutiqueEssai. Commandez facilement sur NOURU et profitez d une experience rapide, simple et securisee.\",\"hashtags\":[\"#NOURU\",\"#ShoppingRDC\",\"#Marketplace\",\"#LiveCommerce\",\"#Promo\"],\"poster_prompt\":\"Affiche premium e-commerce pour Veste, style moderne, lisible mobile, fond professionnel.\",\"video_script\":[\"0-2s: montrer le produit en gros plan\",\"2-5s: afficher les benefices principaux\",\"5-8s: prix, boutique et appel a l action\",\"8-10s: logo NOURU et message commander maintenant\"]},\"jobs\":{\"video_short\":\"queued_for_ai_service\"}},\"quality_score\":100,\"currency\":\"USD\",\"wholesale\":{\"enabled\":false,\"min_qty\":0,\"price\":0,\"discount\":0}}",
+    "published_at": "2026-06-13 20:01:38",
+    "synced_at": "2026-06-13T19:01:38+01:00"
+}

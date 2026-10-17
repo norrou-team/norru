@@ -1,0 +1,2 @@
+RENAME TABLE archive_20261012_product_embeddings TO product_embeddings;
+RENAME TABLE archive_20261012_tbl_image_search_features TO tbl_image_search_features;

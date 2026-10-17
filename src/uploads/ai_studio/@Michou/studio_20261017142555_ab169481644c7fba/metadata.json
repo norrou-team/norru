@@ -1,0 +1,165 @@
+{
+  "enabled": true,
+  "mode": "python_pillow_fallback",
+  "quality": {
+    "score": 68,
+    "width": 712,
+    "height": 902,
+    "size": 631644,
+    "brightness": 154.8,
+    "background_removed": true,
+    "optimized": true
+  },
+  "quality_report": {
+    "score": 68,
+    "decision": "accepted_with_recommendations",
+    "decision_label": "Acceptee avec recommandations",
+    "reasons": [],
+    "recommendations": [
+      "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+      "Le produit semble coupe ou trop proche des bords."
+    ],
+    "badges": [],
+    "fingerprint": "71f0b6b2b2b2f0c8",
+    "detected_angle": "undetermined",
+    "checks": {
+      "sharpness": {
+        "score": 100,
+        "label": "Excellente"
+      },
+      "resolution": {
+        "score": 32,
+        "label": "712x902"
+      },
+      "lighting": {
+        "score": 95,
+        "label": "Conforme"
+      },
+      "contrast": {
+        "score": 100,
+        "label": "Conforme"
+      },
+      "noise": {
+        "score": 93,
+        "label": "Faible"
+      },
+      "background": {
+        "score": 0,
+        "label": "A remplacer"
+      },
+      "visibility": {
+        "score": 62,
+        "label": "Produit estime a 100%"
+      },
+      "compression": {
+        "score": 95,
+        "label": "Conforme"
+      },
+      "professionalism": {
+        "score": 41,
+        "label": "A ameliorer"
+      }
+    },
+    "policy": {
+      "text_detection": "pending_model_review",
+      "prohibited_content": "pending_model_review",
+      "multiple_products": "pending_model_review",
+      "manual_review_required": false
+    },
+    "seo": {
+      "filename": "saison-nouru.jpg",
+      "alt": "Saison - photo produit NOURU",
+      "short_description": "Photo optimisee de Saison disponible sur NOURU.",
+      "keywords": [
+        "Saison",
+        "NOURU",
+        "marketplace",
+        "achat en ligne",
+        "RDC"
+      ]
+    }
+  },
+  "validation": {
+    "decision": "accepted_with_recommendations",
+    "label": "Acceptee avec recommandations",
+    "badges": []
+  },
+  "seo": {
+    "filename": "saison-nouru.jpg",
+    "alt": "Saison - photo produit NOURU",
+    "short_description": "Photo optimisee de Saison disponible sur NOURU.",
+    "keywords": [
+      "Saison",
+      "NOURU",
+      "marketplace",
+      "achat en ligne",
+      "RDC"
+    ]
+  },
+  "actions": [
+    "compression",
+    "color_optimization",
+    "exposure_correction",
+    "smart_framing",
+    "thumbnail_generated"
+  ],
+  "suggestions": [
+    "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+    "Le produit semble coupe ou trop proche des bords.",
+    "Photo optimisee automatiquement par le Studio IA NOURU."
+  ],
+  "variants": {
+    "catalogue": {
+      "label": "Version catalogue",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261017142555_ab169481644c7fba/catalogue_1792243556.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "white": {
+      "label": "Fond blanc professionnel",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261017142555_ab169481644c7fba/fond_blanc_1792243556.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "transparent": {
+      "label": "Fond transparent",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261017142555_ab169481644c7fba/fond_transparent_1792243556.png",
+      "format": "PNG transparent"
+    },
+    "thumbnail": {
+      "label": "Miniature optimisee",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261017142555_ab169481644c7fba/miniature_1792243556.jpg",
+      "format": "480x480 JPG"
+    },
+    "social": {
+      "label": "Version reseaux sociaux",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261017142555_ab169481644c7fba/reseaux_sociaux_1792243556.jpg",
+      "format": "1080x1080 JPG"
+    },
+    "banner": {
+      "label": "Banniere promotionnelle",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261017142555_ab169481644c7fba/banniere_promo_1792243556.jpg",
+      "format": "1200x628 JPG"
+    }
+  },
+  "marketing": {
+    "headline": "Saison disponible maintenant",
+    "caption": "Saison est disponible chez @Michou. Commandez facilement sur NOURU.",
+    "hashtags": [
+      "#NOURU",
+      "#ShoppingRDC",
+      "#Marketplace",
+      "#LiveCommerce",
+      "#Promo"
+    ],
+    "video_script": [
+      "0-2s: montrer le produit en gros plan",
+      "2-5s: afficher les benefices principaux",
+      "5-8s: prix, boutique et appel a l action",
+      "8-10s: logo NOURU et message commander maintenant"
+    ]
+  },
+  "jobs": {
+    "poster": "generated",
+    "banner": "generated",
+    "short_video": "queued_for_python_ai_or_ffmpeg"
+  }
+}

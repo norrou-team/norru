@@ -1,0 +1,165 @@
+{
+  "enabled": true,
+  "mode": "python_pillow_fallback",
+  "quality": {
+    "score": 75,
+    "width": 700,
+    "height": 700,
+    "size": 30391,
+    "brightness": 217.7,
+    "background_removed": true,
+    "optimized": true
+  },
+  "quality_report": {
+    "score": 75,
+    "decision": "accepted_with_recommendations",
+    "decision_label": "Acceptee avec recommandations",
+    "reasons": [],
+    "recommendations": [
+      "Corrigez l'eclairage pour mieux reveler le produit.",
+      "Le produit est trop petit ou trop eloigne."
+    ],
+    "badges": [],
+    "fingerprint": "716c656d59584c69",
+    "detected_angle": "undetermined",
+    "checks": {
+      "sharpness": {
+        "score": 100,
+        "label": "Excellente"
+      },
+      "resolution": {
+        "score": 24,
+        "label": "700x700"
+      },
+      "lighting": {
+        "score": 50,
+        "label": "A corriger"
+      },
+      "contrast": {
+        "score": 100,
+        "label": "Conforme"
+      },
+      "noise": {
+        "score": 100,
+        "label": "Faible"
+      },
+      "background": {
+        "score": 100,
+        "label": "Blanc conforme"
+      },
+      "visibility": {
+        "score": 62,
+        "label": "Produit estime a 50%"
+      },
+      "compression": {
+        "score": 70,
+        "label": "A surveiller"
+      },
+      "professionalism": {
+        "score": 77,
+        "label": "Correct"
+      }
+    },
+    "policy": {
+      "text_detection": "pending_model_review",
+      "prohibited_content": "pending_model_review",
+      "multiple_products": "pending_model_review",
+      "manual_review_required": false
+    },
+    "seo": {
+      "filename": "apple-iphone-15-128gb-blue-2023-reconditionné-excellent-état-nouru.jpg",
+      "alt": "APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellent état - photo produit NOURU",
+      "short_description": "Photo optimisee de APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellent état disponible sur NOURU.",
+      "keywords": [
+        "APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellent état",
+        "NOURU",
+        "marketplace",
+        "achat en ligne",
+        "RDC"
+      ]
+    }
+  },
+  "validation": {
+    "decision": "accepted_with_recommendations",
+    "label": "Acceptee avec recommandations",
+    "badges": []
+  },
+  "seo": {
+    "filename": "apple-iphone-15-128gb-blue-2023-reconditionné-excellent-état-nouru.jpg",
+    "alt": "APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellent état - photo produit NOURU",
+    "short_description": "Photo optimisee de APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellent état disponible sur NOURU.",
+    "keywords": [
+      "APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellent état",
+      "NOURU",
+      "marketplace",
+      "achat en ligne",
+      "RDC"
+    ]
+  },
+  "actions": [
+    "compression",
+    "color_optimization",
+    "exposure_correction",
+    "smart_framing",
+    "thumbnail_generated"
+  ],
+  "suggestions": [
+    "Corrigez l'eclairage pour mieux reveler le produit.",
+    "Le produit est trop petit ou trop eloigne.",
+    "Photo optimisee automatiquement par le Studio IA NOURU."
+  ],
+  "variants": {
+    "catalogue": {
+      "label": "Version catalogue",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005011451_df5c7c1b4302885f/catalogue_1791159293.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "white": {
+      "label": "Fond blanc professionnel",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005011451_df5c7c1b4302885f/fond_blanc_1791159293.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "transparent": {
+      "label": "Fond transparent",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005011451_df5c7c1b4302885f/fond_transparent_1791159293.png",
+      "format": "PNG transparent"
+    },
+    "thumbnail": {
+      "label": "Miniature optimisee",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005011451_df5c7c1b4302885f/miniature_1791159293.jpg",
+      "format": "480x480 JPG"
+    },
+    "social": {
+      "label": "Version reseaux sociaux",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005011451_df5c7c1b4302885f/reseaux_sociaux_1791159293.jpg",
+      "format": "1080x1080 JPG"
+    },
+    "banner": {
+      "label": "Banniere promotionnelle",
+      "url": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261005011451_df5c7c1b4302885f/banniere_promo_1791159293.jpg",
+      "format": "1200x628 JPG"
+    }
+  },
+  "marketing": {
+    "headline": "APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellen disponible maintenant",
+    "caption": "APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellen est disponible chez @Michou. Commandez facilement sur NOURU.",
+    "hashtags": [
+      "#NOURU",
+      "#ShoppingRDC",
+      "#Marketplace",
+      "#LiveCommerce",
+      "#Promo"
+    ],
+    "video_script": [
+      "0-2s: montrer le produit en gros plan",
+      "2-5s: afficher les benefices principaux",
+      "5-8s: prix, boutique et appel a l action",
+      "8-10s: logo NOURU et message commander maintenant"
+    ]
+  },
+  "jobs": {
+    "poster": "generated",
+    "banner": "generated",
+    "short_video": "queued_for_python_ai_or_ffmpeg"
+  }
+}

@@ -1,0 +1,24 @@
+{
+    "boutique": {
+        "boutique_id": 60,
+        "nom_boutique": "@Nouru",
+        "type_boutique": "2",
+        "description": "Boutique vérifiée depuis l'application mobile. Pièce KYC: 0132bfd4-5683-4d6f-bf6c-8aa935faff49.jpeg. Ville: Rdc.",
+        "owner_id": "69",
+        "synced_at": "2026-06-08T12:20:36+01:00"
+    },
+    "products": [
+        {
+            "p_id": "266",
+            "p_name": "T-shirt blanc pure",
+            "sku": "PRD-2010-3833",
+            "p_current_price": "10",
+            "p_old_price": "15",
+            "p_qty": "10",
+            "p_featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Nouru/product-featured-1780917520-abdbada55cf2be1b.jpg",
+            "p_video": "",
+            "date_publication": "2026-06-08 13:20:36"
+        }
+    ],
+    "synced_at": "2026-06-08T12:20:36+01:00"
+}

@@ -1,0 +1,24 @@
+{
+    "boutique": {
+        "boutique_id": 64,
+        "nom_boutique": "@Kimberley",
+        "type_boutique": "10",
+        "description": "Boutique vérifiée depuis l'application mobile. Pièce KYC: 166e7ba9-f90d-4363-9def-2d9ef9e3f593.jpeg. Ville: Kinshasa. Adresse: Marine, Ngaliema, Upn Numéro 17.",
+        "owner_id": "77",
+        "synced_at": "2026-06-24T11:09:34+01:00"
+    },
+    "products": [
+        {
+            "p_id": "270",
+            "p_name": "Polo",
+            "sku": "PRD-0000-8509",
+            "p_current_price": "25000",
+            "p_old_price": "0",
+            "p_qty": "20",
+            "p_featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Kimberley/product-featured-1782295742-db6a60d5ad64d3a7.jpg",
+            "p_video": "",
+            "date_publication": "2026-06-24 12:09:34"
+        }
+    ],
+    "synced_at": "2026-06-24T11:09:34+01:00"
+}

@@ -1,0 +1,17 @@
+{
+    "product_id": 270,
+    "boutique_id": 64,
+    "nom_boutique": "@Kimberley",
+    "name": "Polo",
+    "sku": "PRD-0000-8509",
+    "price": "25000",
+    "old_price": "0",
+    "stock": "20",
+    "featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Kimberley/product-featured-1782295742-db6a60d5ad64d3a7.jpg",
+    "video": "",
+    "description": "Polo est disponible chez @Kimberley. Commandez facilement sur NOURU et profitez d une experience rapide, simple et securisee.",
+    "features": "Marier: 100℅ coton",
+    "condition": "{\"sizes\":[\"S\",\"XL\",\"m\"],\"colors\":[\"Noir\",\"rouge\",\"blanc\"],\"gallery\":[\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40Kimberley\\/product-featured-1782295773-ac78809f17803895.jpg\",\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40Kimberley\\/product-featured-1782295773-a2adb566f70ebc45.jpg\"],\"thumb\":\"\",\"ai_studio\":{\"enabled\":false,\"mode\":\"metadata_only\",\"quality\":{\"score\":85,\"width\":1080,\"height\":1080,\"size\":218719,\"background_removed\":false,\"optimized\":false},\"suggestions\":[\"Activez GD ou ImageMagick sur PHP pour generer les variantes localement.\"],\"variants\":[],\"marketing\":{\"headline\":\"Polo disponible maintenant\",\"caption\":\"Polo est disponible chez @Kimberley. Commandez facilement sur NOURU et profitez d une experience rapide, simple et securisee.\",\"hashtags\":[\"#NOURU\",\"#ShoppingRDC\",\"#Marketplace\",\"#LiveCommerce\",\"#Promo\"],\"poster_prompt\":\"Affiche premium e-commerce pour Polo, style moderne, lisible mobile, fond professionnel.\",\"video_script\":[\"0-2s: montrer le produit en gros plan\",\"2-5s: afficher les benefices principaux\",\"5-8s: prix, boutique et appel a l action\",\"8-10s: logo NOURU et message commander maintenant\"]},\"jobs\":{\"video_short\":\"queued_for_ai_service\"}},\"quality_score\":100,\"currency\":\"CDF\",\"wholesale\":{\"enabled\":true,\"min_qty\":5,\"price\":15000,\"discount\":0}}",
+    "published_at": "2026-06-24 12:09:34",
+    "synced_at": "2026-06-24T11:09:34+01:00"
+}

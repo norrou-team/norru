@@ -1,0 +1,165 @@
+{
+  "enabled": true,
+  "mode": "python_pillow_fallback",
+  "quality": {
+    "score": 69,
+    "width": 720,
+    "height": 1280,
+    "size": 140171,
+    "brightness": 133.7,
+    "background_removed": true,
+    "optimized": true
+  },
+  "quality_report": {
+    "score": 69,
+    "decision": "accepted_with_recommendations",
+    "decision_label": "Acceptee avec recommandations",
+    "reasons": [],
+    "recommendations": [
+      "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+      "Le produit semble coupe ou trop proche des bords."
+    ],
+    "badges": [],
+    "fingerprint": "e4e46ccc8b9c9c0c",
+    "detected_angle": "undetermined",
+    "checks": {
+      "sharpness": {
+        "score": 100,
+        "label": "Excellente"
+      },
+      "resolution": {
+        "score": 46,
+        "label": "720x1280"
+      },
+      "lighting": {
+        "score": 90,
+        "label": "Conforme"
+      },
+      "contrast": {
+        "score": 100,
+        "label": "Conforme"
+      },
+      "noise": {
+        "score": 91,
+        "label": "Faible"
+      },
+      "background": {
+        "score": 1,
+        "label": "A remplacer"
+      },
+      "visibility": {
+        "score": 62,
+        "label": "Produit estime a 100%"
+      },
+      "compression": {
+        "score": 95,
+        "label": "Conforme"
+      },
+      "professionalism": {
+        "score": 40,
+        "label": "A ameliorer"
+      }
+    },
+    "policy": {
+      "text_detection": "pending_model_review",
+      "prohibited_content": "pending_model_review",
+      "multiple_products": "pending_model_review",
+      "manual_review_required": false
+    },
+    "seo": {
+      "filename": "produit-nouru-nouru.jpg",
+      "alt": " - photo produit NOURU",
+      "short_description": "Photo optimisee de  disponible sur NOURU.",
+      "keywords": [
+        "",
+        "NOURU",
+        "marketplace",
+        "achat en ligne",
+        "RDC"
+      ]
+    }
+  },
+  "validation": {
+    "decision": "accepted_with_recommendations",
+    "label": "Acceptee avec recommandations",
+    "badges": []
+  },
+  "seo": {
+    "filename": "produit-nouru-nouru.jpg",
+    "alt": " - photo produit NOURU",
+    "short_description": "Photo optimisee de  disponible sur NOURU.",
+    "keywords": [
+      "",
+      "NOURU",
+      "marketplace",
+      "achat en ligne",
+      "RDC"
+    ]
+  },
+  "actions": [
+    "compression",
+    "color_optimization",
+    "exposure_correction",
+    "smart_framing",
+    "thumbnail_generated"
+  ],
+  "suggestions": [
+    "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+    "Le produit semble coupe ou trop proche des bords.",
+    "Photo optimisee automatiquement par le Studio IA NOURU."
+  ],
+  "variants": {
+    "catalogue": {
+      "label": "Version catalogue",
+      "url": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016134546_24e10d721c75048a/catalogue_1792154747.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "white": {
+      "label": "Fond blanc professionnel",
+      "url": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016134546_24e10d721c75048a/fond_blanc_1792154747.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "transparent": {
+      "label": "Fond transparent",
+      "url": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016134546_24e10d721c75048a/fond_transparent_1792154747.png",
+      "format": "PNG transparent"
+    },
+    "thumbnail": {
+      "label": "Miniature optimisee",
+      "url": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016134546_24e10d721c75048a/miniature_1792154747.jpg",
+      "format": "480x480 JPG"
+    },
+    "social": {
+      "label": "Version reseaux sociaux",
+      "url": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016134546_24e10d721c75048a/reseaux_sociaux_1792154747.jpg",
+      "format": "1080x1080 JPG"
+    },
+    "banner": {
+      "label": "Banniere promotionnelle",
+      "url": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016134546_24e10d721c75048a/banniere_promo_1792154747.jpg",
+      "format": "1200x628 JPG"
+    }
+  },
+  "marketing": {
+    "headline": "Produit NOURU disponible maintenant",
+    "caption": "Produit NOURU est disponible chez @KaidWoman. Commandez facilement sur NOURU.",
+    "hashtags": [
+      "#NOURU",
+      "#ShoppingRDC",
+      "#Marketplace",
+      "#LiveCommerce",
+      "#Promo"
+    ],
+    "video_script": [
+      "0-2s: montrer le produit en gros plan",
+      "2-5s: afficher les benefices principaux",
+      "5-8s: prix, boutique et appel a l action",
+      "8-10s: logo NOURU et message commander maintenant"
+    ]
+  },
+  "jobs": {
+    "poster": "generated",
+    "banner": "generated",
+    "short_video": "queued_for_python_ai_or_ffmpeg"
+  }
+}

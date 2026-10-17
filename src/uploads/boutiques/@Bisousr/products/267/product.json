@@ -1,0 +1,17 @@
+{
+    "product_id": 267,
+    "boutique_id": 62,
+    "nom_boutique": "@Bisousr",
+    "name": "Voiture",
+    "sku": "PRD-0000-9090",
+    "price": "300",
+    "old_price": "0",
+    "stock": "5",
+    "featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Bisousr/product-featured-1780924775-22ad13d69e73c320.jpg",
+    "video": "",
+    "description": "Voiture est disponible chez @Bisousr. Commandez facilement sur NOURU et profitez d une experience rapide, simple et securisee.",
+    "features": "",
+    "condition": "{\"sizes\":[],\"colors\":[],\"gallery\":[\"http:\\/\\/10.16.254.171\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/boutique\\/admin_fin\\/assets\\/uploads\\/product_photos\\/%40Bisousr\\/nouru-thumb-267-1-3e536c981f.jpg\",\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40Bisousr\\/product-featured-1780924790-7be47f2a29c3ba9c.jpg\"],\"thumb\":\"\",\"ai_studio\":[],\"quality_score\":78,\"wholesale\":{\"enabled\":false,\"min_qty\":0,\"price\":0,\"discount\":0}}",
+    "published_at": "2026-06-12 21:22:21",
+    "synced_at": "2026-06-12T20:22:21+01:00"
+}

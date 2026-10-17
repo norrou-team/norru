@@ -1,0 +1,46 @@
+{
+    "boutique": {
+        "boutique_id": 65,
+        "nom_boutique": "@Michou",
+        "type_boutique": "4",
+        "description": "Boutique vérifiée depuis l'application mobile. Pièce KYC: 7702c0a6-d0ce-4988-83dd-a07920510cfe.jpeg. Ville: Kinshasa. Boutique sans point physique déclaré.",
+        "owner_id": "82",
+        "synced_at": "2026-10-17T14:26:00+01:00"
+    },
+    "products": [
+        {
+            "p_id": "277",
+            "p_name": "Saison",
+            "sku": "MIC-2610-B75NM",
+            "p_current_price": "70",
+            "p_old_price": "70",
+            "p_qty": "1",
+            "p_featured_photo": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40Michou/studio_20261017142555_ab169481644c7fba/catalogue_1792243556.jpg",
+            "p_video": "",
+            "date_publication": "2026-10-17 15:26:00"
+        },
+        {
+            "p_id": "275",
+            "p_name": "APPLE iPhone 16 128GB Black (2024) - Reconditionné - Excellent état509",
+            "sku": "PRD-0000-4076",
+            "p_current_price": "509.99",
+            "p_old_price": "589.99",
+            "p_qty": "4",
+            "p_featured_photo": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Michou/product-featured-1791158411-db33f07f14b88dd8.jpg",
+            "p_video": "",
+            "date_publication": "2026-10-15 16:07:14"
+        },
+        {
+            "p_id": "274",
+            "p_name": "APPLE iPhone 15 128GB Blue (2023) - Reconditionné - Excellent état",
+            "sku": "PRD-0000-8254",
+            "p_current_price": "379",
+            "p_old_price": "409.99",
+            "p_qty": "5",
+            "p_featured_photo": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Michou/product-featured-1791159274-029224dca7438019.jpg",
+            "p_video": "http://10.29.252.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_videos/%40Michou/product-video-1791126969-91f98a0ff306b604.mp4",
+            "date_publication": "2026-10-12 23:20:07"
+        }
+    ],
+    "synced_at": "2026-10-17T14:26:00+01:00"
+}

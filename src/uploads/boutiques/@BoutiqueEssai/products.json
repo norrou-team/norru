@@ -1,0 +1,24 @@
+{
+    "boutique": {
+        "boutique_id": 63,
+        "nom_boutique": "@BoutiqueEssai",
+        "type_boutique": "10",
+        "description": "Boutique vérifiée depuis l'application mobile. Pièce KYC: 76616d18-56a8-43d3-ae73-e55a46593e40.jpeg. Ville: Kinshasa. Boutique sans point physique déclaré.",
+        "owner_id": "76",
+        "synced_at": "2026-06-13T19:01:38+01:00"
+    },
+    "products": [
+        {
+            "p_id": "269",
+            "p_name": "Veste",
+            "sku": "PRD-0000-2159",
+            "p_current_price": "50",
+            "p_old_price": "0",
+            "p_qty": "5",
+            "p_featured_photo": "http://10.16.254.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40BoutiqueEssai/product-featured-1781373662-8218cab6e04c25e8.jpg",
+            "p_video": "",
+            "date_publication": "2026-06-13 20:01:38"
+        }
+    ],
+    "synced_at": "2026-06-13T19:01:38+01:00"
+}

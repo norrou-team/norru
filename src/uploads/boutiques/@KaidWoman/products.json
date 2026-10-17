@@ -1,0 +1,24 @@
+{
+    "boutique": {
+        "boutique_id": 66,
+        "nom_boutique": "@KaidWoman",
+        "type_boutique": "1",
+        "description": "Boutique vérifiée depuis l'application mobile. Pièce KYC: e2be69a3-eb0e-4b4a-88fc-b820e4732826.jpeg. Ville: Kinshasa. Boutique sans point physique déclaré.",
+        "owner_id": "86",
+        "synced_at": "2026-10-16T00:44:50+01:00"
+    },
+    "products": [
+        {
+            "p_id": "276",
+            "p_name": "Body push-up satiné - Marron",
+            "sku": "KAI-2610-3DUFL",
+            "p_current_price": "17.99",
+            "p_old_price": "0",
+            "p_qty": "10",
+            "p_featured_photo": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40KaidWoman/product-featured-1792107860-ddbf4b061f6b95eb.jpg",
+            "p_video": "",
+            "date_publication": "2026-10-16 01:44:48"
+        }
+    ],
+    "synced_at": "2026-10-16T00:44:50+01:00"
+}

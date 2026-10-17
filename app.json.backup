@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Nouru",
+    "slug": "nouru",
+    "scheme": "nouru",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070B14"
+    },
+    "ios": {
+  "supportsTablet": true,
+  "bundleIdentifier": "com.kimrah.nouru",
+  "buildNumber": "1",
+  "googleServicesFile": "./GoogleService-Info.plist",
+  "infoPlist": {
+    "NSCameraUsageDescription": "Nouru utilise votre camera pour les lives commerce et les interventions video.",
+    "NSMicrophoneUsageDescription": "Nouru utilise votre micro pour parler pendant les lives commerce.",
+    "NSFaceIDUsageDescription": "Nouru utilise Face ID pour deverrouiller votre session apres votre premiere connexion."
+  }
+    },
+    "android": {
+      "package": "com.kimrah.nouru",
+      "versionCode": 1,
+       "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#070B14"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@livekit/react-native-expo-plugin",
+      "expo-notifications",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Nouru utilise votre position pour afficher les boutiques proches de vous."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Nouru accède à vos photos pour publier des produits et personnaliser votre profil.",
+          "cameraPermission": "Nouru utilise votre caméra pour prendre des photos de produits et faire des lives."
+        }
+      ],
+      "expo-web-browser"
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+[
+    {
+        "product_id": 83,
+        "old": {
+            "tcat_id": 2,
+            "mcat_id": 4,
+            "ecat_id": 21
+        },
+        "new": 1
+    },
+    {
+        "product_id": 85,
+        "old": {
+            "tcat_id": 1,
+            "mcat_id": 4,
+            "ecat_id": 25
+        },
+        "new": 6
+    },
+    {
+        "product_id": 86,
+        "old": {
+            "tcat_id": 1,
+            "mcat_id": 8,
+            "ecat_id": 3
+        },
+        "new": 28
+    },
+    {
+        "product_id": 89,
+        "old": {
+            "tcat_id": 2,
+            "mcat_id": 4,
+            "ecat_id": 18
+        },
+        "new": 3
+    },
+    {
+        "product_id": 92,
+        "old": {
+            "tcat_id": 4,
+            "mcat_id": 15,
+            "ecat_id": 60
+        },
+        "new": 8
+    },
+    {
+        "product_id": 96,
+        "old": {
+            "tcat_id": 1,
+            "mcat_id": 8,
+            "ecat_id": 20
+        },
+        "new": 1
+    },
+    {
+        "product_id": 126,
+        "old": {
+            "tcat_id": 1,
+            "mcat_id": 8,
+            "ecat_id": 16
+        },
+        "new": 3
+    },
+    {
+        "product_id": 127,
+        "old": {
+            "tcat_id": 4,
+            "mcat_id": 15,
+            "ecat_id": 67
+        },
+        "new": 32
+    },
+    {
+        "product_id": 128,
+        "old": {
+            "tcat_id": 1,
+            "mcat_id": 1,
+            "ecat_id": 59
+        },
+        "new": 10
+    },
+    {
+        "product_id": 138,
+        "old": {
+            "tcat_id": 4,
+            "mcat_id": 15,
+            "ecat_id": 68
+        },
+        "new": 81
+    },
+    {
+        "product_id": 139,
+        "old": {
+            "tcat_id": 4,
+            "mcat_id": 15,
+            "ecat_id": 68
+        },
+        "new": 81
+    },
+    {
+        "product_id": 143,
+        "old": {
+            "tcat_id": 4,
+            "mcat_id": 15,
+            "ecat_id": 68
+        },
+        "new": 32
+    },
+    {
+        "product_id": 144,
+        "old": {
+            "tcat_id": 1,
+            "mcat_id": 2,
+            "ecat_id": 4
+        },
+        "new": 81
+    },
+    {
+        "product_id": 156,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 22
+    },
+    {
+        "product_id": 157,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 32
+    },
+    {
+        "product_id": 160,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 4
+    },
+    {
+        "product_id": 161,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 8
+    },
+    {
+        "product_id": 162,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 6
+    },
+    {
+        "product_id": 164,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 41
+    },
+    {
+        "product_id": 165,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 42
+    },
+    {
+        "product_id": 166,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 49
+    },
+    {
+        "product_id": 167,
+        "old": {
+            "tcat_id": 0,
+            "mcat_id": 0,
+            "ecat_id": 0
+        },
+        "new": 43
+    },
+    {
+        "product_id": 177,
+        "old": {
+            "tcat_id": 3,
+            "mcat_id": 8,
+            "ecat_id": 19
+        },
+        "new": 22
+    },
+    {
+        "product_id": 178,
+        "old": {
+            "tcat_id": 3,
+            "mcat_id": 8,
+            "ecat_id": 19
+        },
+        "new": 22
+    },
+    {
+        "product_id": 184,
+        "old": {
+            "tcat_id": 1,
+            "mcat_id": 2,
+            "ecat_id": 5
+        },
+        "new": 1
+    },
+    {
+        "product_id": 260,
+        "old": {
+            "tcat_id": 902,
+            "mcat_id": 902,
+            "ecat_id": 9
+        },
+        "new": 2
+    },
+    {
+        "product_id": 266,
+        "old": {
+            "tcat_id": 201,
+            "mcat_id": 2010,
+            "ecat_id": 2
+        },
+        "new": 1
+    },
+    {
+        "product_id": 267,
+        "old": {
+            "tcat_id": 1214,
+            "mcat_id": 1214,
+            "ecat_id": 12
+        },
+        "new": 81
+    },
+    {
+        "product_id": 268,
+        "old": {
+            "tcat_id": 901,
+            "mcat_id": 901,
+            "ecat_id": 9
+        },
+        "new": 6
+    },
+    {
+        "product_id": 270,
+        "old": {
+            "tcat_id": 1011,
+            "mcat_id": 1011,
+            "ecat_id": 10
+        },
+        "new": 1
+    },
+    {
+        "product_id": 271,
+        "old": {
+            "tcat_id": 904,
+            "mcat_id": 904,
+            "ecat_id": 9
+        },
+        "new": 6
+    },
+    {
+        "product_id": 274,
+        "old": {
+            "tcat_id": 400,
+            "mcat_id": 4002,
+            "ecat_id": 4
+        },
+        "new": 22
+    },
+    {
+        "product_id": 275,
+        "old": {
+            "tcat_id": 406,
+            "mcat_id": 4060,
+            "ecat_id": 4
+        },
+        "new": 22
+    }
+]

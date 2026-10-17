@@ -1,0 +1,165 @@
+{
+  "enabled": true,
+  "mode": "python_pillow_fallback",
+  "quality": {
+    "score": 77,
+    "width": 675,
+    "height": 900,
+    "size": 55316,
+    "brightness": 167.6,
+    "background_removed": true,
+    "optimized": true
+  },
+  "quality_report": {
+    "score": 77,
+    "decision": "accepted_with_recommendations",
+    "decision_label": "Acceptee avec recommandations",
+    "reasons": [],
+    "recommendations": [
+      "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+      "Le produit semble coupe ou trop proche des bords."
+    ],
+    "badges": [],
+    "fingerprint": "b2b368e8b2f0e8e9",
+    "detected_angle": "undetermined",
+    "checks": {
+      "sharpness": {
+        "score": 100,
+        "label": "Excellente"
+      },
+      "resolution": {
+        "score": 30,
+        "label": "675x900"
+      },
+      "lighting": {
+        "score": 86,
+        "label": "Conforme"
+      },
+      "contrast": {
+        "score": 100,
+        "label": "Conforme"
+      },
+      "noise": {
+        "score": 100,
+        "label": "Faible"
+      },
+      "background": {
+        "score": 67,
+        "label": "A remplacer"
+      },
+      "visibility": {
+        "score": 62,
+        "label": "Produit estime a 100%"
+      },
+      "compression": {
+        "score": 95,
+        "label": "Conforme"
+      },
+      "professionalism": {
+        "score": 69,
+        "label": "Correct"
+      }
+    },
+    "policy": {
+      "text_detection": "pending_model_review",
+      "prohibited_content": "pending_model_review",
+      "multiple_products": "pending_model_review",
+      "manual_review_required": false
+    },
+    "seo": {
+      "filename": "body-push-up-satiné-marron-nouru.jpg",
+      "alt": "Body push-up satiné - Marron - photo produit NOURU",
+      "short_description": "Photo optimisee de Body push-up satiné - Marron disponible sur NOURU.",
+      "keywords": [
+        "Body push-up satiné - Marron",
+        "NOURU",
+        "marketplace",
+        "achat en ligne",
+        "RDC"
+      ]
+    }
+  },
+  "validation": {
+    "decision": "accepted_with_recommendations",
+    "label": "Acceptee avec recommandations",
+    "badges": []
+  },
+  "seo": {
+    "filename": "body-push-up-satiné-marron-nouru.jpg",
+    "alt": "Body push-up satiné - Marron - photo produit NOURU",
+    "short_description": "Photo optimisee de Body push-up satiné - Marron disponible sur NOURU.",
+    "keywords": [
+      "Body push-up satiné - Marron",
+      "NOURU",
+      "marketplace",
+      "achat en ligne",
+      "RDC"
+    ]
+  },
+  "actions": [
+    "compression",
+    "color_optimization",
+    "exposure_correction",
+    "smart_framing",
+    "thumbnail_generated"
+  ],
+  "suggestions": [
+    "Supprimer automatiquement l'arriere-plan et creer un fond blanc.",
+    "Le produit semble coupe ou trop proche des bords.",
+    "Photo optimisee automatiquement par le Studio IA NOURU."
+  ],
+  "variants": {
+    "catalogue": {
+      "label": "Version catalogue",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016004424_ece77b3f82283fff/catalogue_1792107866.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "white": {
+      "label": "Fond blanc professionnel",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016004424_ece77b3f82283fff/fond_blanc_1792107866.jpg",
+      "format": "1200x1200 JPG"
+    },
+    "transparent": {
+      "label": "Fond transparent",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016004424_ece77b3f82283fff/fond_transparent_1792107866.png",
+      "format": "PNG transparent"
+    },
+    "thumbnail": {
+      "label": "Miniature optimisee",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016004424_ece77b3f82283fff/miniature_1792107866.jpg",
+      "format": "480x480 JPG"
+    },
+    "social": {
+      "label": "Version reseaux sociaux",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016004424_ece77b3f82283fff/reseaux_sociaux_1792107866.jpg",
+      "format": "1080x1080 JPG"
+    },
+    "banner": {
+      "label": "Banniere promotionnelle",
+      "url": "http://192.168.83.171/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/ai_studio/%40KaidWoman/studio_20261016004424_ece77b3f82283fff/banniere_promo_1792107866.jpg",
+      "format": "1200x628 JPG"
+    }
+  },
+  "marketing": {
+    "headline": "Body push-up satiné - Marron disponible maintenant",
+    "caption": "Body push-up satiné - Marron est disponible chez @KaidWoman. Commandez facilement sur NOURU.",
+    "hashtags": [
+      "#NOURU",
+      "#ShoppingRDC",
+      "#Marketplace",
+      "#LiveCommerce",
+      "#Promo"
+    ],
+    "video_script": [
+      "0-2s: montrer le produit en gros plan",
+      "2-5s: afficher les benefices principaux",
+      "5-8s: prix, boutique et appel a l action",
+      "8-10s: logo NOURU et message commander maintenant"
+    ]
+  },
+  "jobs": {
+    "poster": "generated",
+    "banner": "generated",
+    "short_video": "queued_for_python_ai_or_ffmpeg"
+  }
+}

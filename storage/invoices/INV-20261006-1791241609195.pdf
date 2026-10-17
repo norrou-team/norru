@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 424 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+50 790 Td
+(NOURU - Facture) Tj
+T*
+(Facture: INV-20261006-1791241609195) Tj
+T*
+(Commande: 1791241609195) Tj
+T*
+(Date: 2026-10-06 00:06:49) Tj
+T*
+(Client: Gérôme) Tj
+T*
+(Email: gerome@gmail.com) Tj
+T*
+(Adresse: 0) Tj
+T*
+( ) Tj
+T*
+(Produits) Tj
+T*
+(- APPLE iPhone 15 128GB Blue \(2023\) - Reconditionné - Excellent état x1 @ 379.00) Tj
+T*
+( ) Tj
+T*
+(Total: 379.00 CDF) Tj
+T*
+(Statut paiement: Paye) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+786
+%%EOF

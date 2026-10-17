@@ -1,0 +1,45 @@
+const fs = require('fs');
+const path = require('path');
+const { withSentry } = require('@sentry/react-native/expo');
+
+const baseConfig = require('./app.json');
+
+function hasSecretFile(relativePath, envKey) {
+  const absolutePath = path.join(__dirname, relativePath);
+  return fs.existsSync(absolutePath) || String(process.env[envKey] || '').trim() !== '';
+}
+
+const config = JSON.parse(JSON.stringify(baseConfig));
+
+config.expo.extra = {
+  ...(config.expo.extra || {}),
+  eas: {
+    ...(config.expo.extra?.eas || {}),
+    projectId: '1c22dd63-6888-4497-adfc-7c3984c4d180',
+  },
+};
+
+if (hasSecretFile('GoogleService-Info.plist', 'GOOGLE_SERVICE_INFO_PLIST_BASE64')) {
+  config.expo.ios = {
+    ...(config.expo.ios || {}),
+    googleServicesFile: './GoogleService-Info.plist',
+  };
+}
+
+if (hasSecretFile('google-services.json', 'GOOGLE_SERVICES_JSON_BASE64')) {
+  config.expo.android = {
+    ...(config.expo.android || {}),
+    googleServicesFile: './google-services.json',
+  };
+}
+
+const sentryProject = String(process.env.SENTRY_PROJECT || '').trim();
+const sentryOrganization = String(process.env.SENTRY_ORG || '').trim();
+
+module.exports = sentryProject && sentryOrganization
+  ? withSentry(config, {
+      url: 'https://sentry.io/',
+      project: sentryProject,
+      organization: sentryOrganization,
+    })
+  : config;

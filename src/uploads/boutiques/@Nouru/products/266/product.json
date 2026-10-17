@@ -1,0 +1,17 @@
+{
+    "product_id": 266,
+    "boutique_id": 60,
+    "nom_boutique": "@Nouru",
+    "name": "T-shirt blanc pure",
+    "sku": "PRD-2010-3833",
+    "price": "10",
+    "old_price": "15",
+    "stock": "10",
+    "featured_photo": "http://192.168.1.36/00/htdocs/EVANTO/KIMRAH/nouru_/app/src/uploads/product_photos/%40Nouru/product-featured-1780917520-abdbada55cf2be1b.jpg",
+    "video": "",
+    "description": "Produit NOURU est disponible chez @Nouru. Commandez facilement sur NOURU et profitez d une experience rapide, simple et securisee.",
+    "features": "Coton pure",
+    "condition": "{\"sizes\":[\"XL\",\"l\",\"m\"],\"colors\":[],\"gallery\":[\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40Nouru\\/product-featured-1780917634-18637a20f612c6a1.jpg\",\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40Nouru\\/product-featured-1780917635-c562cc773acdf7f7.jpg\",\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40Nouru\\/product-featured-1780917635-4ac09e71e9b3d5af.jpg\"],\"thumb\":\"http:\\/\\/192.168.1.36\\/00\\/htdocs\\/EVANTO\\/KIMRAH\\/nouru_\\/app\\/src\\/uploads\\/product_photos\\/%40Nouru\\/product-featured-1780917633-86462aebf3aff1f6.jpg\",\"ai_studio\":{\"enabled\":false,\"mode\":\"metadata_only\",\"quality\":{\"score\":83,\"width\":1080,\"height\":2400,\"size\":256235,\"background_removed\":false,\"optimized\":false},\"suggestions\":[\"Cadrez le produit au centre dans un format plus proche du carre.\",\"Activez GD ou ImageMagick sur PHP pour generer les variantes localement.\"],\"variants\":[],\"marketing\":{\"headline\":\"Produit NOURU disponible maintenant\",\"caption\":\"Produit NOURU est disponible chez @Nouru. Commandez facilement sur NOURU et profitez d une experience rapide, simple et securisee.\",\"hashtags\":[\"#NOURU\",\"#ShoppingRDC\",\"#Marketplace\",\"#LiveCommerce\",\"#Promo\"],\"poster_prompt\":\"Affiche premium e-commerce pour Produit NOURU, style moderne, lisible mobile, fond professionnel.\",\"video_script\":[\"0-2s: montrer le produit en gros plan\",\"2-5s: afficher les benefices principaux\",\"5-8s: prix, boutique et appel a l action\",\"8-10s: logo NOURU et message commander maintenant\"]},\"jobs\":{\"video_short\":\"queued_for_ai_service\"}},\"quality_score\":100}",
+    "published_at": "2026-06-08 13:20:36",
+    "synced_at": "2026-06-08T12:20:36+01:00"
+}
